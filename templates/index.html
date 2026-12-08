@@ -3,68 +3,59 @@
 {% block title %}Головна | AVANGARD SHOP{% endblock %}
 
 {% block content %}
-<section class="home-page" aria-labelledby="home-title">
-    <h1 id="home-title" class="home-visually-hidden">AVANGARD SHOP — техніка для роботи, навчання та ігор</h1>
-    <div class="home-banner-wrap">
-        <img
-            class="home-banner"
-            src="{{ url_for('static', filename='images/avangard-banner.png') }}"
-            alt="AVANGARD SHOP — комп’ютери, ноутбуки та техніка для роботи, навчання й ігор"
-            fetchpriority="high"
-        >
-        <a class="button home-button" href="{{ url_for('shop.catalog') }}">
-            Переглянути каталог <span aria-hidden="true">→</span>
-        </a>
+<section class="home-v2-hero" aria-labelledby="home-title">
+    <div class="home-v2-intro" data-reveal>
+        <p class="home-v2-eyebrow"><span aria-hidden="true"></span> AVANGARD SHOP</p>
+        <h1 id="home-title">Техніка для <span>твого</span> ритму.</h1>
+        <p class="home-v2-lead">Збирай ідеальний сетап для роботи, навчання та ігор. Ноутбуки, комп’ютери й приставки — усе в одному каталозі.</p>
+
+        <form class="home-v2-search" action="{{ url_for('shop.catalog') }}" method="get" role="search">
+            <label for="home-product-search">Знайти свою модель</label>
+            <div class="home-v2-search-row">
+                <input id="home-product-search" name="q" type="search" placeholder="Назва або модель" autocomplete="off">
+                <button type="submit" aria-label="Шукати в каталозі">Знайти <span aria-hidden="true">↗</span></button>
+            </div>
+        </form>
+
+        <div class="home-v2-quick-links" aria-label="Швидкий вибір категорії">
+            <span>Або одразу:</span>
+            <a href="{{ url_for('shop.catalog', category='Ноутбук') }}">Ноутбуки</a>
+            <a href="{{ url_for('shop.catalog', category='Стаціонарний ПК') }}">Комп’ютери</a>
+            <a href="{{ url_for('shop.catalog', category='Приставка') }}">Приставки</a>
+        </div>
     </div>
+
+    <a class="home-v2-feature" href="{{ url_for('shop.catalog', category='Стаціонарний ПК') }}" aria-label="Переглянути комп’ютери в каталозі" data-reveal>
+        <img src="{{ url_for('static', filename='images/home-category-computers.png') }}" alt="Білий ігровий комп’ютер із синім підсвічуванням" fetchpriority="high">
+        <span class="home-v2-feature-top">AVANGARD / SETUP 01</span>
+        <span class="home-v2-feature-bottom"><span>Твій наступний сетап<br><strong>починається тут</strong></span><span class="home-v2-feature-arrow" aria-hidden="true">↗</span></span>
+    </a>
 </section>
 
-<section class="home-categories" aria-labelledby="popular-categories-title">
-    <div class="home-category-heading">
+<section class="home-v2-categories" aria-labelledby="home-categories-title">
+    <div class="home-v2-section-heading" data-reveal>
         <div>
-            <p class="home-section-kicker">ОБЕРИ СВОЮ ТЕХНІКУ</p>
-            <h2 id="popular-categories-title">Популярні категорії</h2>
+            <p class="home-v2-eyebrow"><span aria-hidden="true"></span> ОБЕРИ НАПРЯМ</p>
+            <h2 id="home-categories-title">Що шукаєш сьогодні?</h2>
         </div>
-        <a class="home-category-all" href="{{ url_for('categories') }}">
-            Усі категорії <span aria-hidden="true">→</span>
-        </a>
+        <a href="{{ url_for('shop.catalog') }}">Увесь каталог <span aria-hidden="true">↗</span></a>
     </div>
 
-    <nav class="home-links" aria-label="Категорії техніки">
-        <a class="home-category-card" href="{{ url_for('shop.catalog', category='Приставка') }}">
-            <span class="home-category-photo-frame">
-                <img src="{{ url_for('static', filename='images/home-category-consoles.png') }}" alt="" loading="lazy">
-            </span>
-            <span class="home-category-details">
-                <span class="home-category-copy">
-                    <span class="home-category-name">Приставки</span>
-                    <span class="home-category-caption">Консолі для гри й відпочинку</span>
-                </span>
-                <span class="home-category-arrow" aria-hidden="true">→</span>
-            </span>
+    <nav class="home-v2-category-grid" aria-label="Категорії техніки">
+        <a class="home-v2-category home-v2-category-laptop" href="{{ url_for('shop.catalog', category='Ноутбук') }}" data-reveal>
+            <img src="{{ url_for('static', filename='images/home-category-laptops.png') }}" alt="Ноутбук із кольоровим екраном" loading="lazy">
+            <span class="home-v2-category-label">01 / МОБІЛЬНІСТЬ</span>
+            <span class="home-v2-category-bottom"><span><strong>Ноутбуки</strong><small>Роби більше, де б ти не був</small></span><span class="home-v2-category-arrow" aria-hidden="true">↗</span></span>
         </a>
-        <a class="home-category-card" href="{{ url_for('shop.catalog', category='Стаціонарний ПК') }}">
-            <span class="home-category-photo-frame">
-                <img src="{{ url_for('static', filename='images/home-category-computers.png') }}" alt="" loading="lazy">
-            </span>
-            <span class="home-category-details">
-                <span class="home-category-copy">
-                    <span class="home-category-name">Комп’ютери</span>
-                    <span class="home-category-caption">Потужність для роботи та ігор</span>
-                </span>
-                <span class="home-category-arrow" aria-hidden="true">→</span>
-            </span>
+        <a class="home-v2-category home-v2-category-pc" href="{{ url_for('shop.catalog', category='Стаціонарний ПК') }}" data-reveal>
+            <img src="{{ url_for('static', filename='images/home-category-computers.png') }}" alt="Комп’ютер із синім підсвічуванням" loading="lazy">
+            <span class="home-v2-category-label">02 / ПОТУЖНІСТЬ</span>
+            <span class="home-v2-category-bottom"><span><strong>Комп’ютери</strong><small>Збирай, створюй, перемагай</small></span><span class="home-v2-category-arrow" aria-hidden="true">↗</span></span>
         </a>
-        <a class="home-category-card" href="{{ url_for('shop.catalog', category='Ноутбук') }}">
-            <span class="home-category-photo-frame">
-                <img src="{{ url_for('static', filename='images/home-category-laptops.png') }}" alt="" loading="lazy">
-            </span>
-            <span class="home-category-details">
-                <span class="home-category-copy">
-                    <span class="home-category-name">Ноутбуки</span>
-                    <span class="home-category-caption">Мобільність для будь-яких задач</span>
-                </span>
-                <span class="home-category-arrow" aria-hidden="true">→</span>
-            </span>
+        <a class="home-v2-category home-v2-category-console" href="{{ url_for('shop.catalog', category='Приставка') }}" data-reveal>
+            <img src="{{ url_for('static', filename='images/home-category-consoles.png') }}" alt="Біла ігрова приставка" loading="lazy">
+            <span class="home-v2-category-label">03 / ВІДПОЧИНОК</span>
+            <span class="home-v2-category-bottom"><span><strong>Приставки</strong><small>Час для улюблених ігор</small></span><span class="home-v2-category-arrow" aria-hidden="true">↗</span></span>
         </a>
     </nav>
 </section>
