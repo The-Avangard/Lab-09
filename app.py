@@ -13,10 +13,10 @@ from routes.api_products import api_products_bp
 
 app = Flask(__name__)
 
-database_path = os.environ.get(
-    'DATABASE',
-    os.path.join(app.root_path, 'db.sqlite'),
-)
+database_path = os.environ.get('DATABASE')
+# VS Code may retain the Docker-only value from .env after switching to a local run.
+if not database_path or (os.name == 'nt' and database_path == '/app/data/database.db'):
+    database_path = os.path.join(app.root_path, 'db.sqlite')
 os.makedirs(os.path.dirname(os.path.abspath(database_path)), exist_ok=True)
 
 app.config['DATABASE'] = database_path
