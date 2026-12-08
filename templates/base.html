@@ -2,233 +2,71 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}AVANGARD TECH{% endblock %}</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=12) }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0d12">
+    <title>{% block title %}AVANGARD SHOP{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=13) }}">
     {% block extra_head %}{% endblock %}
-    <!-- Tailwind CSS 4 через CDN -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign.css', v=6) }}">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <style>
-        @keyframes slideDown {
-            0% { max-height: 0; opacity: 0; }
-            100% { max-height: 300px; opacity: 1; }
-        }
-
-        @keyframes slideUp {
-            0% { max-height: 300px; opacity: 1; }
-            100% { max-height: 0; opacity: 0; }
-        }
-
-        .animate-slide-down {
-            animation: slideDown 0.3s ease-out forwards;
-        }
-
-        .animate-slide-up {
-            animation: slideUp 0.3s ease-in forwards;
-        }
-
-        /* Три лінії кнопки-бургера */
-        .burger-line {
-            transition: all 0.3s ease-in-out;
-        }
-
-        .line1 { top: 4px; }
-        .line2 { top: 11px; }
-        .line3 { top: 18px; }
-
-        /* У відкритому стані бургер перетворюється на хрестик */
-        .open .line1 {
-            transform: translateY(7px) rotate(45deg);
-        }
-
-        .open .line2 {
-            opacity: 0;
-        }
-
-        .open .line3 {
-            transform: translateY(-7px) rotate(-45deg);
-        }
-
-        /* Білий текст у шапці */
-        nav.bg-slate-800 a,
-        nav.bg-slate-800 a:visited,
-        nav.bg-slate-800 a:hover,
-        nav.bg-slate-800 a:focus,
-        .site-header .brand,
-        .site-header nav a,
-        .site-header nav a:hover {
-            color: #fff !important;
-        }
-    </style>
 </head>
-
-<body class="theme-dark">
-    <nav class="site-nav">
-        <div class="nav-inner">
-            <a
-                href="{{ url_for('home') }}"
-                class="flex items-center gap-3 text-xl font-bold text-white transition-transform duration-300 hover:scale-105"
-            >
-                <img
-                    src="{{ url_for('static', filename='css/avangard-logo.png') }}"
-                    alt="Емблема AVANGARD SHOP"
-                    class="h-10 w-10 object-contain"
-                >
-                <span>AVANGARD SHOP</span>
-            </a>
-
-            <!-- Меню для широких екранів -->
-            <div class="desktop-nav hidden md:flex">
-                <a href="{{ url_for('home') }}"
-                   class="nav-link transition-colors duration-300{% if request.endpoint == 'home' %} is-active{% endif %}"
-                   {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>
-                    Головна
+<body class="theme-dark site-redesign">
+    <div class="ambient-background" aria-hidden="true">
+        <span class="ambient-glow ambient-glow-one"></span>
+        <span class="ambient-glow ambient-glow-two"></span>
+    </div>
+    <a class="skip-link" href="#main-content">Перейти до вмісту</a>
+    <header class="site-header-shell">
+        <nav class="site-nav" aria-label="Основна навігація">
+            <div class="nav-inner">
+                <a class="site-brand" href="{{ url_for('home') }}" aria-label="AVANGARD SHOP — головна">
+                    <img src="{{ url_for('static', filename='css/avangard-logo.png') }}" alt="" width="38" height="38">
+                    <span>AVANGARD<span class="brand-accent"> SHOP</span></span>
                 </a>
-
-                <a href="{{ url_for('shop.catalog') }}"
-                   class="nav-link transition-colors duration-300{% if request.endpoint == 'shop.catalog' %} is-active{% endif %}"
-                   {% if request.endpoint == 'shop.catalog' %}aria-current="page"{% endif %}>
-                    Каталог
-                </a>
-
-                <a href="{{ url_for('api_demo') }}"
-                   class="nav-link transition-colors duration-300{% if request.endpoint == 'api_demo' %} is-active{% endif %}"
-                   {% if request.endpoint == 'api_demo' %}aria-current="page"{% endif %}>
-                    Демо API
-                </a>
-
-                <a href="{{ url_for('shop.cart') }}"
-                   class="nav-link transition-colors duration-300{% if request.endpoint == 'shop.cart' %} is-active{% endif %}"
-                   {% if request.endpoint == 'shop.cart' %}aria-current="page"{% endif %}>
-                    Кошик{% if cart_count %} <span class="cart-count">{{ cart_count }}</span>{% endif %}
-                </a>
-
-                <a href="{{ url_for('categories') }}"
-                   class="nav-link text-white hover:text-white transition-colors duration-300{% if request.endpoint == 'categories' %} is-active{% endif %}"
-                   {% if request.endpoint == 'categories' %}aria-current="page"{% endif %}>
-                    Категорії
-                </a>
-
-                <a href="{{ url_for('about') }}"
-                   class="nav-link text-white hover:text-white transition-colors duration-300{% if request.endpoint == 'about' %} is-active{% endif %}"
-                   {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>
-                    Про нас
-                </a>
-
-                <a href="{{ url_for('feedback.contacts') }}"
-                   class="nav-link transition-colors duration-300{% if request.endpoint == 'feedback.contacts' %} is-active{% endif %}"
-                   {% if request.endpoint == 'feedback.contacts' %}aria-current="page"{% endif %}>
-                    Зворотний зв'язок
-                </a>
-
-                <a href="{{ url_for('admin.admin') }}"
-                   class="nav-link transition-colors duration-300{% if request.endpoint == 'admin.admin' %} is-active{% endif %}"
-                   {% if request.endpoint == 'admin.admin' %}aria-current="page"{% endif %}>
-                    Адмін-панель
-                </a>
+                <div class="desktop-nav">
+                    <a class="nav-link{% if request.endpoint == 'home' %} is-active{% endif %}" href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Головна</a>
+                    <a class="nav-link{% if request.endpoint == 'shop.catalog' %} is-active{% endif %}" href="{{ url_for('shop.catalog') }}" {% if request.endpoint == 'shop.catalog' %}aria-current="page"{% endif %}>Каталог</a>
+                    <a class="nav-link{% if request.endpoint == 'categories' %} is-active{% endif %}" href="{{ url_for('categories') }}" {% if request.endpoint == 'categories' %}aria-current="page"{% endif %}>Категорії</a>
+                    <a class="nav-link{% if request.endpoint == 'api_demo' %} is-active{% endif %}" href="{{ url_for('api_demo') }}" {% if request.endpoint == 'api_demo' %}aria-current="page"{% endif %}>Демо API</a>
+                    <a class="nav-link{% if request.endpoint == 'about' %} is-active{% endif %}" href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>Про нас</a>
+                    <a class="nav-link{% if request.endpoint == 'feedback.contacts' %} is-active{% endif %}" href="{{ url_for('feedback.contacts') }}" {% if request.endpoint == 'feedback.contacts' %}aria-current="page"{% endif %}>Зворотний зв’язок</a>
+                    <a class="nav-link{% if request.endpoint == 'admin.admin' %} is-active{% endif %}" href="{{ url_for('admin.admin') }}" {% if request.endpoint == 'admin.admin' %}aria-current="page"{% endif %}>Адмін-панель</a>
+                </div>
+                <div class="nav-actions">
+                    <a class="nav-cart{% if request.endpoint == 'shop.cart' %} is-active{% endif %}" href="{{ url_for('shop.cart') }}" aria-label="Кошик{% if cart_count %}, товарів: {{ cart_count }}{% endif %}" {% if request.endpoint == 'shop.cart' %}aria-current="page"{% endif %}>
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                        <span>Кошик</span>{% if cart_count %}<span class="cart-count">{{ cart_count }}</span>{% endif %}
+                    </a>
+                    <button id="mobile-menu-button" class="menu-toggle" type="button" aria-label="Відкрити меню" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </button>
+                </div>
             </div>
-
-            <!-- Кнопка меню для мобільних пристроїв -->
-            <button
-                id="mobile-menu-button"
-                type="button"
-                aria-label="Відкрити меню"
-                aria-expanded="false"
-                class="menu-toggle md:hidden text-white w-6 h-6 relative cursor-pointer focus:outline-none"
-            >
-                <span class="burger-line line1 block absolute left-0 h-0.5 w-6 bg-current"></span>
-                <span class="burger-line line2 block absolute left-0 h-0.5 w-6 bg-current"></span>
-                <span class="burger-line line3 block absolute left-0 h-0.5 w-6 bg-current"></span>
-            </button>
-        </div>
-
-        <!-- Мобільне меню, приховане за замовчуванням -->
-        <div id="mobile-menu" class="mobile-menu hidden md:hidden overflow-hidden">
-            <a href="{{ url_for('home') }}"
-               class="nav-link block text-white hover:text-white py-2 transition duration-300{% if request.endpoint == 'home' %} is-active{% endif %}"
-               {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>
-                Головна
-            </a>
-
-            <a href="{{ url_for('shop.catalog') }}"
-               class="nav-link transition duration-300{% if request.endpoint == 'shop.catalog' %} is-active{% endif %}"
-               {% if request.endpoint == 'shop.catalog' %}aria-current="page"{% endif %}>
-                Каталог
-            </a>
-
-            <a href="{{ url_for('api_demo') }}"
-               class="nav-link transition duration-300{% if request.endpoint == 'api_demo' %} is-active{% endif %}"
-               {% if request.endpoint == 'api_demo' %}aria-current="page"{% endif %}>
-                Демо API
-            </a>
-
-            <a href="{{ url_for('shop.cart') }}"
-               class="nav-link transition duration-300{% if request.endpoint == 'shop.cart' %} is-active{% endif %}"
-               {% if request.endpoint == 'shop.cart' %}aria-current="page"{% endif %}>
-                Кошик{% if cart_count %} ({{ cart_count }}){% endif %}
-            </a>
-
-            <a href="{{ url_for('categories') }}"
-               class="nav-link block text-white hover:text-white py-2 transition duration-300{% if request.endpoint == 'categories' %} is-active{% endif %}"
-               {% if request.endpoint == 'categories' %}aria-current="page"{% endif %}>
-                Категорії
-            </a>
-
-            <a href="{{ url_for('about') }}"
-               class="nav-link block text-white hover:text-white py-2 transition duration-300{% if request.endpoint == 'about' %} is-active{% endif %}"
-               {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>
-                Про нас
-            </a>
-
-            <a href="{{ url_for('feedback.contacts') }}"
-               class="nav-link transition duration-300{% if request.endpoint == 'feedback.contacts' %} is-active{% endif %}"
-               {% if request.endpoint == 'feedback.contacts' %}aria-current="page"{% endif %}>
-                Зворотний зв'язок
-            </a>
-
-            <a href="{{ url_for('admin.admin') }}"
-               class="nav-link transition duration-300{% if request.endpoint == 'admin.admin' %} is-active{% endif %}"
-               {% if request.endpoint == 'admin.admin' %}aria-current="page"{% endif %}>
-                Адмін-панель
-            </a>
-        </div>
-    </nav>
-
-    <main class="site-main{% block main_class %}{% endblock %}">
+            <div id="mobile-menu" class="mobile-menu" hidden>
+                <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Головна</a>
+                <a href="{{ url_for('shop.catalog') }}" {% if request.endpoint == 'shop.catalog' %}aria-current="page"{% endif %}>Каталог</a>
+                <a href="{{ url_for('categories') }}" {% if request.endpoint == 'categories' %}aria-current="page"{% endif %}>Категорії</a>
+                <a href="{{ url_for('api_demo') }}" {% if request.endpoint == 'api_demo' %}aria-current="page"{% endif %}>Демо API</a>
+                <a href="{{ url_for('shop.cart') }}" {% if request.endpoint == 'shop.cart' %}aria-current="page"{% endif %}>Кошик{% if cart_count %} · {{ cart_count }}{% endif %}</a>
+                <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>Про нас</a>
+                <a href="{{ url_for('feedback.contacts') }}" {% if request.endpoint == 'feedback.contacts' %}aria-current="page"{% endif %}>Зворотний зв’язок</a>
+                <a href="{{ url_for('admin.admin') }}" {% if request.endpoint == 'admin.admin' %}aria-current="page"{% endif %}>Адмін-панель</a>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content" class="site-main{% block main_class %}{% endblock %}">
         {% block content %}{% endblock %}
     </main>
-
     <footer class="site-footer">
-        <p>© {{ current_year }} AVANGARD SHOP. Усі права захищені.</p>
+        <div class="footer-inner">
+            <div><strong>AVANGARD SHOP</strong><p>Техніка для роботи, навчання та ігор.</p></div>
+            <div class="footer-links"><a href="{{ url_for('shop.catalog') }}">Каталог</a><a href="{{ url_for('categories') }}">Категорії</a><a href="{{ url_for('feedback.contacts') }}">Контакти</a></div>
+            <small>© {{ current_year }} AVANGARD SHOP</small>
+        </div>
     </footer>
-
-    <script>
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        mobileMenuButton.addEventListener('click', () => {
-            const isOpen = mobileMenuButton.classList.toggle('open');
-
-            mobileMenuButton.setAttribute('aria-expanded', isOpen);
-            mobileMenuButton.setAttribute(
-                'aria-label',
-                isOpen ? 'Закрити меню' : 'Відкрити меню'
-            );
-
-            if (isOpen) {
-                mobileMenu.classList.remove('hidden', 'animate-slide-up');
-                mobileMenu.classList.add('animate-slide-down');
-            } else {
-                mobileMenu.classList.remove('animate-slide-down');
-                mobileMenu.classList.add('animate-slide-up');
-
-                setTimeout(() => {
-                    mobileMenu.classList.add('hidden');
-                }, 300);
-            }
-        });
-    </script>
+    <script src="{{ url_for('static', filename='js/site.js', v=3) }}" defer></script>
 </body>
 </html>
