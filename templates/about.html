@@ -3,24 +3,30 @@
 {% block title %}Про нас | AVANGARD SHOP{% endblock %}
 
 {% block content %}
-<section class="page-intro">
-    <p class="eyebrow">НАША ІСТОРІЯ</p>
-    <h1>Про AVANGARD SHOP</h1>
-    <p>Ми допомагаємо обрати комп’ютерну техніку для різних потреб.</p>
+<section class="page-intro" data-reveal>
+    <p class="eyebrow">ЗНАЙОМСТВО З МАГАЗИНОМ</p>
+    <h1>Техніка має підходити саме тобі.</h1>
+    <p>AVANGARD SHOP — навчальний проєкт магазину комп’ютерів, ноутбуків і приставок.</p>
 </section>
 
-<section class="about-content">
-    <h2>Техніка для ваших завдань</h2>
-    <p>
-        AVANGARD SHOP — навчальний проєкт магазину комп’ютерів і ноутбуків.
-        У каталозі представлені приклади техніки для навчання, роботи,
-        дому та ігор.
-    </p>
+<section class="about-content" aria-label="Про наш підхід" data-reveal>
+    <article>
+        <p class="about-number">01 / ВИБІР</p>
+        <h2>Під різні задачі</h2>
+        <p>У каталозі є приклади техніки для навчання, роботи, дому та ігор. Переглядай категорії й обирай те, що відповідає твоїм планам.</p>
+    </article>
+    <article>
+        <p class="about-number">02 / ЯСНІСТЬ</p>
+        <h2>Зрозумілі деталі</h2>
+        <p>Ми зібрали назви, характеристики й ціни в одному місці, щоб моделі було зручно порівнювати між собою.</p>
+    </article>
+</section>
 
-    <h2>Наш підхід</h2>
-    <p>
-        Ми зрозуміло описуємо характеристики пристроїв, щоб відвідувачам
-        було легше порівнювати моделі та знаходити техніку під свої потреби.
-    </p>
+<section class="about-showcase" data-reveal>
+    <div>
+        <p class="home-section-kicker">ПОЧНИ З ПОШУКУ</p>
+        <h2>Знайди техніку для своєї ідеї.</h2>
+        <a class="button" href="{{ url_for('shop.catalog') }}">Переглянути каталог</a>
+    </div>
 </section>
 {% endblock %}
