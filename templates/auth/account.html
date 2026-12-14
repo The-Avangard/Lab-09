@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% from "cart_money.html" import money %}
+
+{% block title %}{{ {'orders': 'Замовлення', 'rentals': 'Моя оренда'}.get(section, 'Мої дані') }} | AVANGARD SHOP{% endblock %}
+{% block main_class %} cabinet-main{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cabinet.css', v=3) }}">
+{% endblock %}
+
+{% block content %}
+<header class="cabinet-heading">
+    <h1>Особистий кабінет</h1>
+    <a href="{{ url_for('shop.catalog') }}">До каталогу <span aria-hidden="true">↗</span></a>
+</header>
+
+<div class="cabinet-layout">
+    <aside class="cabinet-sidebar">
+        <a class="cabinet-identity" href="{{ url_for('auth.account') }}">
+            <span class="cabinet-avatar" aria-hidden="true">{{ g.account['name'][0] | upper }}</span>
+            <span>
+                <strong>{{ g.account['name'] }}</strong>
+                <small>{{ g.account['phone'] or g.account['email'] }}</small>
+            </span>
+        </a>
+        <nav class="cabinet-nav" aria-label="Розділи кабінету">
+            <a href="{{ url_for('auth.account') }}" {% if section == 'profile' %}aria-current="page"{% endif %}>Мої дані</a>
+            <a href="{{ url_for('auth.account_orders') }}" {% if section == 'orders' %}aria-current="page"{% endif %}>Замовлення</a>
+            <a href="{{ url_for('auth.account_rentals') }}" {% if section == 'rentals' %}aria-current="page"{% endif %}>Моя оренда</a>
+            {% if is_admin %}
+            <a href="{{ url_for('admin.admin') }}">Адмін-панель</a>
+            {% endif %}
+        </nav>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="cabinet-signout">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Вийти</button>
+        </form>
+    </aside>
+
+    <div class="cabinet-content">
+        {% for message in get_flashed_messages(category_filter=['success']) %}
+        <p class="account-success" role="status">{{ message }}</p>
+        {% endfor %}
+        {% if section == 'orders' %}
+        <section class="cabinet-card" aria-labelledby="cabinet-orders">
+            <h2 id="cabinet-orders">Мої замовлення</h2>
+            {% if orders %}
+            <ul class="cabinet-orders">
+                {% for order in orders %}
+                <li class="cabinet-order">
+                    <div>
+                        <a class="cabinet-order-link" href="{{ url_for('auth.account_order_details', order_id=order['id']) }}">
+                            Замовлення №{{ order['id'] }}
+                        </a>
+                        <time datetime="{{ order['created_at'].replace(' ', 'T', 1) }}">{{ order['created_at'][:10] }}</time>
+                        {% if order['installment_count'] %}
+                        <small>Оплата частинами · {{ order['installment_count'] }} {{ 'платежі' if order['installment_count'] in (3, 24) else 'платежів' }}</small>
+                        {% endif %}
+                    </div>
+                    <span class="cabinet-order-status">{{ order['status'] }}</span>
+                    <strong class="cabinet-order-total">{{ money(order['total_price']) }}</strong>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="cabinet-empty">
+                <p>Тут з’являться замовлення, оформлені після входу в кабінет.</p>
+                <a href="{{ url_for('shop.catalog') }}" class="cabinet-secondary">Перейти до каталогу</a>
+            </div>
+            {% endif %}
+        </section>
+        {% elif section == 'rentals' %}
+        <section class="cabinet-card" aria-labelledby="cabinet-rentals">
+            <h2 id="cabinet-rentals">Моя оренда</h2>
+            {% if rentals %}
+            <ul class="cabinet-orders">
+                {% for rental in rentals %}
+                <li class="cabinet-order">
+                    <div>
+                        <strong>№{{ rental.id }} · {{ rental.product_name }}</strong>
+                        <small>З {{ rental.pickup_date }} до {{ rental.return_date }}</small>
+                    </div>
+                    <span class="cabinet-order-status">{{ rental_statuses[rental.status] }}</span>
+                    <strong class="cabinet-order-total">{{ money(rental.total_price) }}</strong>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="cabinet-empty">
+                <p>Тут з’являться заявки, подані після входу в кабінет.</p>
+                <a href="{{ url_for('shop.catalog') }}" class="cabinet-secondary">Перейти до каталогу</a>
+            </div>
+            {% endif %}
+        </section>
+        {% else %}
+        <section class="cabinet-card" id="personal" aria-labelledby="cabinet-personal">
+            <div class="cabinet-card-heading">
+                <h2 id="cabinet-personal">Особисті дані</h2>
+                {% if edit != 'profile' %}
+                <a class="cabinet-secondary" href="{{ url_for('auth.account', edit='profile', _anchor='personal') }}" aria-label="Редагувати особисті дані">Редагувати</a>
+                {% endif %}
+            </div>
+            {% if edit == 'profile' %}
+            {% from "auth/fields.html" import field_error, field_validation with context %}
+            <form class="account-form cabinet-form" method="post" action="{{ url_for('auth.update_profile') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="name">Ім’я та прізвище</label>
+                <input id="name" name="name" autocomplete="name" minlength="2" maxlength="80"
+                       value="{{ values.name }}" {{ field_validation('name') }} required>
+                {{ field_error('name') }}
+                <label for="phone">Номер телефону</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"
+                       value="{{ values.phone }}" placeholder="+380 50 123 45 67" {{ field_validation('phone') }}>
+                {{ field_error('phone') }}
+                <div class="cabinet-form-actions">
+                    <button type="submit" class="account-submit">Зберегти дані</button>
+                    <a href="{{ url_for('auth.account', _anchor='personal') }}">Скасувати</a>
+                </div>
+            </form>
+            {% else %}
+            <dl class="cabinet-data">
+                <div><dt>Ім’я та прізвище</dt><dd>{{ g.account['name'] }}</dd></div>
+                <div><dt>Номер телефону</dt><dd>{{ g.account['phone'] or 'Не вказано' }}</dd></div>
+                <div><dt>Електронна пошта</dt><dd>{{ g.account['email'] }}</dd></div>
+            </dl>
+            {% endif %}
+        </section>
+
+        <section class="cabinet-card" id="delivery" aria-labelledby="cabinet-delivery">
+            <div class="cabinet-card-heading">
+                <h2 id="cabinet-delivery">Дані доставки</h2>
+                {% if edit != 'delivery' %}
+                {% set action = 'Редагувати' if g.account['delivery_method'] else 'Додати' %}
+                <a class="cabinet-secondary" href="{{ url_for('auth.account', edit='delivery', _anchor='delivery') }}" aria-label="{{ action }} дані доставки">{{ action }}</a>
+                {% endif %}
+            </div>
+            {% if edit == 'delivery' %}
+            {% from "auth/fields.html" import field_error, field_validation with context %}
+            <form class="account-form cabinet-form" method="post" action="{{ url_for('auth.update_delivery') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="delivery_method">Спосіб отримання</label>
+                <select id="delivery_method" name="delivery_method" {{ field_validation('delivery_method') }}>
+                    <option value="">Без збереженого способу</option>
+                    {% for key, label in delivery_methods.items() %}
+                    <option value="{{ key }}" {% if values.delivery_method == key %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                {{ field_error('delivery_method') }}
+                <div class="account-form cabinet-delivery-fields">
+                    <label for="delivery_city">Місто</label>
+                    <input id="delivery_city" name="delivery_city" autocomplete="shipping address-level2" maxlength="100"
+                           value="{{ values.delivery_city }}" {{ field_validation('delivery_city') }}>
+                    {{ field_error('delivery_city') }}
+                    <label for="delivery_address">Відділення або адреса</label>
+                    <textarea id="delivery_address" name="delivery_address" rows="2" autocomplete="shipping street-address" maxlength="390"
+                              {{ field_validation('delivery_address') }}>{{ values.delivery_address }}</textarea>
+                    {{ field_error('delivery_address') }}
+                </div>
+                <p class="cabinet-pickup">{{ pickup_address }}</p>
+                <div class="cabinet-form-actions">
+                    <button type="submit" class="account-submit">Зберегти доставку</button>
+                    <a href="{{ url_for('auth.account', _anchor='delivery') }}">Скасувати</a>
+                </div>
+            </form>
+            {% elif g.account['delivery_method'] %}
+            <dl class="cabinet-data">
+                <div><dt>Спосіб отримання</dt><dd>{{ delivery_methods.get(g.account['delivery_method']) }}</dd></div>
+                {% if g.account['delivery_method'] == 'pickup' %}
+                <div><dt>Адреса самовивозу</dt><dd>{{ pickup_address }}</dd></div>
+                {% else %}
+                <div><dt>Місто</dt><dd>{{ g.account['delivery_city'] }}</dd></div>
+                <div><dt>Відділення або адреса</dt><dd>{{ g.account['delivery_address'] }}</dd></div>
+                {% endif %}
+            </dl>
+            {% else %}
+            <p class="cabinet-hint">Збережіть спосіб отримання, щоб він підставлявся в кошику.</p>
+            {% endif %}
+        </section>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
