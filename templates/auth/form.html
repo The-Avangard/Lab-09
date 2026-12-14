@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% set title = 'Створити акаунт' if register else 'Вхід до акаунта' %}
+{% from "auth/fields.html" import field_error, field_validation with context %}
+
+{% block title %}{{ title }} | AVANGARD SHOP{% endblock %}
+
+{% block content %}
+<section class="account-entry" aria-labelledby="account-title">
+    <header class="account-entry-intro">
+        <h1 id="account-title">{{ title }}</h1>
+        <p>{{ 'Переглядайте свої замовлення й перевіряйте їхній статус в особистому кабінеті.' if register else 'Увійдіть, щоб переглянути свої замовлення та швидше оформити наступне.' }}</p>
+        <a href="{{ url_for('shop.cart' if return_to_cart else 'shop.catalog') }}">{{ 'Повернутися до кошика' if return_to_cart else 'Перейти до каталогу' }}</a>
+    </header>
+    <div class="account-panel account-entry-panel">
+    {% if error %}
+    <p class="account-error" role="alert">{{ error }}</p>
+    {% endif %}
+    <form method="post" class="account-form" aria-labelledby="account-title">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if register %}
+        <label for="account-name">Ім’я</label>
+        <input id="account-name" name="name" autocomplete="name" minlength="2" maxlength="80" value="{{ name }}" {{ field_validation('name') }} required>
+        {{ field_error('name') }}
+        {% endif %}
+        <label for="account-email">Електронна пошта</label>
+        <input id="account-email" name="email" type="email" autocomplete="username" maxlength="254" value="{{ email }}" {{ field_validation('email') }} required>
+        {{ field_error('email') }}
+        <label for="account-password">Пароль</label>
+        <input id="account-password" name="password" type="password" maxlength="128"
+               autocomplete="{{ 'new-password' if register else 'current-password' }}"
+               {% if register %}minlength="12"{% endif %} {{ field_validation('password', 'password-hint' if register else '') }} required>
+        {% if register %}
+        <small id="password-hint">Щонайменше 12 символів.</small>
+        {{ field_error('password') }}
+        <label for="account-confirm-password">Повторіть пароль</label>
+        <input id="account-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="128"
+               {{ field_validation('confirm_password') }} required>
+        {{ field_error('confirm_password') }}
+        {% endif %}
+        <button type="submit" class="account-submit">{{ 'Зареєструватися' if register else 'Увійти' }}</button>
+    </form>
+    {% if register %}
+    <p class="account-switch">Уже маєте акаунт? <a href="{{ url_for('auth.login', next='cart' if return_to_cart else none) }}">Увійти</a></p>
+    {% else %}
+    <p class="account-switch">Вперше в магазині? <a href="{{ url_for('auth.register', next='cart' if return_to_cart else none) }}">Зареєструватися</a></p>
+    {% endif %}
+    </div>
+</section>
+{% endblock %}
