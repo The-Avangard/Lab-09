@@ -7,7 +7,8 @@ from flasgger import swag_from
 from flask import Blueprint, request
 
 import models
-from .api_common import MAX_SQLITE_ID, api_error, api_response
+from .api_common import MAX_SQLITE_ID, admin_api_spec, api_error, api_response
+from .auth import admin_api_required
 
 
 api_products_bp = Blueprint('api_products', __name__, url_prefix='/api')
@@ -365,13 +366,15 @@ def _create_product():
 
 
 @api_products_bp.post('/v1/products', endpoint='create_product_v1')
-@swag_from(_create_product_spec('v1'))
+@swag_from(admin_api_spec(_create_product_spec('v1'), requires_csrf=True))
+@admin_api_required
 def create_product_v1():
     return _create_product()
 
 
 @api_products_bp.post('/v2/products', endpoint='create_product_v2')
-@swag_from(_create_product_spec('v2'))
+@swag_from(admin_api_spec(_create_product_spec('v2'), requires_csrf=True))
+@admin_api_required
 def create_product_v2():
     return _create_product()
 
@@ -400,13 +403,15 @@ def _replace_product(product_id):
 
 
 @api_products_bp.put('/v1/products/<int:product_id>', endpoint='replace_product_v1')
-@swag_from(_replace_product_spec('v1'))
+@swag_from(admin_api_spec(_replace_product_spec('v1'), requires_csrf=True))
+@admin_api_required
 def replace_product_v1(product_id):
     return _replace_product(product_id)
 
 
 @api_products_bp.put('/v2/products/<int:product_id>', endpoint='replace_product_v2')
-@swag_from(_replace_product_spec('v2'))
+@swag_from(admin_api_spec(_replace_product_spec('v2'), requires_csrf=True))
+@admin_api_required
 def replace_product_v2(product_id):
     return _replace_product(product_id)
 
@@ -429,12 +434,14 @@ def _remove_product(product_id):
 
 
 @api_products_bp.delete('/v1/products/<int:product_id>', endpoint='remove_product_v1')
-@swag_from(_remove_product_spec('v1'))
+@swag_from(admin_api_spec(_remove_product_spec('v1'), requires_csrf=True))
+@admin_api_required
 def remove_product_v1(product_id):
     return _remove_product(product_id)
 
 
 @api_products_bp.delete('/v2/products/<int:product_id>', endpoint='remove_product_v2')
-@swag_from(_remove_product_spec('v2'))
+@swag_from(admin_api_spec(_remove_product_spec('v2'), requires_csrf=True))
+@admin_api_required
 def remove_product_v2(product_id):
     return _remove_product(product_id)

@@ -48,3 +48,15 @@ def client(app):
     with app.app_context():
         models.init_db()
     return app.test_client()
+
+
+@pytest.fixture
+def admin_client(app, client):
+    """Authenticate API integration tests against an isolated admin account."""
+    with app.app_context():
+        account_id = models.add_account('Test Admin', 'api-admin@example.test', 'unused', role='admin')
+    with client.session_transaction() as session:
+        session['account_id'] = account_id
+        session['csrf_token'] = 'test-csrf-token'
+    client.environ_base['HTTP_X_CSRF_TOKEN'] = 'test-csrf-token'
+    return client

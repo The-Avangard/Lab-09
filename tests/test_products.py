@@ -107,32 +107,32 @@ def test_validate_product_data_accepts_boundary_prices(price, expected_price):
 
 # Integration tests for product REST API endpoints
 
-def test_create_product_v1_and_get_product_returns_saved_data(client):
-    invalid = client.post(
+def test_create_product_v1_and_get_product_returns_saved_data(admin_client):
+    invalid = admin_client.post(
         "/api/v1/products",
         json=_valid_product_data(price=-1),
     )
     assert invalid.status_code == 400
     assert invalid.get_json()["details"]["price"]
 
-    created = _create_product(client, name="AVANGARD API Laptop")
+    created = _create_product(admin_client, name="AVANGARD API Laptop")
     assert created.status_code == 201
     created_product = created.get_json()
     assert created_product["name"] == "AVANGARD API Laptop"
     assert created_product["is_available"] is True
 
-    fetched = client.get(f"/api/v1/products/{created_product['id']}")
+    fetched = admin_client.get(f"/api/v1/products/{created_product['id']}")
     assert fetched.status_code == 200
     assert fetched.get_json()["id"] == created_product["id"]
     assert fetched.get_json()["price"] == pytest.approx(25000)
 
 
-def test_list_products_v2_filters_and_rejects_unknown_category(client):
-    created = _create_product(client, name="Unique API Laptop")
+def test_list_products_v2_filters_and_rejects_unknown_category(admin_client):
+    created = _create_product(admin_client, name="Unique API Laptop")
     assert created.status_code == 201
     product_id = created.get_json()["id"]
 
-    filtered = client.get(
+    filtered = admin_client.get(
         "/api/v2/products",
         query_string={"q": "Unique API", "category": "Ноутбук"},
     )
@@ -142,7 +142,7 @@ def test_list_products_v2_filters_and_rejects_unknown_category(client):
     assert body["version"] == "v2"
     assert [product["id"] for product in body["data"]] == [product_id]
 
-    invalid = client.get(
+    invalid = admin_client.get(
         "/api/v2/products",
         query_string={"category": "Невідома категорія"},
     )
@@ -154,12 +154,12 @@ def test_list_products_v2_filters_and_rejects_unknown_category(client):
     )
 
 
-def test_replace_and_delete_product_v2(client):
-    created = _create_product(client, name="Product before update")
+def test_replace_and_delete_product_v2(admin_client):
+    created = _create_product(admin_client, name="Product before update")
     assert created.status_code == 201
     product_id = created.get_json()["id"]
 
-    updated = client.put(
+    updated = admin_client.put(
         f"/api/v2/products/{product_id}",
         json=_valid_product_data(
             category="Стаціонарний ПК",
@@ -175,12 +175,12 @@ def test_replace_and_delete_product_v2(client):
     assert updated_body["data"]["category"] == "Стаціонарний ПК"
     assert updated_body["data"]["price"] == pytest.approx(49999.99)
 
-    deleted = client.delete(f"/api/v2/products/{product_id}")
+    deleted = admin_client.delete(f"/api/v2/products/{product_id}")
     assert deleted.status_code == 200
     assert deleted.get_json()["version"] == "v2"
     assert deleted.get_json()["data"] == {"deleted": True}
     assert deleted.get_json()["message"] == "Товар видалено."
 
-    missing = client.get(f"/api/v2/products/{product_id}")
+    missing = admin_client.get(f"/api/v2/products/{product_id}")
     assert missing.status_code == 404
     assert missing.get_json()["error"]["message"] == "Товар не знайдено."

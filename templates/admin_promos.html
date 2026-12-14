@@ -65,6 +65,7 @@
                                 action="{{ url_for('admin.delete_promo', promo_id=promo['id']) }}"
                                 method="post"
                             >
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="text-red-700 underline">
                                     Видалити
                                 </button>

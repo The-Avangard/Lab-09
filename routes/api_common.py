@@ -4,6 +4,23 @@ from flask import jsonify, request
 MAX_SQLITE_ID = (1 << 63) - 1
 
 
+def admin_api_spec(spec, *, requires_csrf=False):
+    spec['description'] += ' Потрібна активна сесія адміністратора.'
+    spec['responses'].update({
+        401: {'description': 'Потрібно увійти до акаунта адміністратора.'},
+        403: {'description': 'Недостатньо прав або відсутній дійсний токен CSRF.'},
+    })
+    if requires_csrf:
+        spec['parameters'].append({
+            'name': 'X-CSRF-Token',
+            'in': 'header',
+            'type': 'string',
+            'required': True,
+            'description': 'Токен поточної сесії з GET /account/csrf.',
+        })
+    return spec
+
+
 def _is_v2_request():
     """Return True when the current request uses the v2 URL prefix."""
     return request.path.startswith('/api/v2/')

@@ -24,6 +24,8 @@
     <a href="{{ url_for('admin.products') }}" class="button">Товари</a>
     <a href="{{ url_for('admin.clients') }}" class="button">Клієнти</a>
     <a href="{{ url_for('admin.promos') }}" class="button">Промокоди</a>
+    <a href="{{ url_for('admin.rentals') }}" class="button">Оренда</a>
+    <a href="{{ url_for('api_demo') }}" class="button">Демо API</a>
 </nav>
 
 <section class="catalog-section">
@@ -36,7 +38,7 @@
                 <tr class="border-b border-gray-300 text-left">
                     <th class="p-3">№</th>
                     <th class="p-3">Клієнт</th>
-                    <th class="p-3">Email</th>
+                    <th class="p-3">Контакти</th>
                     <th class="p-3">Сума</th>
                     <th class="p-3">Промокод</th>
                     <th class="p-3">Статус</th>
@@ -49,7 +51,7 @@
                 <tr class="border-b border-gray-200">
                     <td class="p-3">{{ order['id'] }}</td>
                     <td class="p-3">{{ order['customer_name'] }}</td>
-                    <td class="p-3">{{ order['email'] }}</td>
+                    <td class="p-3">{{ order['phone'] or order['email'] }}</td>
                     <td class="p-3">
                         {{ "{:,.0f}".format(order['total_price']).replace(",", " ") }} ₴
                     </td>
@@ -73,6 +75,7 @@
                                 method="post"
                                 onsubmit="return confirm('Видалити замовлення №{{ order['id'] }}?')"
                             >
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="text-red-700 underline">
                                     Видалити
                                 </button>
@@ -123,6 +126,7 @@
                                 method="post"
                                 onsubmit="return confirm('Видалити відгук №{{ item['id'] }}?')"
                             >
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="text-red-700 underline">
                                     Видалити
                                 </button>

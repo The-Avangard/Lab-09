@@ -84,8 +84,9 @@
                             <form
                                 action="{{ url_for('admin.delete_product', product_id=product['id']) }}"
                                 method="post"
-                                onsubmit="return confirm('Видалити товар «{{ product['name'] }}»?')"
+                                onsubmit="return confirm('Видалити цей товар?')"
                             >
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="text-red-700 underline">
                                     Видалити
                                 </button>
