@@ -1,60 +1,55 @@
 {% extends "base.html" %}
 
 {% block title %}Категорії | AVANGARD SHOP{% endblock %}
+{% block main_class %} storefront-page category-directory{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/storefront-pages.css', v=1) }}">
+{% endblock %}
 
 {% block content %}
-<section class="category-guide" aria-labelledby="category-guide-title">
-    <header class="category-guide-intro" data-reveal>
-        <p class="category-guide-kicker">AVANGARD SHOP · КАТЕГОРІЇ</p>
-        <h1 id="category-guide-title">Знайди своє.</h1>
-        <p>Три напрями, багато можливостей. Обери техніку для свого сценарію.</p>
-    </header>
-
-    <div class="category-guide-list">
-        <article class="category-guide-row" data-reveal>
-            <div class="category-guide-copy">
-                <p class="category-guide-label">01 · МОБІЛЬНІСТЬ І ПРОДУКТИВНІСТЬ</p>
-                <h2>Ноутбуки</h2>
-                <p>Навчання, робота й улюблені ігри — всюди з тобою. У каталозі є легкі повсякденні та потужні ігрові моделі.</p>
-                <div class="category-guide-tags"><span>Мобільність</span><span>Робота</span><span>Ігри</span></div>
-                <a class="category-guide-link" href="{{ url_for('shop.catalog', category='Ноутбук') }}">
-                    Переглянути ноутбуки
-                </a>
-            </div>
-            <a class="category-guide-visual" href="{{ url_for('shop.catalog', category='Ноутбук') }}" aria-label="Перейти до ноутбуків">
-                <img src="{{ url_for('static', filename='images/home-category-laptops.png') }}" alt="Ноутбуки для роботи, навчання та ігор" loading="lazy">
-            </a>
-        </article>
-
-        <article class="category-guide-row category-guide-row-reverse" data-reveal>
-            <div class="category-guide-copy">
-                <p class="category-guide-label">02 · ПОТУЖНІСТЬ ДЛЯ ІГОР І РОБОТИ</p>
-                <h2>Стаціонарні комп’ютери</h2>
-                <p>Продуктивність для творчих задач, багатозадачності та ігор у високій якості.</p>
-                <div class="category-guide-tags"><span>Потужність</span><span>Творчість</span></div>
-                <a class="category-guide-link" href="{{ url_for('shop.catalog', category='Стаціонарний ПК') }}">
-                    Переглянути комп’ютери
-                </a>
-            </div>
-            <a class="category-guide-visual" href="{{ url_for('shop.catalog', category='Стаціонарний ПК') }}" aria-label="Перейти до стаціонарних комп’ютерів">
-                <img src="{{ url_for('static', filename='images/home-category-computers.png') }}" alt="Стаціонарні комп’ютери для ігор і роботи" loading="lazy">
-            </a>
-        </article>
-
-        <article class="category-guide-row" data-reveal>
-            <div class="category-guide-copy">
-                <p class="category-guide-label">03 · ІГРИ ТА ВІДПОЧИНОК</p>
-                <h2>Ігрові приставки</h2>
-                <p>Домашні та портативні консолі для гри наодинці чи разом із друзями.</p>
-                <div class="category-guide-tags"><span>Розваги</span><span>Портативність</span></div>
-                <a class="category-guide-link" href="{{ url_for('shop.catalog', category='Приставка') }}">
-                    Переглянути приставки
-                </a>
-            </div>
-            <a class="category-guide-visual" href="{{ url_for('shop.catalog', category='Приставка') }}" aria-label="Перейти до ігрових приставок">
-                <img src="{{ url_for('static', filename='images/home-category-consoles.png') }}" alt="Ігрові приставки для домашніх розваг" loading="lazy">
-            </a>
-        </article>
+<header class="storefront-hero category-intro">
+    <div>
+        <h1>Категорії товарів</h1>
+        <p>Переходь до потрібного розділу й переглядай товари в каталозі.</p>
+        <nav class="category-jumps" aria-label="Групи товарів">
+            {% for group in category_groups %}
+            <a href="#category-group-{{ loop.index }}">{{ group }} <span aria-hidden="true">↓</span></a>
+            {% endfor %}
+        </nav>
     </div>
+    <a class="storefront-button" href="{{ url_for('shop.catalog') }}">Увесь каталог <span aria-hidden="true">↗</span></a>
+</header>
+
+{% set hardware = {
+    'Ноутбук': ('Ноутбуки', 'category-laptops.png'),
+    'Стаціонарний ПК': ('Стаціонарні ПК', 'category-computers.png'),
+    'Приставка': ('Ігрові приставки', 'category-consoles.png'),
+} %}
+{% for group, categories in category_groups.items() %}
+{% set group_id = 'category-group-' ~ loop.index %}
+<section class="directory-group" id="{{ group_id }}" aria-labelledby="{{ group_id }}-title">
+    <h2 id="{{ group_id }}-title" data-reveal>{{ group }}</h2>
+    <ul class="directory-grid" data-reveal>
+        {% for category in categories %}
+        {% set featured = hardware.get(category) %}
+        {% set image = url_for('static', filename='images/' ~ featured[1]) if featured else category_images.get(category) %}
+        <li>
+            <a class="directory-card{% if featured %} directory-card-featured{% endif %}"
+               href="{{ url_for('shop.catalog', category=category) }}" data-category="{{ category }}">
+                {% if image %}
+                <span class="directory-photo">
+                    <img src="{{ image }}" alt="" loading="lazy" decoding="async">
+                </span>
+                {% endif %}
+                <span class="directory-info">
+                    <strong>{{ featured[0] if featured else category }}</strong>
+                    <span>У каталозі · {{ category_counts[category] }}</span>
+                </span>
+                <span class="directory-arrow" aria-hidden="true">↗</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
 </section>
+{% endfor %}
 {% endblock %}
