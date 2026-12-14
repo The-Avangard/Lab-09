@@ -27,14 +27,51 @@
             <dt class="font-semibold">Клієнт</dt>
             <dd>{{ order['customer_name'] }}</dd>
         </div>
+        {% if order['phone'] %}
+        <div>
+            <dt class="font-semibold">Телефон</dt>
+            <dd><a href="tel:{{ order['phone'] }}">{{ order['phone'] }}</a></dd>
+        </div>
+        {% endif %}
+        {% if order['email'] %}
         <div>
             <dt class="font-semibold">Електронна пошта</dt>
             <dd><a href="mailto:{{ order['email'] }}">{{ order['email'] }}</a></dd>
         </div>
+        {% endif %}
         <div>
             <dt class="font-semibold">Адреса доставки</dt>
             <dd>{{ order['address'] }}</dd>
         </div>
+        {% if checkout_details.delivery %}
+        <div>
+            <dt class="font-semibold">Спосіб отримання</dt>
+            <dd>{{ checkout_details.delivery }}</dd>
+        </div>
+        {% endif %}
+        {% if checkout_details.payment %}
+        <div>
+            <dt class="font-semibold">Оплата</dt>
+            <dd>{{ checkout_details.payment }}</dd>
+        </div>
+        {% endif %}
+        {% if checkout_details.installments %}
+        {% set plan = checkout_details.installments %}
+        <div>
+            <dt class="font-semibold">Заявка на оплату частинами</dt>
+            <dd>Кількість платежів — {{ plan.count }}</dd>
+            <dd>Платіж — {{ (plan.payment_cents / 100) | money }}</dd>
+            {% if plan.last_payment_cents != plan.payment_cents %}
+            <dd>Останній платіж — {{ (plan.last_payment_cents / 100) | money }}</dd>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% if checkout_details.recipient_name %}
+        <div>
+            <dt class="font-semibold">Інший одержувач</dt>
+            <dd>{{ checkout_details.recipient_name }} · <a href="tel:{{ checkout_details.recipient_phone }}">{{ checkout_details.recipient_phone }}</a></dd>
+        </div>
+        {% endif %}
         <div>
             <dt class="font-semibold">Дата створення</dt>
             <dd>{{ order['created_at'] }}</dd>
@@ -77,7 +114,12 @@
             <tbody>
                 {% for item in items %}
                 <tr class="border-b border-gray-200">
-                    <td class="p-3">{{ item['name'] }}</td>
+                    <td class="p-3">
+                        {{ item['name'] }}
+                        {% for plan in protection[loop.index0] %}
+                        <div class="text-sm">{{ plan.label }} · {{ '1 рік' if plan.years == 1 else '2 роки' }} · {{ plan.price | money }} за одиницю</div>
+                        {% endfor %}
+                    </td>
                     <td class="p-3">
                         {{ "{:,.0f}".format(item['unit_price']).replace(",", " ") }} ₴
                     </td>
@@ -102,6 +144,7 @@
         method="post"
         class="mt-4 flex flex-wrap items-end gap-3"
     >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div>
             <label for="status" class="mb-1 block font-semibold">Новий статус</label>
             <select
@@ -131,6 +174,7 @@
         method="post"
         onsubmit="return confirm('Видалити замовлення №{{ order['id'] }}?')"
     >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" class="text-red-700 underline">
             Видалити замовлення
         </button>
