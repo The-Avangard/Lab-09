@@ -5,16 +5,43 @@ Connections are scoped to one Flask application context and closed by
 as parameters rather than interpolated into query strings.
 """
 
+import json
+import re
 import sqlite3
-from datetime import datetime
+from datetime import date, datetime
+from pathlib import Path
 
 from flask import current_app, g
 
+from shop_options import INSTALLMENT_COUNTS, MAX_RENTAL_DAYS, PAYMENT_METHODS, protection_plans, rental_daily_rate
+
 
 ORDER_STATUSES = ("Нове", "В обробці", "Відправлено", "Доставлено", "Скасовано")
-PRODUCT_CATEGORIES = ("Ноутбук", "Стаціонарний ПК", "Приставка")
+CATALOG_CATEGORY_GROUPS = {
+    "Техніка": ("Ноутбук", "Стаціонарний ПК", "Приставка"),
+    "Ігри для приставок": ("Ігри для Xbox", "Ігри для PS4", "Ігри для PS5"),
+    "Комп’ютерна периферія": ("Навушники", "Клавіатури", "Миші"),
+}
+PRODUCT_CATEGORIES = tuple(category for group in CATALOG_CATEGORY_GROUPS.values() for category in group)
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS accounts (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    name          TEXT NOT NULL,
+    email         TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role          TEXT NOT NULL DEFAULT 'customer' CHECK (role IN ('customer', 'admin')),
+    created_at    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS account_settings (
+    account_id      INTEGER PRIMARY KEY REFERENCES accounts (id) ON DELETE CASCADE,
+    phone           TEXT NOT NULL DEFAULT '',
+    delivery_method TEXT NOT NULL DEFAULT '',
+    delivery_city   TEXT NOT NULL DEFAULT '',
+    delivery_address TEXT NOT NULL DEFAULT ''
+);
+
 CREATE TABLE IF NOT EXISTS clients (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     name       TEXT NOT NULL,
@@ -45,12 +72,23 @@ CREATE TABLE IF NOT EXISTS products (
     created_at     TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS product_showcase (
+    product_id INTEGER PRIMARY KEY REFERENCES products (id) ON DELETE CASCADE,
+    seed_name TEXT NOT NULL UNIQUE,
+    image_urls TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    spec_scope TEXT NOT NULL DEFAULT ''
+);
+
 CREATE TABLE IF NOT EXISTS orders (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     client_id   INTEGER,
+    account_id  INTEGER REFERENCES accounts (id) ON DELETE SET NULL,
     customer_name TEXT NOT NULL,
     email       TEXT NOT NULL,
+    phone       TEXT NOT NULL DEFAULT '',
     address     TEXT NOT NULL,
+    checkout_details TEXT NOT NULL DEFAULT '{}',
     total_price REAL NOT NULL CHECK (total_price >= 0),
     promo_code  TEXT NOT NULL DEFAULT '',
     discount_amount REAL NOT NULL DEFAULT 0 CHECK (discount_amount >= 0),
@@ -58,6 +96,45 @@ CREATE TABLE IF NOT EXISTS orders (
     created_at  TEXT NOT NULL,
     FOREIGN KEY (client_id) REFERENCES clients (id) ON DELETE SET NULL
 );
+
+CREATE TABLE IF NOT EXISTS rental_requests (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id    INTEGER REFERENCES products (id) ON DELETE SET NULL,
+    account_id    INTEGER REFERENCES accounts (id) ON DELETE SET NULL,
+    product_name  TEXT NOT NULL,
+    customer_name TEXT NOT NULL,
+    phone         TEXT NOT NULL,
+    pickup_date   TEXT NOT NULL,
+    return_date   TEXT NOT NULL CHECK (return_date > pickup_date),
+    daily_rate    INTEGER NOT NULL CHECK (daily_rate > 0),
+    total_price   INTEGER NOT NULL CHECK (total_price > 0),
+    status        TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'confirmed', 'declined', 'cancelled')),
+    created_at    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS order_status_events (
+    id         INTEGER PRIMARY KEY,
+    order_id   INTEGER NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
+    status     TEXT NOT NULL,
+    created_at TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_order_status_events_order ON order_status_events (order_id);
+
+CREATE TRIGGER IF NOT EXISTS order_status_on_create
+AFTER INSERT ON orders
+BEGIN
+    INSERT INTO order_status_events (order_id, status, created_at)
+    VALUES (NEW.id, NEW.status, NEW.created_at);
+END;
+
+CREATE TRIGGER IF NOT EXISTS order_status_on_change
+AFTER UPDATE OF status ON orders
+WHEN OLD.status IS NOT NEW.status
+BEGIN
+    INSERT INTO order_status_events (order_id, status, created_at)
+    VALUES (NEW.id, NEW.status, datetime('now', 'localtime'));
+END;
 
 -- Junction table for the many-to-many relationship between orders and products.
 -- unit_price preserves the price that applied when the order was placed.
@@ -67,6 +144,7 @@ CREATE TABLE IF NOT EXISTS order_items (
     product_id INTEGER NOT NULL,
     quantity   INTEGER NOT NULL CHECK (quantity > 0),
     unit_price REAL NOT NULL CHECK (unit_price >= 0),
+    protection TEXT NOT NULL DEFAULT '[]',
     FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE,
     FOREIGN KEY (product_id) REFERENCES products (id) ON DELETE RESTRICT
 );
@@ -87,6 +165,8 @@ CREATE TABLE IF NOT EXISTS app_migrations (
 CREATE INDEX IF NOT EXISTS idx_products_category ON products (category);
 CREATE INDEX IF NOT EXISTS idx_orders_client ON orders (client_id);
 CREATE INDEX IF NOT EXISTS idx_feedback_created ON feedback (created_at);
+CREATE INDEX IF NOT EXISTS idx_rental_period ON rental_requests (product_id, status, pickup_date, return_date);
+CREATE INDEX IF NOT EXISTS idx_rental_account ON rental_requests (account_id);
 """
 
 
@@ -344,23 +424,114 @@ def close_db(exception=None):
         db.close()
 
 
+def apply_product_showcase(db, entries):
+    """Enrich the existing sample products while keeping IDs and stored orders."""
+    assigned_names = {
+        row['seed_name'] for row in db.execute('SELECT seed_name FROM product_showcase')
+    }
+
+    for category, name, _, seed_specs, _, image_url in INITIAL_PRODUCTS:
+        if name in assigned_names:
+            continue
+        entry = entries[name]
+        display_name = entry.get('display_name', name)
+        row = db.execute(
+            '''SELECT id, specifications FROM products
+               WHERE category = ? AND name IN (?, ?) AND image_url = ?
+               ORDER BY is_available DESC, id LIMIT 1''',
+            (category, name, display_name, image_url),
+        ).fetchone()
+        if row is None:
+            continue
+
+        specs = row['specifications']
+        if specs == seed_specs:
+            specs = entry.get('replaces_specs', specs)
+        specs = ' · '.join(filter(None, (specs, entry['specifications'])))
+        db.execute(
+            'UPDATE products SET name = ?, specifications = ? WHERE id = ?',
+            (display_name, specs, row['id']),
+        )
+        db.execute(
+            '''INSERT INTO product_showcase (product_id, seed_name, image_urls, source_url, spec_scope)
+               VALUES (?, ?, ?, ?, ?)''',
+            (row['id'], name, json.dumps(entry['images']), entry['source'], entry.get('scope', '')),
+        )
+
+
+def apply_catalog_expansion(db):
+    """Import the expanded catalog once without replacing existing products."""
+    version = 'catalog-expansion-games-and-peripherals'
+    if db.execute('SELECT 1 FROM app_migrations WHERE version = ?', (version,)).fetchone():
+        return
+
+    entries = json.loads(Path(__file__).with_name('catalog_expansion.json').read_text(encoding='utf-8'))
+    timestamp = now()
+    for entry in entries:
+        name, category = entry['name'], entry['category']
+        if db.execute('SELECT 1 FROM products WHERE name = ? AND category = ?', (name, category)).fetchone():
+            continue
+
+        images = entry['images']
+        cursor = db.execute(
+            '''INSERT INTO products (name, category, description, specifications, price, image_url, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?)''',
+            (name, category, entry['description'], entry['specifications'], entry['price'], images[0], timestamp),
+        )
+        if len(images) > 1:
+            db.execute(
+                '''INSERT INTO product_showcase (product_id, seed_name, image_urls, source_url)
+                   VALUES (?, ?, ?, ?)''',
+                (cursor.lastrowid, name, json.dumps(images), ''),
+            )
+    db.execute('INSERT INTO app_migrations (version, applied_at) VALUES (?, ?)', (version, timestamp))
+
+
 def init_db():
     """Create tables and add the current demo catalog and promotion data."""
     db = get_db()
+    entries = json.loads(Path(__file__).with_name('catalog_showcase.json').read_text(encoding='utf-8'))
     db.executescript(SCHEMA)
     with db:
         db.executemany(
             '''INSERT INTO products
                (category, name, description, specifications, price, image_url, created_at)
                SELECT ?, ?, ?, ?, ?, ?, ?
-               WHERE NOT EXISTS (SELECT 1 FROM products WHERE name = ?)''',
-            [(*product, now(), product[1]) for product in INITIAL_PRODUCTS],
+               WHERE NOT EXISTS (
+                   SELECT 1 FROM products
+                   WHERE name = ? OR (name = ? AND image_url = ?)
+               ) AND NOT EXISTS (SELECT 1 FROM product_showcase WHERE seed_name = ?)''',
+            [
+                (*product, now(), product[1], entries[product[1]].get('display_name', product[1]), product[5], product[1])
+                for product in INITIAL_PRODUCTS
+            ],
         )
         db.execute(
             '''INSERT OR IGNORE INTO promo_codes (code, discount_percent, is_active, created_at)
                VALUES (?, ?, ?, ?)''',
             ('AVANGARD10', 10, 1, now()),
         )
+        order_columns = {row['name'] for row in db.execute('PRAGMA table_info(orders)')}
+        if 'phone' not in order_columns:
+            db.execute("ALTER TABLE orders ADD COLUMN phone TEXT NOT NULL DEFAULT ''")
+        if 'account_id' not in order_columns:
+            db.execute('ALTER TABLE orders ADD COLUMN account_id INTEGER REFERENCES accounts (id) ON DELETE SET NULL')
+        if 'checkout_details' not in order_columns:
+            db.execute("ALTER TABLE orders ADD COLUMN checkout_details TEXT NOT NULL DEFAULT '{}'")
+        if not any(row['name'] == 'protection' for row in db.execute('PRAGMA table_info(order_items)')):
+            db.execute("ALTER TABLE order_items ADD COLUMN protection TEXT NOT NULL DEFAULT '[]'")
+        db.execute('CREATE INDEX IF NOT EXISTS idx_orders_account ON orders (account_id)')
+        # Older orders have a current status, but no timestamp for its last change.
+        db.execute(
+            '''INSERT INTO order_status_events (order_id, status, created_at)
+               SELECT id, status, CASE WHEN status = ? THEN created_at END
+               FROM orders
+               WHERE NOT EXISTS (
+                   SELECT 1 FROM order_status_events WHERE order_id = orders.id
+               )''',
+            (ORDER_STATUSES[0],),
+        )
+
         migration_version = 'replace-old-demo-catalog-2026-11'
         migration_applied = db.execute(
             'SELECT 1 FROM app_migrations WHERE version = ?',
@@ -417,6 +588,63 @@ def init_db():
                 'INSERT INTO app_migrations (version, applied_at) VALUES (?, ?)',
                 (DEMO_CATALOG_COPY_MIGRATION, now()),
             )
+
+        apply_product_showcase(db, entries)
+        apply_catalog_expansion(db)
+
+
+# ------------------------------------------------------------------ accounts
+
+def get_account(account_id):
+    return get_db().execute(
+        """SELECT a.id, a.name, a.email, a.role, COALESCE(s.phone, '') AS phone,
+                  COALESCE(s.delivery_method, '') AS delivery_method,
+                  COALESCE(s.delivery_city, '') AS delivery_city,
+                  COALESCE(s.delivery_address, '') AS delivery_address
+           FROM accounts AS a LEFT JOIN account_settings AS s ON s.account_id = a.id
+           WHERE a.id = ?""",
+        (account_id,),
+    ).fetchone()
+
+
+def get_account_credentials(email):
+    return get_db().execute(
+        'SELECT id, password_hash, role FROM accounts WHERE email = ?', (email,)
+    ).fetchone()
+
+
+def add_account(name, email, password_hash, role='customer'):
+    db = get_db()
+    with db:
+        cursor = db.execute(
+            '''INSERT INTO accounts (name, email, password_hash, role, created_at)
+               VALUES (?, ?, ?, ?, ?) ON CONFLICT (email) DO NOTHING''',
+            (name, email, password_hash, role, now()),
+        )
+    return cursor.lastrowid if cursor.rowcount else None
+
+
+def update_account_profile(account_id, name, phone):
+    db = get_db()
+    with db:
+        db.execute('UPDATE accounts SET name = ? WHERE id = ?', (name, account_id))
+        db.execute(
+            '''INSERT INTO account_settings (account_id, phone) VALUES (?, ?)
+               ON CONFLICT (account_id) DO UPDATE SET phone = excluded.phone''',
+            (account_id, phone),
+        )
+
+
+def update_account_delivery(account_id, method, city, address):
+    db = get_db()
+    with db:
+        db.execute(
+            '''INSERT INTO account_settings (account_id, delivery_method, delivery_city, delivery_address)
+               VALUES (?, ?, ?, ?)
+               ON CONFLICT (account_id) DO UPDATE SET delivery_method = excluded.delivery_method,
+                   delivery_city = excluded.delivery_city, delivery_address = excluded.delivery_address''',
+            (account_id, method, city, address),
+        )
 
 
 # ------------------------------------------------------------------- clients
@@ -523,6 +751,13 @@ def get_product(product_id):
     return get_db().execute('SELECT * FROM products WHERE id = ?', (product_id,)).fetchone()
 
 
+def get_product_showcase(product_id):
+    return get_db().execute(
+        'SELECT image_urls, source_url, spec_scope FROM product_showcase WHERE product_id = ?',
+        (product_id,),
+    ).fetchone()
+
+
 def get_products_by_ids(ids):
     ids = list(ids)
     if not ids:
@@ -621,8 +856,30 @@ def delete_promo_code(promo_id):
 
 # -------------------------------------------------------------------- orders
 
-def create_order(customer_name, email, address, cart, client_id=None, promo_code=''):
-    """Create an order atomically, linking or creating its client by email."""
+def normalize_order_phone(phone):
+    """Normalize a Ukrainian local number or an international phone number."""
+    if not isinstance(phone, str) or not re.fullmatch(r'\+?[0-9() .-]{1,30}', phone):
+        raise ValueError('Вкажіть коректний номер телефону, наприклад +380 50 123 45 67.')
+    digits = re.sub(r'[^0-9]', '', phone)
+    if not phone.startswith('+'):
+        if digits.startswith('00'):
+            digits = digits[2:]
+        elif len(digits) == 10 and digits.startswith('0'):
+            digits = '38' + digits
+    if not re.fullmatch(r'[1-9][0-9]{9,14}', digits):
+        raise ValueError('Вкажіть коректний номер телефону, наприклад +380 50 123 45 67.')
+    return '+' + digits
+
+
+def create_order(customer_name, email, address, cart, client_id=None, promo_code='',
+                 *, phone='', account_id=None, checkout_details=None, selected_protection=None,
+                 installments=None):
+    """Create an order and retain the contact details supplied for this purchase."""
+    normalized_email = email.strip().lower()
+    normalized_phone = normalize_order_phone(phone.strip()) if phone else ''
+    if not normalized_email and not normalized_phone:
+        raise ValueError('Вкажіть телефон або електронну адресу для замовлення.')
+
     normalized_cart = {}
     for raw_product_id, raw_quantity in cart.items():
         try:
@@ -637,12 +894,26 @@ def create_order(customer_name, email, address, cart, client_id=None, promo_code
     products = get_products_by_ids(normalized_cart.keys())
     if not products:
         raise ValueError('Кошик порожній')
-    if len(products) != len(normalized_cart):
+    if len(products) != len(normalized_cart) or any(not product['is_available'] for product in products):
         raise ValueError('Один або кілька товарів більше недоступні')
 
     subtotal = round(
         sum(product['price'] * normalized_cart[product['id']] for product in products), 2
     )
+    protection_by_product = {}
+    protection_total = 0
+    selected_protection = selected_protection or {}
+    for product in products:
+        product_id = product['id']
+        requested_plans = selected_protection.get(product_id, {})
+        plans = []
+        for key, label, first_price, second_price in protection_plans(product['category']):
+            years = requested_plans.get(key)
+            if years in (1, 2):
+                price = first_price if years == 1 else second_price
+                plans.append({'label': label, 'years': years, 'price': price})
+                protection_total += price * normalized_cart[product_id]
+        protection_by_product[product_id] = plans
     normalized_promo = promo_code.strip().upper()
     discount_amount = 0
     if normalized_promo:
@@ -650,39 +921,49 @@ def create_order(customer_name, email, address, cart, client_id=None, promo_code
         if promotion is None or not promotion['is_active']:
             raise ValueError('Промокод не знайдено або він неактивний.')
         discount_amount = round(subtotal * promotion['discount_percent'] / 100, 2)
-    total = round(subtotal - discount_amount, 2)
+    total = round(subtotal - discount_amount + protection_total, 2)
+
+    checkout_details = dict(checkout_details or {})
+    if installments is not None:
+        if installments not in INSTALLMENT_COUNTS:
+            raise ValueError('Оберіть доступну кількість платежів.')
+        payment_cents, remainder = divmod(round(total * 100), installments)
+        if not payment_cents:
+            raise ValueError('Сума замовлення замала для вибраної кількості платежів.')
+        checkout_details.update(
+            payment=PAYMENT_METHODS['installments'],
+            installments={
+                'count': installments,
+                'payment_cents': payment_cents,
+                'last_payment_cents': payment_cents + remainder,
+            },
+        )
 
     db = get_db()
-    normalized_email = email.strip().lower()
     with db:
-        if client_id is None:
-            client = db.execute(
-                'SELECT id FROM clients WHERE email = ?',
-                (normalized_email,),
-            ).fetchone()
-            if client is None:
-                client_cursor = db.execute(
-                    '''INSERT INTO clients (name, email, phone, created_at)
-                       VALUES (?, ?, ?, ?)''',
-                    (customer_name.strip(), normalized_email, '', now()),
-                )
-                client_id = client_cursor.lastrowid
-            else:
-                client_id = client['id']
+        if client_id is None and normalized_email:
+            db.execute(
+                '''INSERT INTO clients (name, email, phone, created_at)
+                   VALUES (?, ?, ?, ?) ON CONFLICT (email) DO NOTHING''',
+                (customer_name.strip(), normalized_email, normalized_phone, now()),
+            )
+            client_id = get_client_by_email(normalized_email)['id']
 
         cursor = db.execute(
             '''INSERT INTO orders
-               (client_id, customer_name, email, address, total_price, promo_code,
+               (client_id, account_id, customer_name, email, phone, address, checkout_details, total_price, promo_code,
                 discount_amount, status, created_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)''',
-            (client_id, customer_name.strip(), normalized_email, address.strip(),
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
+            (client_id, account_id, customer_name.strip(), normalized_email, normalized_phone, address.strip(),
+             json.dumps(checkout_details, ensure_ascii=False),
              total, normalized_promo, discount_amount, ORDER_STATUSES[0], now()),
         )
         order_id = cursor.lastrowid
         db.executemany(
-            '''INSERT INTO order_items (order_id, product_id, quantity, unit_price)
-               VALUES (?, ?, ?, ?)''',
-            [(order_id, product['id'], normalized_cart[product['id']], product['price'])
+            '''INSERT INTO order_items (order_id, product_id, quantity, unit_price, protection)
+               VALUES (?, ?, ?, ?, ?)''',
+            [(order_id, product['id'], normalized_cart[product['id']], product['price'],
+              json.dumps(protection_by_product[product['id']], ensure_ascii=False))
              for product in products],
         )
     return order_id
@@ -690,6 +971,15 @@ def create_order(customer_name, email, address, cart, client_id=None, promo_code
 
 def get_orders():
     return get_db().execute('SELECT * FROM orders ORDER BY id DESC').fetchall()
+
+
+def get_account_orders(account_id):
+    return get_db().execute(
+        """SELECT id, total_price, status, created_at,
+                  json_extract(checkout_details, '$.installments.count') AS installment_count
+           FROM orders WHERE account_id = ? ORDER BY id DESC""",
+        (account_id,),
+    ).fetchall()
 
 
 def get_order(order_id):
@@ -700,7 +990,7 @@ def get_order_details(order_id):
     db = get_db()
     order = db.execute('SELECT * FROM orders WHERE id = ?', (order_id,)).fetchone()
     items = db.execute(
-        '''SELECT p.name, oi.quantity, oi.unit_price,
+        '''SELECT p.name, oi.quantity, oi.unit_price, oi.protection,
                   (oi.quantity * oi.unit_price) AS subtotal
            FROM order_items AS oi
            JOIN products AS p ON p.id = oi.product_id
@@ -718,8 +1008,116 @@ def update_order_status(order_id, status):
         db.execute('UPDATE orders SET status = ? WHERE id = ?', (status, order_id))
 
 
+def get_order_receipt(order_id, account_id):
+    """Return the receipt for the order owner or for a session-verified guest order."""
+    order, items = get_order_details(order_id)
+    if order is None or order['account_id'] != account_id:
+        return None
+    receipt_items = [
+        {**dict(item), 'plans': json.loads(item['protection'])}
+        for item in items
+    ]
+    return {
+        'order': order,
+        'items': receipt_items,
+        'subtotal': round(sum(item['subtotal'] for item in receipt_items), 2),
+        'protection_total': round(sum(
+            plan['price'] * item['quantity']
+            for item in receipt_items
+            for plan in item['plans']
+        ), 2),
+        'checkout_details': json.loads(order['checkout_details']),
+    }
+
+
+def get_order_status_history(order_id):
+    return get_db().execute(
+        '''SELECT status, created_at FROM order_status_events
+           WHERE order_id = ? ORDER BY id''',
+        (order_id,),
+    ).fetchall()
+
+
 def delete_order(order_id):
-    """The database removes related order_items through ON DELETE CASCADE."""
+    """Remove the order and its dependent items and status events."""
     db = get_db()
     with db:
         db.execute('DELETE FROM orders WHERE id = ?', (order_id,))
+
+
+# ------------------------------------------------------------------- rentals
+
+def rental_period_taken(product_id, pickup_date, return_date):
+    return get_db().execute(
+        '''SELECT 1 FROM rental_requests
+           WHERE product_id = ? AND status = 'confirmed' AND pickup_date < ? AND return_date > ?
+           LIMIT 1''',
+        (product_id, return_date, pickup_date),
+    ).fetchone() is not None
+
+
+def create_rental_request(product_id, customer_name, phone, pickup_date, return_date, account_id=None):
+    days = (return_date - pickup_date).days
+    if pickup_date < date.today() or not 1 <= days <= MAX_RENTAL_DAYS:
+        raise ValueError(f'Виберіть майбутній період оренди тривалістю від 1 до {MAX_RENTAL_DAYS} діб.')
+
+    db = get_db()
+    with db:
+        db.execute('BEGIN IMMEDIATE')
+        product = get_product(product_id)
+        rate = rental_daily_rate(product) if product and product['is_available'] else None
+        if rate is None:
+            raise ValueError('Цей товар зараз недоступний для оренди.')
+        if rental_period_taken(product_id, pickup_date.isoformat(), return_date.isoformat()):
+            raise ValueError('Цей товар уже заброньовано на частину вибраного періоду. Виберіть інші дати.')
+        existing = db.execute(
+            '''SELECT 1 FROM rental_requests
+               WHERE product_id = ? AND phone = ? AND pickup_date = ? AND return_date = ? AND status = 'pending' ''',
+            (product_id, phone, pickup_date.isoformat(), return_date.isoformat()),
+        ).fetchone()
+        if existing:
+            raise ValueError('Заявка на цей товар і період уже на розгляді.')
+
+        cursor = db.execute(
+            '''INSERT INTO rental_requests
+               (product_id, account_id, product_name, customer_name, phone, pickup_date,
+                return_date, daily_rate, total_price, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''',
+            (product_id, account_id, product['name'], customer_name, phone, pickup_date.isoformat(),
+             return_date.isoformat(), rate, rate * days, now()),
+        )
+        return cursor.lastrowid
+
+
+def get_rental_requests(account_id=None):
+    db = get_db()
+    if account_id is not None:
+        return db.execute(
+            'SELECT * FROM rental_requests WHERE account_id = ? ORDER BY id DESC',
+            (account_id,),
+        ).fetchall()
+    return db.execute('SELECT * FROM rental_requests ORDER BY id DESC').fetchall()
+
+
+def change_rental_status(rental_id, status):
+    db = get_db()
+    with db:
+        db.execute('BEGIN IMMEDIATE')
+        rental = db.execute('SELECT * FROM rental_requests WHERE id = ?', (rental_id,)).fetchone()
+        if rental is None:
+            return False
+
+        transitions = {'pending': {'confirmed', 'declined'}, 'confirmed': {'cancelled'}}
+        if status not in transitions.get(rental['status'], ()):
+            raise ValueError('Для цієї заявки така зміна статусу недоступна.')
+        if status == 'confirmed':
+            product = get_product(rental['product_id'])
+            if product is None or not product['is_available']:
+                raise ValueError('Товар зараз недоступний.')
+            if rental['pickup_date'] < date.today().isoformat():
+                raise ValueError('Дата отримання за цією заявкою вже минула.')
+            if rental_period_taken(rental['product_id'], rental['pickup_date'], rental['return_date']):
+                raise ValueError('На цей період уже є підтверджена оренда цього товару.')
+
+        db.execute('UPDATE rental_requests SET status = ? WHERE id = ?', (status, rental_id))
+    return True
