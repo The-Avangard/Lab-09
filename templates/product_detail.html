@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+{% from "cart_money.html" import money %}
+
+{% block title %}{{ product['name'] }} | AVANGARD SHOP{% endblock %}
+{% block main_class %} product-detail-main{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/product-detail.css', v=16) }}">
+<script src="{{ url_for('static', filename='js/product-detail.js', v=6) }}" defer></script>
+{% endblock %}
+
+{% block content %}
+{% set price = "{:,.2f}".format(product['price']) %}
+{% set service = ('Сервісне обслуговування', 'Сервіс перевіряє пристрій, визначає причину несправності та пояснює, які дії покриває пакет.') %}
+{% set setup = ('Налаштування після сервісу', 'Після ремонту або заміни можна отримати допомогу з першим запуском і базовими параметрами пристрою.') %}
+{% set protection_options = {
+    'breakdown': ([
+        ('Діагностика та ремонт', 'Після закінчення гарантії магазину пакет покриває діагностику та ремонт внутрішніх несправностей у межах строку захисту.'),
+        ('Профілактичне очищення', 'Для пристроїв із системою охолодження сервіс очищає її від пилу та перевіряє стан термоінтерфейсу.'),
+        ('Технічна підтримка', 'Допомога з первинною перевіркою, якщо пристрій вимикається, перегрівається або не запускається.'),
+    ], 'Удари, падіння, потрапляння рідини та звичайне зношення.'),
+    'screen': ([
+        ('Відновлення дисплея', 'Сервіс оцінює випадкове пошкодження вбудованого дисплея та визначає, чи допоможе ремонт, чи потрібна заміна.'),
+        ('Перевірка зображення', 'Після ремонту перевіряють відображення кольорів, підсвічування та роботу дисплея.'),
+        setup,
+    ], 'Пошкодження корпусу, клавіатури й інших деталей, що не належать до дисплея.'),
+    'replacement': ([
+        ('Пріоритетна діагностика', 'Звернення обробляється першочергово, щоб підтвердити, чи підпадає несправність під умови пакета.'),
+        ('Заміна на рівноцінний пристрій', 'Якщо сервіс підтвердить несправність, яку покриває пакет, можна отримати такий самий або рівноцінний пристрій.'),
+        service,
+        setup,
+    ], 'Втрата, крадіжка, косметичні пошкодження та несправності поза умовами пакета.'),
+} %}
+<article class="product-detail" aria-labelledby="product-title" data-product-price="{{ price.replace(',', '') }}">
+    <nav class="product-trail" aria-label="Шлях до товару">
+        <ol>
+            <li><a href="{{ url_for('shop.catalog') }}">Каталог</a></li>
+            <li><a href="{{ url_for('shop.catalog', category=product['category']) }}">{{ product['category'] }}</a></li>
+            <li aria-current="page">{{ product['name'] }}</li>
+        </ol>
+    </nav>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="product-notice{% if category == 'error' %} product-notice-error{% endif %}" role="status">{{ message }}</p>
+    {% endfor %}
+
+    <div class="product-detail-grid">
+        <div class="product-detail-media">
+            <div class="product-detail-photo">
+                {% if photos %}
+                <img src="{{ photos[0] }}" alt="{{ product['name'] }}" fetchpriority="high" data-gallery-main>
+                <p class="product-photo-error" data-gallery-error hidden>Фото тимчасово недоступне</p>
+                {% else %}
+                <p>Фото тимчасово відсутнє</p>
+                {% endif %}
+            </div>
+            {% if photos|length > 1 %}
+            <div class="product-gallery" role="group" aria-label="Фото товару" data-gallery hidden>
+                <div class="product-gallery-controls">
+                    <button class="product-gallery-arrow" type="button" data-gallery-step="-1" aria-label="Попереднє фото">‹</button>
+                    <div class="product-gallery-thumbnails" data-gallery-thumbnails>
+                        {% for photo in photos %}
+                        <button class="product-gallery-thumb" type="button" data-gallery-photo="{{ photo }}"
+                                aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="Фото {{ loop.index }} з {{ photos|length }}">
+                            <span aria-hidden="true">{{ loop.index }}</span>
+                            <img src="{{ photo }}" alt="" loading="lazy" decoding="async">
+                        </button>
+                        {% endfor %}
+                    </div>
+                    <button class="product-gallery-arrow" type="button" data-gallery-step="1" aria-label="Наступне фото">›</button>
+                </div>
+                <p class="product-gallery-status" aria-live="polite" aria-atomic="true" data-gallery-status>Фото 1 з {{ photos|length }}</p>
+            </div>
+            {% endif %}
+            {% if specifications %}
+            <div class="product-quick-specs">
+                <h2>Коротко про товар</h2>
+                {% if quick_specs %}
+                <ul class="product-spec-grid">
+                    {% for key, label, value in quick_specs %}
+                    <li class="product-spec product-spec-{{ key }}">
+                        <span class="product-spec-icon" aria-hidden="true">
+                            {% if key == 'graphics' %}
+                            <span class="product-spec-graphics-mark">GPU</span>
+                            {% else %}
+                            <img src="{{ url_for('static', filename='images/product-specs/' ~ key ~ '.png') }}" alt="">
+                            {% endif %}
+                        </span>
+                        <strong>{{ label }}</strong>
+                        <span class="product-spec-value">{{ value }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <ul class="product-spec-grid product-spec-text">
+                    {% for value in specifications[:4] %}
+                    <li>{{ value }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="product-detail-summary">
+            <header class="product-summary-heading">
+                <div class="product-detail-meta">
+                    <span>{{ product['category'] }}</span>
+                    <span>Код товару {{ product['id'] }}</span>
+                </div>
+                <h1 id="product-title">{{ product['name'] }}</h1>
+
+                <div class="product-detail-offer">
+                    <p class="product-detail-price">{{ price.removesuffix('.00').replace(',', ' ').replace('.', ',') }} <span>грн</span></p>
+                    <p class="product-detail-stock{% if not product['is_available'] %} product-detail-unavailable{% endif %}">
+                        {{ 'Є в наявності' if product['is_available'] else 'Немає в наявності' }}
+                    </p>
+                </div>
+            </header>
+
+            <section class="product-services" aria-labelledby="product-services-title">
+                <h2 id="product-services-title">Умови покупки</h2>
+                <ul class="product-service-tiles">
+                    <li>
+                        <button type="button" class="product-service-button" aria-haspopup="dialog" aria-controls="product-protection-dialog"
+                                data-protection-info="store-warranty">
+                            <img src="{{ url_for('static', filename='images/product-services/warranty.png') }}"
+                                 alt="Надійний сервіс та гарантія" width="1608" height="978" decoding="async">
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="product-service-button" data-delivery-open="overview"
+                                aria-haspopup="dialog" aria-controls="product-delivery-dialog">
+                            <img src="{{ url_for('static', filename='images/product-services/delivery.png') }}"
+                                 alt="Умови доставки та самовивозу" width="1608" height="978" decoding="async">
+                        </button>
+                    </li>
+                    <li>
+                        {% if product['is_available'] %}
+                        <button type="button" class="product-service-button" data-installments-open
+                                aria-haspopup="dialog" aria-controls="product-installments-dialog">
+                        {% endif %}
+                        <img src="{{ url_for('static', filename='images/product-services/installments.png') }}"
+                             alt="Оплата частинами до 24 платежів" width="1608" height="978" decoding="async">
+                        {% if product['is_available'] %}
+                        </button>
+                        {% endif %}
+                    </li>
+                </ul>
+            </section>
+
+            {% if product['is_available'] and protection_plans %}
+            <section class="product-protection" aria-labelledby="product-protection-title" data-protection hidden>
+                <h2 id="product-protection-title">Додатковий захист</h2>
+                <p id="product-protection-note" class="product-protection-note">Вибір послуг враховується в орієнтовній сумі на цій сторінці.</p>
+
+                <div class="product-protection-options" role="group" aria-labelledby="product-protection-title" aria-describedby="product-protection-note">
+                    {% for key, label, first_year, second_year in protection_plans %}
+                    {% set benefits, exclusions = protection_options[key] %}
+                    <div class="product-protection-option product-protection-{{ key }}" data-protection-option>
+                        <div class="product-protection-header">
+                            <label class="product-protection-toggle">
+                                <input type="checkbox" role="switch" aria-label="{{ label }}"
+                                       aria-controls="protection-term-{{ key }}" data-protection-toggle>
+                                <span class="product-protection-label">{{ label }}</span>
+                            </label>
+                            <span class="product-protection-price" data-protection-price>від {{ "{:,}".format(first_year).replace(',', ' ') }} грн</span>
+                            <button type="button" class="product-protection-info" aria-label="Умови: {{ label }}"
+                                    aria-haspopup="dialog" aria-controls="product-protection-dialog" data-protection-info="{{ key }}">
+                                <span aria-hidden="true">i</span>
+                            </button>
+                        </div>
+                        <div class="product-protection-expanded" id="protection-term-{{ key }}" data-protection-expanded hidden>
+                            <ul class="product-protection-benefits">
+                                {% for benefit, description in benefits %}
+                                <li>{{ benefit }}</li>
+                                {% endfor %}
+                            </ul>
+                            <fieldset class="product-protection-terms">
+                                <legend>Строк захисту</legend>
+                                {% for term, amount in [('1 рік', first_year), ('2 роки', second_year)] %}
+                                <label>
+                                    <input type="radio" name="protection-{{ key }}" value="{{ amount * 100 }}"{% if loop.first %} checked{% endif %}>
+                                    <span>{{ term }}</span>
+                                    <strong>{{ "{:,}".format(amount).replace(',', ' ') }} грн</strong>
+                                </label>
+                                {% endfor %}
+                            </fieldset>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="product-protection-total">
+                    <span id="product-estimate-label">Орієнтовна сума</span>
+                    <output aria-labelledby="product-estimate-label" data-protection-total></output>
+                </div>
+            </section>
+            {% endif %}
+
+            <div class="product-detail-actions">
+                {% if product['is_available'] %}
+                <div class="product-purchase-buttons">
+                    <form action="{{ url_for('shop.add_to_cart', product_id=product['id']) }}" method="post" data-cart-preview-form>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="return_to" value="product">
+                        <button class="product-detail-buy" type="submit">Додати до кошика</button>
+                    </form>
+                    <button type="button" class="product-installments-trigger" data-installments-open
+                            aria-haspopup="dialog" aria-controls="product-installments-dialog">
+                        <span>Оплата частинами</span>
+                        <small data-installments-preview></small>
+                    </button>
+                    {% if rental_rate is not none %}
+                    <a class="product-rental-action" href="{{ url_for('shop.rent_product', product_id=product['id']) }}">
+                        <strong>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h2m3 0h2"/></svg>
+                            Орендувати
+                        </strong>
+                        <small>{{ money(rental_rate) }} / доба</small>
+                    </a>
+                    {% endif %}
+                </div>
+                {% else %}
+                <button class="product-detail-buy" type="button" disabled>Наразі недоступний</button>
+                {% endif %}
+            </div>
+            {% include "product_delivery.html" %}
+        </div>
+    </div>
+
+    <nav class="product-detail-sections" aria-label="Інформація про товар">
+        <a href="#description">Опис</a>
+        <a href="#specifications">Характеристики</a>
+    </nav>
+
+    <div class="product-detail-info">
+        <section id="description" aria-labelledby="description-title">
+            <h2 id="description-title">Опис</h2>
+            <p>{{ product['description'] or 'Опис ще не додано.' }}</p>
+        </section>
+
+        <section id="specifications" aria-labelledby="specifications-title">
+            <h2 id="specifications-title">Характеристики</h2>
+            {% if specifications %}
+            <ul>
+                {% for item in specifications %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>Характеристики ще не додано.</p>
+            {% endif %}
+            {% if showcase and (showcase['source_url'] or showcase['spec_scope']) %}
+            <div class="product-spec-source">
+                {% if showcase['spec_scope'] %}
+                <p>{{ showcase['spec_scope'] }}</p>
+                {% endif %}
+                {% if showcase['source_url'] %}
+                <a href="{{ showcase['source_url'] }}" target="_blank" rel="noopener noreferrer">Джерело характеристик ↗</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </section>
+    </div>
+
+    <dialog class="product-dialog" id="product-protection-dialog" aria-labelledby="product-protection-dialog-title">
+        <div class="product-dialog-header">
+            <h2 id="product-protection-dialog-title" data-protection-dialog-title></h2>
+            <form method="dialog">
+                <button type="submit" class="product-dialog-close" aria-label="Закрити" autofocus>×</button>
+            </form>
+        </div>
+        <div class="product-dialog-body" data-protection-dialog-body></div>
+    </dialog>
+
+    <template id="protection-details-store-warranty" data-title="Гарантія магазину">
+        <p>Гарантія на 12 місяців передбачає діагностику та усунення виробничої несправності. Для звернення збережи документ про покупку.</p>
+        <h3>Що не входить у гарантію</h3>
+        <p>Випадкові пошкодження через падіння, удар, рідину або самостійне втручання в пристрій.</p>
+        <p class="product-dialog-note">Приклад умов для навчального магазину.</p>
+    </template>
+    {% if product['is_available'] %}
+    {% for key, label, first_year, second_year in protection_plans %}
+    {% set benefits, exclusions = protection_options[key] %}
+    <template id="protection-details-{{ key }}" data-title="{{ label }}">
+        <ul class="product-dialog-benefits">
+            {% for benefit, description in benefits %}
+            <li>
+                <h3>{{ benefit }}</h3>
+                <p>{{ description }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        <h3>Що не входить</h3>
+        <p>{{ exclusions }}</p>
+        <p class="product-dialog-note">Приклад умов пакета для навчального магазину.</p>
+    </template>
+    {% endfor %}
+
+    <dialog class="product-dialog" id="product-installments-dialog" aria-labelledby="product-installments-title">
+        <div class="product-dialog-header">
+            <h2 id="product-installments-title">Оплата частинами</h2>
+            <form method="dialog">
+                <button type="submit" class="product-dialog-close" aria-label="Закрити" autofocus>×</button>
+            </form>
+        </div>
+        <form class="product-dialog-body" method="post" action="{{ url_for('shop.add_to_cart', product_id=product['id']) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <p>{{ product['name'] }}</p>
+            <fieldset class="product-installments-options">
+                <legend>Кількість платежів</legend>
+                <div>
+                    {% for count in installment_counts %}
+                    <label>
+                        <input type="radio" name="installments_count" value="{{ count }}"{% if count == default_installment_count %} checked{% endif %}>
+                        {{ count }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <div class="product-installments-result" aria-live="polite">
+                <span>Один платіж</span>
+                <strong data-installments-monthly></strong>
+                <p data-installments-schedule></p>
+            </div>
+            <p class="product-dialog-note">Розрахунок орієнтовний. Заявку можна подати в кошику. Умови уточнюються після підтвердження.</p>
+            <button type="submit" class="product-detail-buy product-installments-continue">Продовжити в кошику</button>
+        </form>
+    </dialog>
+    {% endif %}
+</article>
+{% endblock %}
