@@ -14,7 +14,7 @@
             <p class="api-eyebrow">Лабораторна робота №6 · Fetch API</p>
             <h1 id="api-demo-title">Каталог через REST API</h1>
             <p class="api-intro">
-                Переглядай товари з бази магазину та додавай нові. Сторінка надсилає
+                Переглядай товари з бази магазину. Сторінка надсилає
                 асинхронні запити до версії API v2 і показує відповіді сервера.
             </p>
         </div>
@@ -48,6 +48,7 @@
     </form>
 
     <div class="api-layout">
+        {% if is_admin %}
         <details class="form-panel">
             <summary class="section-heading form-heading">
                 <div><p class="section-kicker">POST /api/v2/products</p><h2 id="form-title">Додати товар</h2></div>
@@ -56,6 +57,7 @@
             <p class="form-description">Заповни обов’язкові поля. Після успішного запиту список оновиться автоматично.</p>
 
             <form id="addProductForm" class="product-form" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-field">
                     <label for="productCategory">Категорія <span aria-hidden="true">*</span></label>
                     <select id="productCategory" name="category" required>
@@ -89,6 +91,7 @@
                 <button id="submitButton" class="button button-primary submit-button" type="submit">Додати товар</button>
             </form>
         </details>
+        {% endif %}
 
         <section class="products-section" aria-labelledby="products-title">
             <div class="section-heading">
@@ -99,13 +102,13 @@
                 <span class="loading-spinner" aria-hidden="true"></span> Завантажуємо товари…
             </p>
             <p id="emptyState" class="empty-state" hidden>
-                За цим запитом товарів не знайдено. Змініть фільтр або додайте товар.
+                За цим запитом товарів не знайдено. Змініть фільтр.
             </p>
-            <div id="productList" class="api-product-grid" aria-live="polite"></div>
+            <div id="productList" class="api-product-grid" data-catalog-url="{{ url_for('shop.catalog') }}" aria-live="polite"></div>
         </section>
     </div>
 
     <p class="api-note">Сторінка та API працюють на одному Flask-сервері, тому окреме налаштування CORS не потрібне.</p>
 </section>
-<script src="{{ url_for('static', filename='js/api-demo.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/api-demo.js', v=3) }}" defer></script>
 {% endblock %}
