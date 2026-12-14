@@ -3,88 +3,75 @@
 {% block title %}Каталог | AVANGARD SHOP{% endblock %}
 {% block main_class %} catalog-main{% endblock %}
 
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/catalog-filters.css') }}">
+<script src="{{ url_for('static', filename='js/catalog-filters.js') }}" defer></script>
+{% endblock %}
+
 {% block content %}
 <section class="page-intro catalog-intro" data-reveal>
     <p class="eyebrow">AVANGARD SHOP</p>
-    <h1>Каталог техніки</h1>
-    <p>Ноутбуки, комп’ютери та приставки.</p>
+    <h1>Каталог товарів</h1>
+    <p>Комп’ютери, приставки, ігри та периферія.</p>
 </section>
 
 <section class="catalog-section">
-    <form action="/catalog" method="get" class="catalog-toolbar">
+    {% set catalog_url = url_for('shop.catalog') %}
+    <form id="catalog-filter-form" action="{{ catalog_url }}" method="get" class="catalog-toolbar catalog-searchbar">
         <div class="catalog-filter-field catalog-search-field">
             <label for="q">Пошук товару</label>
-            <input
-                id="q"
-                name="q"
-                type="search"
-                value="{{ search_query|default('') }}"
-                placeholder="Назва або характеристики"
-            >
+            <input id="q" name="q" type="search" value="{{ search_query }}" placeholder="Назва або характеристики">
         </div>
-
-        <div class="catalog-filter-field">
-            <label for="category">Категорія</label>
-            <select
-                id="category"
-                name="category"
-            >
-                <option value="">Усі категорії</option>
-                {% for category in categories|default([]) %}
-                <option
-                    value="{{ category }}"
-                    {% if selected_category|default('') == category %}selected{% endif %}
-                >
-                    {{ category }}
-                </option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <button type="submit" class="button catalog-search-button">
-            Знайти
-        </button>
-        <a href="/catalog" class="button catalog-reset-button">Скинути фільтри</a>
-        <a href="/cart" class="button catalog-cart-button">Кошик</a>
+        <button type="submit" class="button catalog-search-button">Знайти</button>
+        <a href="{{ url_for('shop.cart') }}" class="button catalog-cart-button">Кошик</a>
     </form>
 
-    {% if products %}
-    <div class="product-grid">
-        {% for product in products %}
-        <article class="product-card" data-reveal>
-            {% if product['image_url'] %}
-            <img
-                class="product-image"
-                src="{{ product['image_url'] }}"
-                alt="{{ product['name'] }}"
-                loading="lazy"
-            >
+    <div class="catalog-results-layout">
+        {% include "catalog_filters.html" %}
+
+        <div class="catalog-results">
+            <p class="catalog-result-count">Знайдено товарів <strong>{{ products|length }}</strong></p>
+
+            {% if products %}
+            <div class="product-grid">
+                {% for product in products %}
+                <article class="product-card" data-reveal>
+                    {% if product['image_url'] %}
+                    <img
+                        class="product-image"
+                        src="{{ product['image_url'] }}"
+                        alt="{{ product['name'] }}"
+                        loading="lazy"
+                    >
+                    {% else %}
+                    <div class="product-image product-image-fallback">
+                        Фото тимчасово відсутнє
+                    </div>
+                    {% endif %}
+
+                    <div class="product-card-meta">
+                        <p class="product-type">{{ product['category'] }}</p>
+                    </div>
+
+                    <h2><a class="product-card-link" href="{{ url_for('shop.product_detail', product_id=product['id']) }}">{{ product['name'] }}</a></h2>
+                    <p class="product-specifications">{{ product['specifications'] }}</p>
+
+                    <div class="product-card-footer">
+                        <form action="{{ url_for('shop.add_to_cart', product_id=product['id']) }}" method="post" data-cart-preview-form>
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="button product-buy-button">Купити</button>
+                        </form>
+                        <p class="price">
+                            {{ "{:,.0f}".format(product['price']).replace(",", " ") }} грн
+                        </p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
             {% else %}
-            <div class="product-image product-image-fallback">
-                Фото тимчасово відсутнє
-            </div>
+            <p>За вашим запитом товари не знайдено.</p>
             {% endif %}
-
-            <div class="product-card-meta">
-                <p class="product-type">{{ product['category'] }}</p>
-            </div>
-
-            <h2>{{ product['name'] }}</h2>
-            <p class="product-specifications">{{ product['specifications'] }}</p>
-
-            <div class="product-card-footer">
-                <form action="/cart/add/{{ product['id'] }}" method="post">
-                    <button type="submit" class="button product-buy-button">Купити</button>
-                </form>
-                <p class="price">
-                    {{ "{:,.0f}".format(product['price']).replace(",", " ") }} грн
-                </p>
-            </div>
-        </article>
-        {% endfor %}
+        </div>
     </div>
-    {% else %}
-    <p>За вашим запитом товари не знайдено.</p>
-    {% endif %}
 </section>
 {% endblock %}
