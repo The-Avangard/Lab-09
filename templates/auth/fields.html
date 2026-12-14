@@ -1,0 +1,10 @@
+{% macro field_validation(name, hint='') -%}
+{% if errors.get(name) %}aria-invalid="true"{% endif %}
+{% if errors.get(name) or hint %}aria-describedby="{{ (hint ~ ' ' if hint and errors.get(name) else hint) ~ (name ~ '-error' if errors.get(name) else '') }}"{% endif %}
+{%- endmacro %}
+
+{% macro field_error(name) -%}
+{% if errors.get(name) %}
+<p id="{{ name }}-error" class="account-field-error" role="alert">{{ errors[name] }}</p>
+{% endif %}
+{%- endmacro %}
