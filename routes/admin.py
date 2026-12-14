@@ -1,14 +1,32 @@
+import json
 import math
 import sqlite3
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 
 import models
+from shop_options import RENTAL_STATUSES
+from .auth import admin_page_denial, require_form_csrf
 
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
 PRODUCT_CATEGORIES = models.PRODUCT_CATEGORIES
+
+
+@admin_bp.before_request
+def require_admin():
+    denial = admin_page_denial()
+    if denial is not None:
+        return denial
+    if request.method == 'POST':
+        require_form_csrf()
+
+
+@admin_bp.after_request
+def prevent_admin_caching(response):
+    response.cache_control.no_store = True
+    return response
 
 
 @admin_bp.route('/')
@@ -23,6 +41,25 @@ def admin():
 
 # ------------------------------------------------------------------ замовлення
 
+@admin_bp.get('/rentals')
+def rentals():
+    return render_template(
+        'admin_rentals.html', rentals=models.get_rental_requests(), statuses=RENTAL_STATUSES,
+    )
+
+
+@admin_bp.post('/rentals/<int(min=1,max=9223372036854775807):rental_id>/status')
+def update_rental_status(rental_id):
+    try:
+        updated = models.change_rental_status(rental_id, request.form.get('status'))
+    except ValueError as error:
+        flash(str(error), 'error')
+    else:
+        if not updated:
+            abort(404)
+        flash(f'Статус заявки №{rental_id} оновлено.', 'success')
+    return redirect(url_for('admin.rentals'), code=303)
+
 
 @admin_bp.route('/orders/<int:order_id>')
 def order_details(order_id):
@@ -34,6 +71,8 @@ def order_details(order_id):
         'order_details.html',
         order=order,
         items=items,
+        checkout_details=json.loads(order['checkout_details']),
+        protection=[json.loads(item['protection']) for item in items],
         statuses=models.ORDER_STATUSES,
     )
 
