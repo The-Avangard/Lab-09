@@ -10,7 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=13) }}">
     {% block extra_head %}{% endblock %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign.css', v=6) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign.css', v=15) }}">
+    {% if request.endpoint in ('shop.catalog', 'shop.product_detail') %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cart-preview.css', v=1) }}">
+    {% endif %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cursors.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="theme-dark site-redesign">
@@ -19,6 +23,7 @@
         <span class="ambient-glow ambient-glow-two"></span>
     </div>
     <a class="skip-link" href="#main-content">Перейти до вмісту</a>
+    {% set catalog_current = {'shop.catalog': 'page', 'shop.product_detail': 'location'}.get(request.endpoint) %}
     <header class="site-header-shell">
         <nav class="site-nav" aria-label="Основна навігація">
             <div class="nav-inner">
@@ -28,17 +33,28 @@
                 </a>
                 <div class="desktop-nav">
                     <a class="nav-link{% if request.endpoint == 'home' %} is-active{% endif %}" href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Головна</a>
-                    <a class="nav-link{% if request.endpoint == 'shop.catalog' %} is-active{% endif %}" href="{{ url_for('shop.catalog') }}" {% if request.endpoint == 'shop.catalog' %}aria-current="page"{% endif %}>Каталог</a>
+                    <a class="nav-link{% if catalog_current %} is-active{% endif %}" href="{{ url_for('shop.catalog') }}"{% if catalog_current %} aria-current="{{ catalog_current }}"{% endif %}>Каталог</a>
                     <a class="nav-link{% if request.endpoint == 'categories' %} is-active{% endif %}" href="{{ url_for('categories') }}" {% if request.endpoint == 'categories' %}aria-current="page"{% endif %}>Категорії</a>
+                    {% if is_admin %}
                     <a class="nav-link{% if request.endpoint == 'api_demo' %} is-active{% endif %}" href="{{ url_for('api_demo') }}" {% if request.endpoint == 'api_demo' %}aria-current="page"{% endif %}>Демо API</a>
+                    {% endif %}
                     <a class="nav-link{% if request.endpoint == 'about' %} is-active{% endif %}" href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>Про нас</a>
                     <a class="nav-link{% if request.endpoint == 'feedback.contacts' %} is-active{% endif %}" href="{{ url_for('feedback.contacts') }}" {% if request.endpoint == 'feedback.contacts' %}aria-current="page"{% endif %}>Зворотний зв’язок</a>
-                    <a class="nav-link{% if request.endpoint == 'admin.admin' %} is-active{% endif %}" href="{{ url_for('admin.admin') }}" {% if request.endpoint == 'admin.admin' %}aria-current="page"{% endif %}>Адмін-панель</a>
+                    {% if is_admin %}
+                    <a class="nav-link{% if request.blueprint == 'admin' %} is-active{% endif %}" href="{{ url_for('admin.admin') }}" {% if request.endpoint == 'admin.admin' %}aria-current="page"{% endif %}>Адмін-панель</a>
+                    {% endif %}
                 </div>
                 <div class="nav-actions">
-                    <a class="nav-cart{% if request.endpoint == 'shop.cart' %} is-active{% endif %}" href="{{ url_for('shop.cart') }}" aria-label="Кошик{% if cart_count %}, товарів: {{ cart_count }}{% endif %}" {% if request.endpoint == 'shop.cart' %}aria-current="page"{% endif %}>
+                    <a class="nav-cart nav-account{% if request.blueprint == 'auth' %} is-active{% endif %}"
+                       href="{{ url_for('auth.account' if g.account else 'auth.login') }}"
+                       aria-label="{{ 'Особистий кабінет' if g.account else 'Увійти' }}"
+                       {% if request.endpoint in ('auth.account', 'auth.account_orders', 'auth.account_rentals', 'auth.login', 'auth.update_profile', 'auth.update_delivery') %}aria-current="page"{% endif %}>
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+                        <span class="nav-account-label">{{ 'Кабінет' if g.account else 'Увійти' }}</span>
+                    </a>
+                    <a class="nav-cart{% if request.endpoint == 'shop.cart' %} is-active{% endif %}" href="{{ url_for('shop.cart') }}" aria-label="Кошик{% if cart_count %}, товарів: {{ cart_count }}{% endif %}" {% if request.endpoint == 'shop.cart' %}aria-current="page"{% endif %} data-cart-nav>
                         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
-                        <span>Кошик</span>{% if cart_count %}<span class="cart-count">{{ cart_count }}</span>{% endif %}
+                        <span class="nav-cart-label">Кошик</span><span class="cart-count" data-cart-count {% if not cart_count %}hidden{% endif %}>{{ cart_count }}</span>
                     </a>
                     <button id="mobile-menu-button" class="menu-toggle" type="button" aria-label="Відкрити меню" aria-controls="mobile-menu" aria-expanded="false">
                         <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -47,13 +63,20 @@
             </div>
             <div id="mobile-menu" class="mobile-menu" hidden>
                 <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Головна</a>
-                <a href="{{ url_for('shop.catalog') }}" {% if request.endpoint == 'shop.catalog' %}aria-current="page"{% endif %}>Каталог</a>
+                <a href="{{ url_for('shop.catalog') }}"{% if catalog_current %} aria-current="{{ catalog_current }}"{% endif %}>Каталог</a>
                 <a href="{{ url_for('categories') }}" {% if request.endpoint == 'categories' %}aria-current="page"{% endif %}>Категорії</a>
-                <a href="{{ url_for('api_demo') }}" {% if request.endpoint == 'api_demo' %}aria-current="page"{% endif %}>Демо API</a>
-                <a href="{{ url_for('shop.cart') }}" {% if request.endpoint == 'shop.cart' %}aria-current="page"{% endif %}>Кошик{% if cart_count %} · {{ cart_count }}{% endif %}</a>
+                <a href="{{ url_for('shop.cart') }}" {% if request.endpoint == 'shop.cart' %}aria-current="page"{% endif %}>Кошик<span data-cart-mobile-count>{% if cart_count %} · {{ cart_count }}{% endif %}</span></a>
                 <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>Про нас</a>
                 <a href="{{ url_for('feedback.contacts') }}" {% if request.endpoint == 'feedback.contacts' %}aria-current="page"{% endif %}>Зворотний зв’язок</a>
+                {% if g.account %}
+                <a href="{{ url_for('auth.account') }}" {% if request.endpoint in ('auth.account', 'auth.account_orders', 'auth.account_rentals') %}aria-current="page"{% endif %}>Особистий кабінет</a>
+                {% else %}
+                <a href="{{ url_for('auth.register') }}" {% if request.endpoint == 'auth.register' %}aria-current="page"{% endif %}>Реєстрація</a>
+                {% endif %}
+                {% if is_admin %}
+                <a href="{{ url_for('api_demo') }}" {% if request.endpoint == 'api_demo' %}aria-current="page"{% endif %}>Демо API</a>
                 <a href="{{ url_for('admin.admin') }}" {% if request.endpoint == 'admin.admin' %}aria-current="page"{% endif %}>Адмін-панель</a>
+                {% endif %}
             </div>
         </nav>
     </header>
@@ -68,5 +91,19 @@
         </div>
     </footer>
     <script src="{{ url_for('static', filename='js/site.js', v=3) }}" defer></script>
+    {% if request.endpoint in ('shop.catalog', 'shop.product_detail') %}
+    <p class="quick-cart-notice" data-cart-preview-error role="alert" hidden></p>
+    <dialog class="quick-cart-dialog" id="quick-cart-dialog" aria-labelledby="quick-cart-title">
+        <header class="quick-cart-header">
+            <h2 id="quick-cart-title">Кошик</h2>
+            <form method="dialog">
+                <button type="submit" class="quick-cart-close" aria-label="Закрити кошик" autofocus>×</button>
+            </form>
+        </header>
+        <p class="quick-cart-status" data-cart-preview-status role="status" hidden></p>
+        <div class="quick-cart-content" data-cart-preview-content></div>
+    </dialog>
+    <script src="{{ url_for('static', filename='js/cart-preview.js', v=1) }}" defer></script>
+    {% endif %}
 </body>
 </html>
