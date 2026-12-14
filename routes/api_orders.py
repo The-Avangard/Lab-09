@@ -1,16 +1,14 @@
-import re
-
 from flasgger import swag_from
 from flask import Blueprint, request
 
 import models
-from .api_common import MAX_SQLITE_ID, api_error, api_response
+from .api_common import MAX_SQLITE_ID, admin_api_spec, api_error, api_response
+from .auth import EMAIL_RE, admin_api_required
 from .shop import MAX_QUANTITY
 
 
 api_orders_bp = Blueprint('api_orders', __name__, url_prefix='/api')
 
-EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 MAX_ORDER_ITEMS = 50
 
 ORDER_ITEM_SCHEMA = {
@@ -31,7 +29,8 @@ ORDER_SUMMARY_SCHEMA = {
         'id': {'type': 'integer', 'example': 1},
         'client_id': {'type': 'integer', 'example': 1},
         'customer_name': {'type': 'string', 'example': 'Тестовий Покупець'},
-        'email': {'type': 'string', 'format': 'email', 'example': 'buyer@example.com'},
+        'email': {'type': 'string', 'description': 'Порожній рядок для замовлення без пошти.', 'example': 'buyer@example.com'},
+        'phone': {'type': 'string', 'example': '+380501234567'},
         'address': {'type': 'string', 'example': 'Київ, вул. Хрещатик, 1'},
         'total_price': {'type': 'number', 'example': 54999.0},
         'promo_code': {'type': 'string', 'example': ''},
@@ -51,10 +50,11 @@ ORDER_DETAIL_SCHEMA = {
 
 ORDER_INPUT_SCHEMA = {
     'type': 'object',
-    'required': ['customer_name', 'email', 'address', 'items'],
+    'required': ['customer_name', 'address', 'items'],
     'properties': {
         'customer_name': {'type': 'string', 'example': 'Тестовий Покупець'},
         'email': {'type': 'string', 'format': 'email', 'example': 'buyer@example.com'},
+        'phone': {'type': 'string', 'description': 'Потрібен телефон або електронна пошта.', 'example': '+380501234567'},
         'address': {'type': 'string', 'example': 'Київ, вул. Хрещатик, 1'},
         'items': {
             'type': 'array',
@@ -82,6 +82,7 @@ ORDER_EXAMPLE = {
     'client_id': 1,
     'customer_name': 'Тестовий Покупець',
     'email': 'buyer@example.com',
+    'phone': '+380501234567',
     'address': 'Київ, вул. Хрещатик, 1',
     'total_price': 54999.0,
     'promo_code': '',
@@ -253,8 +254,13 @@ def _update_order_status_spec(version):
 
 def _order_to_dict(order, items=None):
     result = dict(order)
+    result.pop('account_id', None)
+    result.pop('checkout_details', None)
     if items is not None:
-        result['items'] = [dict(item) for item in items]
+        result['items'] = [
+            {key: item[key] for key in ('name', 'quantity', 'unit_price', 'subtotal')}
+            for item in items
+        ]
     return result
 
 
@@ -270,11 +276,21 @@ def _read_order_data(data):
     elif len(customer_name.strip()) > 100:
         errors['customer_name'] = 'Ім’я не має перевищувати 100 символів.'
 
-    email = data.get('email')
-    if not isinstance(email, str) or not EMAIL_RE.fullmatch(email.strip()):
+    email = data.get('email', '')
+    if not isinstance(email, str) or (email.strip() and not EMAIL_RE.fullmatch(email.strip())):
         errors['email'] = 'Вкажіть коректну електронну адресу.'
     elif len(email.strip()) > 254:
         errors['email'] = 'Email не має перевищувати 254 символи.'
+
+    phone = data.get('phone', '')
+    normalized_phone = ''
+    if not isinstance(phone, str) or phone.strip():
+        try:
+            normalized_phone = models.normalize_order_phone(phone.strip() if isinstance(phone, str) else phone)
+        except ValueError as error:
+            errors['phone'] = str(error)
+    if 'email' not in errors and 'phone' not in errors and not email.strip() and not normalized_phone:
+        errors['email'] = 'Вкажіть електронну адресу або телефон.'
 
     address = data.get('address')
     if not isinstance(address, str) or not address.strip():
@@ -333,6 +349,7 @@ def _read_order_data(data):
     return {
         'customer_name': customer_name.strip(),
         'email': email.strip(),
+        'phone': normalized_phone,
         'address': address.strip(),
         'cart': cart,
         'promo_code': promo_code.strip(),
@@ -355,13 +372,15 @@ def _list_orders():
 
 
 @api_orders_bp.get('/v1/orders', endpoint='list_orders_v1')
-@swag_from(_list_orders_spec('v1'))
+@swag_from(admin_api_spec(_list_orders_spec('v1')))
+@admin_api_required
 def list_orders_v1():
     return _list_orders()
 
 
 @api_orders_bp.get('/v2/orders', endpoint='list_orders_v2')
-@swag_from(_list_orders_spec('v2'))
+@swag_from(admin_api_spec(_list_orders_spec('v2')))
+@admin_api_required
 def list_orders_v2():
     return _list_orders()
 
@@ -377,13 +396,15 @@ def _get_order(order_id):
 
 
 @api_orders_bp.get('/v1/orders/<int:order_id>', endpoint='get_order_v1')
-@swag_from(_get_order_spec('v1'))
+@swag_from(admin_api_spec(_get_order_spec('v1')))
+@admin_api_required
 def get_order_v1(order_id):
     return _get_order(order_id)
 
 
 @api_orders_bp.get('/v2/orders/<int:order_id>', endpoint='get_order_v2')
-@swag_from(_get_order_spec('v2'))
+@swag_from(admin_api_spec(_get_order_spec('v2')))
+@admin_api_required
 def get_order_v2(order_id):
     return _get_order(order_id)
 
@@ -422,12 +443,14 @@ def _create_order():
             data['address'],
             data['cart'],
             promo_code=data['promo_code'],
+            phone=data['phone'],
         )
     except ValueError as error:
         return api_error(str(error), 400)
 
     order, items = models.get_order_details(order_id)
     response, status = api_response(_order_to_dict(order, items), 201)
+    response.cache_control.no_store = True
     version_prefix = '/api/v2' if request.path.startswith('/api/v2/') else '/api/v1'
     response.headers['Location'] = f'{version_prefix}/orders/{order_id}'
     return response, status
@@ -468,12 +491,14 @@ def _update_order_status(order_id):
 
 
 @api_orders_bp.patch('/v1/orders/<int:order_id>', endpoint='update_order_status_v1')
-@swag_from(_update_order_status_spec('v1'))
+@swag_from(admin_api_spec(_update_order_status_spec('v1'), requires_csrf=True))
+@admin_api_required
 def update_order_status_v1(order_id):
     return _update_order_status(order_id)
 
 
 @api_orders_bp.patch('/v2/orders/<int:order_id>', endpoint='update_order_status_v2')
-@swag_from(_update_order_status_spec('v2'))
+@swag_from(admin_api_spec(_update_order_status_spec('v2'), requires_csrf=True))
+@admin_api_required
 def update_order_status_v2(order_id):
     return _update_order_status(order_id)
