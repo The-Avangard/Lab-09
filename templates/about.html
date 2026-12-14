@@ -1,32 +1,56 @@
 {% extends "base.html" %}
 
 {% block title %}Про нас | AVANGARD SHOP{% endblock %}
+{% block main_class %} storefront-page about-page{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/storefront-pages.css', v=1) }}">
+{% endblock %}
 
 {% block content %}
-<section class="page-intro" data-reveal>
-    <p class="eyebrow">ЗНАЙОМСТВО З МАГАЗИНОМ</p>
-    <h1>Техніка має підходити саме тобі.</h1>
-    <p>AVANGARD SHOP — навчальний проєкт магазину комп’ютерів, ноутбуків і приставок.</p>
-</section>
-
-<section class="about-content" aria-label="Про наш підхід" data-reveal>
-    <article>
-        <p class="about-number">01 / ВИБІР</p>
-        <h2>Під різні задачі</h2>
-        <p>У каталозі є приклади техніки для навчання, роботи, дому та ігор. Переглядай категорії й обирай те, що відповідає твоїм планам.</p>
-    </article>
-    <article>
-        <p class="about-number">02 / ЯСНІСТЬ</p>
-        <h2>Зрозумілі деталі</h2>
-        <p>Ми зібрали назви, характеристики й ціни в одному місці, щоб моделі було зручно порівнювати між собою.</p>
-    </article>
-</section>
-
-<section class="about-showcase" data-reveal>
-    <div>
-        <p class="home-section-kicker">ПОЧНИ З ПОШУКУ</p>
-        <h2>Знайди техніку для своєї ідеї.</h2>
-        <a class="button" href="{{ url_for('shop.catalog') }}">Переглянути каталог</a>
+<section class="storefront-hero about-hero" aria-labelledby="about-title">
+    <div class="about-hero-copy">
+        <h1 id="about-title">Про <span>AVANGARD SHOP</span></h1>
+        <p>Навчальний інтернет-магазин техніки. Ми зібрали в одному каталозі комп’ютери, ноутбуки, приставки, ігри та периферію.</p>
+        <a class="storefront-button" href="{{ url_for('shop.catalog') }}">Перейти до каталогу <span aria-hidden="true">↗</span></a>
     </div>
+    <div class="about-hero-photo">
+        <img src="{{ url_for('static', filename='images/category-laptops.png') }}"
+             alt="Ноутбук ROG Zephyrus зі сріблястим корпусом" width="1536" height="1024" fetchpriority="high">
+    </div>
+</section>
+
+<section class="about-how" aria-labelledby="about-how-title" data-reveal>
+    <h2 id="about-how-title">Що можна зробити на сайті</h2>
+    <div class="about-steps">
+        <article class="about-step">
+            <span class="about-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15 15 5 5"/></svg>
+            </span>
+            <h3>Підібрати модель</h3>
+            <p>Шукай за назвою чи характеристиками. У каталозі можна вибрати кілька категорій і задати діапазон цін.</p>
+        </article>
+        <article class="about-step">
+            <span class="about-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2l2 9h10l3-6H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+            </span>
+            <h3>Оформити замовлення</h3>
+            <p>Додавай товари в кошик і вказуй телефон та спосіб доставки. Оформити замовлення можна без акаунта.</p>
+        </article>
+        <article class="about-step">
+            <span class="about-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16m-11 5h6"/></svg>
+            </span>
+            <h3>Вибрати дати оренди</h3>
+            <p>Для доступних ноутбуків, ПК і приставок можна подати заявку на оренду зі сторінки товару.</p>
+        </article>
+    </div>
+</section>
+
+<section class="about-contact-panel" aria-labelledby="about-contact-title" data-reveal>
+    <div>
+        <h2 id="about-contact-title">Є питання?</h2>
+        <p>Напиши нам через форму зворотного зв’язку.</p>
+    </div>
+    <a class="storefront-button" href="{{ url_for('feedback.contacts') }}">Зв’язатися з нами <span aria-hidden="true">↗</span></a>
 </section>
 {% endblock %}
