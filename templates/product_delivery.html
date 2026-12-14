@@ -1,0 +1,88 @@
+{% set methods = [
+    ('pickup', 'Самовивіз із магазину', 'Після підтвердження', 'Безкоштовно',
+     'Забрати товар можна в точці самовивозу в Луцьку після підтвердження замовлення. Самовивіз безкоштовний.'),
+    ('branch', 'Відділення Нової пошти', 'Орієнтовно 1–2 дні', 'Безкоштовно від 1 000 грн',
+     'За умовами магазину доставка у відділення безкоштовна за повної оплати замовлення від 1 000 грн. Для інших замовлень діє тариф перевізника.'),
+    ('courier', 'Кур’єр Нової пошти', 'Орієнтовно 1–2 дні', 'За тарифом',
+     'Кур’єр привозить замовлення за вказаною адресою. Вартість залежить від міста, габаритів і тарифу перевізника.'),
+] %}
+
+<section class="product-delivery" aria-labelledby="product-delivery-title">
+    <div class="product-delivery-heading">
+        <h2 id="product-delivery-title">Доставка й самовивіз</h2>
+        <select data-delivery-city aria-label="Місто доставки">
+            <option value="lutsk">Луцьк</option>
+            <option value="other">Інше місто</option>
+        </select>
+    </div>
+    <ul class="product-delivery-methods">
+        {% for key, title, time, cost, description in methods %}
+        <li class="product-delivery-method"{% if key == 'pickup' %} data-delivery-pickup{% endif %}>
+            <div class="product-delivery-row">
+                <span class="product-delivery-icon product-delivery-icon-{{ key }}" aria-hidden="true">
+                    {% if key == 'pickup' %}⌂{% elif key == 'branch' %}▣{% else %}→{% endif %}
+                </span>
+                <strong>{{ title }}</strong>
+                <span class="product-delivery-time">{{ time }}</span>
+                <span class="product-delivery-cost">{{ cost }}</span>
+                <button type="button" class="product-delivery-info" data-delivery-open="{{ key }}"
+                        aria-label="Умови: {{ title }}" aria-haspopup="dialog" aria-controls="product-delivery-dialog">
+                    <span aria-hidden="true">i</span>
+                </button>
+            </div>
+            {% if key == 'pickup' %}
+            <button type="button" class="product-pickup-button" data-delivery-open="availability"
+                    aria-haspopup="dialog" aria-controls="product-delivery-dialog">
+                Наявність для самовивозу <span aria-hidden="true">›</span>
+            </button>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    <p class="product-delivery-note" data-delivery-other hidden>Для інших міст доступні способи доставки через Нову пошту.</p>
+    <p class="product-delivery-note">Приклад умов магазину. Строки доставки орієнтовні.</p>
+</section>
+
+<dialog class="product-dialog product-delivery-dialog" id="product-delivery-dialog" aria-labelledby="product-delivery-dialog-title">
+    <div class="product-dialog-header">
+        <h2 id="product-delivery-dialog-title" data-delivery-dialog-title></h2>
+        <form method="dialog">
+            <button type="submit" class="product-dialog-close" aria-label="Закрити" autofocus>×</button>
+        </form>
+    </div>
+    <div class="product-dialog-body" data-delivery-dialog-body></div>
+</dialog>
+
+<template id="delivery-overview" data-title="Умови доставки">
+    <dl class="product-delivery-summary">
+        {% for key, title, time, cost, description in methods %}
+        <div>
+            <dt>{{ title }}</dt>
+            <dd>{{ description }}</dd>
+        </div>
+        {% endfor %}
+    </dl>
+    <p class="product-dialog-note">Приклад умов магазину. Строки Нової пошти орієнтовні.</p>
+</template>
+
+{% for key, title, time, cost, description in methods %}
+<template id="delivery-{{ key }}" data-title="{{ title }}">
+    <p>{{ description }}</p>
+    {% if key != 'pickup' %}
+    <p class="product-dialog-note">Орієнтовний строк після відправлення — 1–2 дні.</p>
+    {% endif %}
+</template>
+{% endfor %}
+
+<template id="delivery-availability" data-title="Наявність для самовивозу">
+    <p>{{ product['name'] }}</p>
+    <div class="product-pickup-location">
+        <h3>ТРЦ Port City · Луцьк</h3>
+        <p>Проспект Соборності, 43 · 2 поверх</p>
+        <p class="product-pickup-status">
+            {{ 'Наявність у точці видачі уточнюється' if product['is_available'] else 'Товар наразі недоступний' }}
+        </p>
+        <a href="{{ url_for('feedback.contacts') }}#visit-title">Адреса на карті <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="product-dialog-note">Адресу наведено для навчального проєкту.</p>
+</template>
