@@ -1,0 +1,607 @@
+[
+  {
+    "category": "Ігри для Xbox",
+    "name": "Гра EA SPORTS FC 26 для Xbox Series X",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/09/291648/Untitled-770x770.png.webp"
+    ],
+    "price": 2499,
+    "specifications": "Xbox Series X · Спортивний симулятор · Диск",
+    "description": "Футбольний симулятор EA SPORTS FC 26 для Xbox Series X."
+  },
+  {
+    "category": "Ігри для Xbox",
+    "name": "Гра Call of Duty: Black Ops 7 для Xbox Series X",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/09/301058/Untitled-1046x1046.png.webp"
+    ],
+    "price": 4199,
+    "specifications": "Xbox Series X · Шутер від першої особи · Cross-Gen Bundle · Диск",
+    "description": "Фізичне видання Cross-Gen Bundle для Xbox."
+  },
+  {
+    "category": "Ігри для Xbox",
+    "name": "Гра Grand Theft Auto VI для Xbox Series X (код активації)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/06/261155/PGTAVICS-1046x1046.png.webp"
+    ],
+    "price": 4599,
+    "specifications": "Xbox Series X · Пригодницька гра у відкритому світі · Код активації",
+    "description": "Grand Theft Auto VI для Xbox Series X у цифровому форматі. Гру активують кодом у Microsoft Store."
+  },
+  {
+    "category": "Ігри для Xbox",
+    "name": "Гра Borderlands 4 для Xbox Series X",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/09/301046/Untitled-1046x1046.png.webp"
+    ],
+    "price": 2399,
+    "specifications": "Xbox Series X · Шутер з елементами RPG · Диск",
+    "description": "Кампанія Borderlands 4 для Xbox Series X із пошуком спорядження та кооперативною грою."
+  },
+  {
+    "category": "Ігри для Xbox",
+    "name": "Гра Diablo IV для Xbox Series X",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2024/10/031852/diablo1-770x770.jpg.webp"
+    ],
+    "price": 4187,
+    "specifications": "Xbox Series X · Рольовий екшен · Диск",
+    "description": "Diablo IV для Xbox Series X на диску. Рольова гра з розвитком персонажа та сезонним контентом."
+  },
+  {
+    "category": "Ігри для Xbox",
+    "name": "Гра S.T.A.L.K.E.R. 2: Серце Чорнобиля Collector's Edition для Xbox Series X",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2024/10/031957/stalker-770x770.jpg.webp"
+    ],
+    "price": 9799,
+    "specifications": "Xbox Series X · Колекційне видання · Диск",
+    "description": "Колекційне видання «Серце Чорнобиля» для Xbox Series X із диском гри та сувенірами."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра Bloodborne (PlayStation Hits) для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/10/131244/Untitled-770x770.jpg.webp"
+    ],
+    "price": 449,
+    "specifications": "PS4 · Рольовий екшен · PlayStation Hits · Диск",
+    "description": "Рольовий екшен Bloodborne у виданні PlayStation Hits."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра Mad Max (PlayStation Hits) для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/10/161124/5051890322104-770x770.jpg.webp"
+    ],
+    "price": 749,
+    "specifications": "PS4 · Пригодницький екшен · PlayStation Hits · Диск",
+    "description": "Пригодницька гра Mad Max для PS4. Досліджуй пустку й покращуй свій автомобіль."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра Call of Duty: Black Ops 7 для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/09/300906/Untitled-770x770.png.webp"
+    ],
+    "price": 4199,
+    "specifications": "PS4 · Шутер від першої особи · Cross-Gen Bundle · Диск",
+    "description": "Фізичне видання Call of Duty: Black Ops 7 Cross-Gen Bundle для PS4."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра The Last of Us II для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/04/031241/PS4_TLOU2_Packshot_2D_SPA-770x770.jpg.webp"
+    ],
+    "price": 1599,
+    "specifications": "PS4 · Сюжетний пригодницький екшен · Диск",
+    "description": "Сюжетна гра The Last of Us Part II для PlayStation 4."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра Hogwarts Legacy. Deluxe Edition для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/09/291042/unitsrdt-Photoroom-770x770.jpg.webp"
+    ],
+    "price": 1699,
+    "specifications": "PS4 · Рольова гра · Deluxe Edition · Диск",
+    "description": "Deluxe Edition гри Hogwarts Legacy для PS4. Досліджуй Гоґвортс та околиці."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра Assassin's Creed Mirage для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/09/291025/unitsrdt-Photoroom-1046x1046.jpg.webp"
+    ],
+    "price": 1599,
+    "specifications": "PS4 · Пригодницький екшен · Диск",
+    "description": "Сюжетна пригода Басіма в Багдаді для PlayStation 4."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра Sonic Racing: CrossWorlds для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/09/291356/Untitled-770x770.png.webp"
+    ],
+    "price": 2699,
+    "specifications": "PS4 · Аркадні перегони · Диск",
+    "description": "Аркадні перегони з персонажами серії Sonic для PS4."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра Grand Theft Auto V Premium Edition для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2024/12/041009/100-1046x1046.jpg.webp"
+    ],
+    "price": 1499,
+    "specifications": "PS4 · Пригодницька гра у відкритому світі · Premium Edition · Диск",
+    "description": "Premium Edition Grand Theft Auto V для PS4."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра God of War (PlayStation Hits) для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/10/131736/9808824-770x770.jpg.webp"
+    ],
+    "price": 449,
+    "specifications": "PS4 · Пригодницький екшен · PlayStation Hits · Диск",
+    "description": "Подорож Кратоса й Атрея світом скандинавської міфології. Видання PlayStation Hits."
+  },
+  {
+    "category": "Ігри для PS4",
+    "name": "Гра Mafia Trilogy для PS4",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/10/161133/5026555428361-1046x1046.jpg.webp"
+    ],
+    "price": 1599,
+    "specifications": "PS4 · Збірка трьох пригодницьких ігор · Диск",
+    "description": "Три ігри серії Mafia у збірці для PlayStation 4."
+  },
+  {
+    "category": "Ігри для PS5",
+    "name": "Гра Grand Theft Auto VI для PS5 (код активації)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/06/261152/PGTAVICS-1-1046x1046.png.webp"
+    ],
+    "price": 3999,
+    "specifications": "PS5 · Пригодницька гра у відкритому світі · Код активації",
+    "description": "Grand Theft Auto VI для PS5 у цифровому форматі. Гру активують кодом у PlayStation Store."
+  },
+  {
+    "category": "Ігри для PS5",
+    "name": "Гра Call of Duty: Black Ops Cold War для PS5",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/09/291121/Untitled-1046x1046.png.webp"
+    ],
+    "price": 1399,
+    "specifications": "PS5 · Шутер від першої особи · Диск",
+    "description": "Call of Duty: Black Ops Cold War для PS5 із сюжетною кампанією та мережевими режимами."
+  },
+  {
+    "category": "Ігри для PS5",
+    "name": "Гра The Last Of Us Part II Remastered для PS5",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2024/10/011433/last_of_us-1046x1046.jpg.webp"
+    ],
+    "price": 1249,
+    "specifications": "PS5 · Сюжетний пригодницький екшен · Оновлене видання · Диск",
+    "description": "Оновлене видання The Last of Us Part II для PlayStation 5."
+  },
+  {
+    "category": "Ігри для PS5",
+    "name": "Гра Call of Duty: Modern Warfare II для PS5",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/09/291113/Untitled-770x770.png.webp"
+    ],
+    "price": 2999,
+    "specifications": "PS5 · Шутер від першої особи · Диск",
+    "description": "Call of Duty: Modern Warfare II для PS5 із сюжетною кампанією та мережевою грою."
+  },
+  {
+    "category": "Ігри для PS5",
+    "name": "Гра Grand Theft Auto V для PS5",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/10/121837/5026555431842-1046x1046.jpg.webp"
+    ],
+    "price": 1899,
+    "specifications": "PS5 · Пригодницька гра у відкритому світі · Диск",
+    "description": "Версія Grand Theft Auto V для PlayStation 5."
+  },
+  {
+    "category": "Ігри для PS5",
+    "name": "Гра The Last Of Us Part I для PS5",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/281239/9406792-770x770.png.webp"
+    ],
+    "price": 1699,
+    "specifications": "PS5 · Сюжетний пригодницький екшен · Диск",
+    "description": "Оновлена версія першої частини The Last of Us для PlayStation 5."
+  },
+  {
+    "category": "Ігри для PS5",
+    "name": "Гра Marvel's Spider-Man 2 для PS5",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/10/131010/1000039312-770x770.jpg.webp"
+    ],
+    "price": 1699,
+    "specifications": "PS5 · Пригодницький екшен · Диск",
+    "description": "Історія Пітера Паркера та Майлза Моралеса для PlayStation 5."
+  },
+  {
+    "category": "Ігри для PS5",
+    "name": "Гра Marvel Spider-Man. Miles Morales для PS5",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/05/121412/9837022-770x770.jpg.webp"
+    ],
+    "price": 1199,
+    "specifications": "PS5 · Пригодницький екшен · Диск",
+    "description": "Окрема пригода Майлза Моралеса у всесвіті Marvel's Spider-Man для PS5."
+  },
+  {
+    "category": "Навушники",
+    "name": "Ігрові навушники Logitech G321 LightSpeed (White) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/01/301631/ac9173e596a2fadbbe08befb28db0e38-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/01/301631/219280eb063594179cd2eb9ae57287f6-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/01/301631/1652697fcb157d603a8cc6a0b4d9780f-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/01/301631/f718ea4337953d910973ef91d37e4802-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/01/301631/30e8aec6e36681789bbf203fa73b2a71-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/01/301631/40d7c9c080432b24a6e241b264d18a9a-1046x1046.jpg.webp"
+    ],
+    "price": 3199,
+    "specifications": "Бездротова гарнітура · LIGHTSPEED · Білий колір",
+    "description": "Біла ігрова гарнітура Logitech G321 з підключенням LIGHTSPEED."
+  },
+  {
+    "category": "Навушники",
+    "name": "Гарнітура Logitech G522 Lightspeed (Black) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071814/071-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071814/071.1-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071814/071.2-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071814/071.3-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071814/071.4-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071814/071.5-1046x1046.png.webp"
+    ],
+    "price": 6599,
+    "specifications": "Бездротова гарнітура · LIGHTSPEED · Чорний колір",
+    "description": "Чорна ігрова гарнітура Logitech G522 з підключенням LIGHTSPEED."
+  },
+  {
+    "category": "Навушники",
+    "name": "Ігрова гарнітура Proove Gaming Rapture (APP) (White) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/041450/erf-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/041450/zxsrt-1046x1046.jpg.webp"
+    ],
+    "price": 3599,
+    "specifications": "Ігрова гарнітура · Білий колір",
+    "description": "Біла гарнітура Proove Gaming Rapture (APP) для ігор і голосового зв’язку."
+  },
+  {
+    "category": "Навушники",
+    "name": "Ігрова гарнітура Bloody MR720 (Naraka)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/03/301244/Untitled-1%20(17)-770x770.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/03/301235/Untitled-1%20(10)-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/03/301235/Untitled-1%20(11)-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/03/301235/Untitled-1%20(12)-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/03/301235/Untitled-1%20(14)-1046x1046.png.webp"
+    ],
+    "price": 2999,
+    "specifications": "Ігрова гарнітура · Серія Naraka",
+    "description": "Ігрова гарнітура Bloody MR720 в оформленні Naraka."
+  },
+  {
+    "category": "Навушники",
+    "name": "Ігрові навушники Logitech Pro X Gaming (Black) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/261730/819115_1-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/261730/819115_2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/04/021132/logixheaprograme_1-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/04/021132/logixheaprograme_2-1046x1046.png.webp"
+    ],
+    "price": 6999,
+    "specifications": "Ігрова гарнітура · Чорний колір",
+    "description": "Чорна гарнітура Logitech Pro X Gaming для ігор і голосового зв’язку."
+  },
+  {
+    "category": "Навушники",
+    "name": "Гарнітура Fifine H16 7.1 Black RGB (H16) (Black) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/06/251217/881150-2-770x770.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/06/251217/881150-1-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/06/251217/881150-3-1046x1046.png.webp"
+    ],
+    "price": 3499,
+    "specifications": "Ігрова гарнітура · Звук 7.1 · RGB · Чорний колір",
+    "description": "Чорна гарнітура Fifine H16 з RGB-підсвічуванням і звуком 7.1."
+  },
+  {
+    "category": "Навушники",
+    "name": "Ігрова гарнітура Acefast H11 Wireless (White)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/11/160948/ikujh-770x770.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/11/160948/ikjuhy-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/11/160948/ujhg-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/11/160948/olikju-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/11/160948/ikujhy-1046x1046.png.webp"
+    ],
+    "price": 1449,
+    "specifications": "Бездротова гарнітура · Білий колір",
+    "description": "Біла бездротова гарнітура Acefast H11."
+  },
+  {
+    "category": "Навушники",
+    "name": "Гарнітура Logitech G Pro X2 Wireless LightSpeed (White)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/11/171637/product-770x770.jpg.webp"
+    ],
+    "price": 9999,
+    "specifications": "Бездротова гарнітура · LIGHTSPEED · Білий колір",
+    "description": "Біла бездротова гарнітура Logitech G Pro X2 з підключенням LIGHTSPEED."
+  },
+  {
+    "category": "Навушники",
+    "name": "Ігрова гарнітура Hator Hypergang 3 Hi-Res (White)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/04/061135/844541-4-770x770.jpeg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/04/061135/844541-2-1046x1046.jpeg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/04/061135/844541-3-1046x1046.jpeg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/04/061135/844541-5-1046x1046.jpeg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/04/061135/844541-1-1046x1046.jpeg.webp"
+    ],
+    "price": 1699,
+    "specifications": "Ігрова гарнітура · Hi-Res · Білий колір",
+    "description": "Біла ігрова гарнітура Hator Hypergang 3 із підтримкою Hi-Res."
+  },
+  {
+    "category": "Навушники",
+    "name": "Ігрові навушники Logitech G435 Wireless (White) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/05/301041/g435-gaming-headset-gallery-1-wh-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/05/301042/g435-gaming-headset-gallery-2-1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/05/301042/g435-gaming-headset-gallery-3-wh-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/05/301042/g435-gaming-headset-gallery-4-wh-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/05/301042/g435-gaming-headset-gallery-6-wh-1046x1046.jpg.webp"
+    ],
+    "price": 4699,
+    "specifications": "Бездротова гарнітура · Білий колір",
+    "description": "Біла бездротова ігрова гарнітура Logitech G435."
+  },
+  {
+    "category": "Клавіатури",
+    "name": "Клавіатура ігрова Bloody WS87 (Naraka) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091344/product-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091344/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091344/4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091344/5-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091344/6-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091345/11-1046x1046.jpg.webp"
+    ],
+    "price": 3099,
+    "specifications": "Ігрова клавіатура · Серія Naraka · Українська розкладка",
+    "description": "Ігрова клавіатура Bloody WS87 у дизайні Naraka з українською розкладкою."
+  },
+  {
+    "category": "Клавіатури",
+    "name": "Клавіатура ігрова Ajazz AK820 PRO Flying Fish Switches (Black) (AK820PRO-FF-BGY) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/111056/106-770x770.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/111056/106.1-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/111056/106.2-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/111056/106.3-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/111056/106.4-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/111056/106.5-1046x1046.png.webp"
+    ],
+    "price": 3899,
+    "specifications": "Перемикачі Flying Fish · Чорний колір · Українська розкладка",
+    "description": "Чорна Ajazz AK820 PRO з перемикачами Flying Fish і українською розкладкою."
+  },
+  {
+    "category": "Клавіатури",
+    "name": "Клавіатура дротова Bloody S310N (Energy Red) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091543/product-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091551/2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091551/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091551/4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091551/5-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/091552/6-1046x1046.jpg.webp"
+    ],
+    "price": 1899,
+    "specifications": "Дротове підключення · Energy Red · Українська розкладка",
+    "description": "Дротова клавіатура Bloody S310N у кольорі Energy Red з українською розкладкою."
+  },
+  {
+    "category": "Клавіатури",
+    "name": "Клавіатура механічна HATOR Rockfall 3 Mecha TKL wireless orange (HTK851UA) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/05/221456/HTK851UA-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/05/221456/HTK851UA-2-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/05/221456/HTK851UA-1-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/05/221456/HTK851UA-3-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/05/221456/HTK851UA-4-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/05/221456/HTK851UA-5-1046x1046.png.webp"
+    ],
+    "price": 2799,
+    "specifications": "Механічна клавіатура TKL · Бездротове підключення · Помаранчевий колір",
+    "description": "Бездротова механічна клавіатура HATOR Rockfall 3 Mecha TKL без окремого цифрового блока."
+  },
+  {
+    "category": "Клавіатури",
+    "name": "Клавіатура GamePro Genesis Metallic 87% Red switches (Black) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/091106/wertsf-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/091106/wswrt-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/091106/etygdfwe-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/091106/asf-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/091106/fsdwer-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/12/091106/wrtsw-1046x1046.jpg.webp"
+    ],
+    "price": 1599,
+    "specifications": "Формат 87% · Перемикачі Red · Чорний колір",
+    "description": "Чорна GamePro Genesis Metallic формату 87% із червоними перемикачами."
+  },
+  {
+    "category": "Клавіатури",
+    "name": "Клавіатура ігрова Dark Project ALU87 Bushido ENG/UA (Black/White) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/081452/product-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/081452/2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/081452/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/081452/4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/081452/5-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/081452/7-1046x1046.jpg.webp"
+    ],
+    "price": 3999,
+    "specifications": "Ігрова клавіатура · Розкладка EN/UA · Чорно-білий колір",
+    "description": "Чорно-біла Dark Project ALU87 Bushido з англійською та українською розкладкою."
+  },
+  {
+    "category": "Клавіатури",
+    "name": "Клавіатура механічна GravaStar Mercury K1 80keys GravaStar x Kailh Cheery Pink EN BT/WL/USB (White) (GSK1_GWHT)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161208/8900317-770x770.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161208/8900313-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161208/8900314-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161208/8900315-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161208/8900316-1046x1046.png.webp"
+    ],
+    "price": 5499,
+    "specifications": "Механічна клавіатура · 80 клавіш · Bluetooth, радіоканал і USB · Білий колір",
+    "description": "Біла механічна GravaStar Mercury K1 на 80 клавіш із дротовим та бездротовим підключенням."
+  },
+  {
+    "category": "Миші",
+    "name": "Ігрова миша Razer DeathAdder Essential 2021 (Black) (RZ01-03850100-R3M1) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/06/061720/1%20(1)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/06/061720/2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/06/061720/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/06/241346/32dsss-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/06/241346/54bbdffd-1046x1046.png.webp"
+    ],
+    "price": 1499,
+    "specifications": "Ігрова миша · RZ01-03850100-R3M1 · Чорний колір",
+    "description": "Ігрова миша Razer DeathAdder Essential 2021 у чорному кольорі."
+  },
+  {
+    "category": "Миші",
+    "name": "Ігрова миша Logitech G Pro 2 Lightspeed (Black) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/06/250955/2112-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/06/261449/777-Photoroom-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/06/261449/777-Photoroom-(1)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/06/261449/777-Photoroom-(2)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/06/261449/555-Photoroom-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/06/241700/777-Photoroom-1046x1046.jpg.webp"
+    ],
+    "price": 4999,
+    "specifications": "Бездротова миша · LIGHTSPEED · Чорний колір",
+    "description": "Чорна ігрова миша Logitech G Pro 2 з підключенням LIGHTSPEED."
+  },
+  {
+    "category": "Миші",
+    "name": "Ігрова миша HyperX Pulsefire Haste 2 USB (White) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231040/6N0A8AA-1-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231040/6N0A8AA-2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231040/6N0A8AA-3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231040/6N0A8AA-4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231040/6N0A8AA-5-1046x1046.jpg.webp"
+    ],
+    "price": 2999,
+    "specifications": "USB · Білий колір",
+    "description": "Біла ігрова миша HyperX Pulsefire Haste 2 з підключенням USB."
+  },
+  {
+    "category": "Миші",
+    "name": "Ігрова миша Logitech G102 Lightsync (Black)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/03/221146/2-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/03/221146/1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/03/221147/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/03/221147/4-1046x1046.jpg.webp"
+    ],
+    "price": 1499,
+    "specifications": "Серія LIGHTSYNC · Чорний колір",
+    "description": "Чорна ігрова миша Logitech G102 із підсвічуванням LIGHTSYNC."
+  },
+  {
+    "category": "Миші",
+    "name": "Ігрова миша HyperX Pulsefire Haste 2 USB (Black) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231033/6N0A7AA-1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231033/6N0A7AA-2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231033/6N0A7AA-3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231033/6N0A7AA-4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/11/231033/6N0A7AA-5-1046x1046.jpg.webp"
+    ],
+    "price": 3599,
+    "specifications": "USB · Чорний колір",
+    "description": "Чорна ігрова миша HyperX Pulsefire Haste 2 з підключенням USB."
+  },
+  {
+    "category": "Миші",
+    "name": "Ігрова миша Bloody W95 Max (Black) (UA)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/111531/product-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/111533/2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/111533/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/111533/4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/111533/5-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/111533/6-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/07/111533/7-1046x1046.jpg.webp"
+    ],
+    "price": 1299,
+    "specifications": "Ігрова миша · Чорний колір",
+    "description": "Чорна ігрова миша Bloody W95 Max."
+  },
+  {
+    "category": "Миші",
+    "name": "Миша ATK Zero Extreme (Frosted Orange)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161819/889904-770x770.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161819/8899046-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161819/8899043-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161819/8899042-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161819/8899044-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/08/161819/8899045-1046x1046.png.webp"
+    ],
+    "price": 6899,
+    "specifications": "Ігрова миша · Frosted Orange",
+    "description": "Ігрова миша ATK Zero Extreme у кольорі Frosted Orange."
+  },
+  {
+    "category": "Миші",
+    "name": "Ігрова миша Lamzu Maya X (PAW3950) (Purple Shadow)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/071255/FARO%206001%20EF%20WH%20(8)-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/071255/FARO%206001%20EF%20WH%20(9)-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/071255/FARO%206001%20EF%20WH%20(6)-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/071255/FARO%206001%20EF%20WH%20(5)-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/071255/FARO%206001%20EF%20WH%20(7)-1046x1046.png.webp"
+    ],
+    "price": 4999,
+    "specifications": "Сенсор PAW3950 · Purple Shadow",
+    "description": "Ігрова миша Lamzu Maya X із сенсором PAW3950 у кольорі Purple Shadow."
+  },
+  {
+    "category": "Миші",
+    "name": "Миша GravaStar Mercury X BT/WL/USB-A RGB (Gray)",
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/011130/94d06f6da20726f4dc2a90c8f3dddf2b-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/011130/f464ebfeef5e178fe27c9ca44aab3088-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/011130/6dd03ad37c9e0666854de3e1702b49c3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/011130/1f4cf81857887e066b70c6acb449732d-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/011130/fcdef02a22c50c1d59ba703bade2b2ca-1046x1046.jpg.webp"
+    ],
+    "price": 4799,
+    "specifications": "Bluetooth, радіоканал і USB-A · RGB · Сірий колір",
+    "description": "Сіра миша GravaStar Mercury X із RGB-підсвічуванням і трьома режимами підключення."
+  }
+]
