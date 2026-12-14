@@ -63,6 +63,7 @@ def test_read_order_data_normalizes_fields_and_combines_duplicate_products():
     assert parsed == {
         "customer_name": "Назар Тест",
         "email": "Buyer@Example.com",
+        "phone": "",
         "address": "Київ, вул. Тестова, 5",
         "cart": {7: 6, 3: 1},
         "promo_code": "WELCOME10",
@@ -158,16 +159,16 @@ def test_create_order_v1_returns_created_order_and_location(client, app):
     assert response.headers["Location"] == f"/api/v1/orders/{order['id']}"
 
 
-def test_get_order_v1_returns_order_details(client, app):
+def test_get_order_v1_returns_order_details(admin_client, app):
     product = _available_product(app)
-    created = client.post(
+    created = admin_client.post(
         "/api/v1/orders",
         json=_api_order_payload(product["id"], quantity=3),
     )
     assert created.status_code == 201
     order_id = created.get_json()["id"]
 
-    response = client.get(f"/api/v1/orders/{order_id}")
+    response = admin_client.get(f"/api/v1/orders/{order_id}")
 
     assert response.status_code == 200
     order = response.get_json()
