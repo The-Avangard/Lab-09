@@ -83,18 +83,18 @@ def test_api_error_v2_wraps_message_and_details(app):
 
 # Integration tests for listing orders and changing their status
 
-def test_list_orders_v1_returns_newest_order_first(client, app):
+def test_list_orders_v1_returns_newest_order_first(admin_client, app):
     product_id = _product_id(app)
     older = _create_order(
-        client, product_id, "Перший покупець", "first@example.com"
+        admin_client, product_id, "Перший покупець", "first@example.com"
     )
     newer = _create_order(
-        client, product_id, "Другий покупець", "second@example.com"
+        admin_client, product_id, "Другий покупець", "second@example.com"
     )
     assert older.status_code == 201
     assert newer.status_code == 201
 
-    response = client.get("/api/v1/orders")
+    response = admin_client.get("/api/v1/orders")
 
     assert response.status_code == 200
     orders = response.get_json()
@@ -104,24 +104,24 @@ def test_list_orders_v1_returns_newest_order_first(client, app):
     ]
 
 
-def test_list_orders_v2_filters_by_status_and_rejects_unknown_filter(client, app):
+def test_list_orders_v2_filters_by_status_and_rejects_unknown_filter(admin_client, app):
     product_id = _product_id(app)
     first = _create_order(
-        client, product_id, "Покупець один", "one@example.com"
+        admin_client, product_id, "Покупець один", "one@example.com"
     )
     second = _create_order(
-        client, product_id, "Покупець два", "two@example.com"
+        admin_client, product_id, "Покупець два", "two@example.com"
     )
     first_id = first.get_json()["id"]
     second_id = second.get_json()["id"]
 
-    changed = client.patch(
+    changed = admin_client.patch(
         f"/api/v1/orders/{first_id}",
         json={"status": "Відправлено"},
     )
     assert changed.status_code == 200
 
-    filtered = client.get("/api/v2/orders?status=Відправлено")
+    filtered = admin_client.get("/api/v2/orders?status=Відправлено")
     assert filtered.status_code == 200
     body = filtered.get_json()
     assert body["version"] == "v2"
@@ -129,20 +129,20 @@ def test_list_orders_v2_filters_by_status_and_rejects_unknown_filter(client, app
     assert body["data"][0]["status"] == "Відправлено"
     assert second_id not in [order["id"] for order in body["data"]]
 
-    invalid = client.get("/api/v2/orders?status=Невідомий")
+    invalid = admin_client.get("/api/v2/orders?status=Невідомий")
     assert invalid.status_code == 400
     assert invalid.get_json()["version"] == "v2"
     assert invalid.get_json()["error"]["message"] == "Невідомий статус замовлення."
 
 
-def test_update_order_status_persists_valid_status_and_rejects_invalid_one(client, app):
+def test_update_order_status_persists_valid_status_and_rejects_invalid_one(admin_client, app):
     created = _create_order(
-        client, _product_id(app), "Тестовий покупець", "status@example.com"
+        admin_client, _product_id(app), "Тестовий покупець", "status@example.com"
     )
     assert created.status_code == 201
     order_id = created.get_json()["id"]
 
-    updated = client.patch(
+    updated = admin_client.patch(
         f"/api/v1/orders/{order_id}",
         json={"status": "В обробці"},
     )
@@ -151,13 +151,13 @@ def test_update_order_status_persists_valid_status_and_rejects_invalid_one(clien
     assert updated.get_json()["status"] == "В обробці"
     assert updated.get_json()["items"]
 
-    invalid = client.patch(
+    invalid = admin_client.patch(
         f"/api/v1/orders/{order_id}",
         json={"status": "Невідомий статус"},
     )
     assert invalid.status_code == 400
     assert invalid.get_json()["error"] == "Невідомий статус замовлення."
 
-    fetched = client.get(f"/api/v1/orders/{order_id}")
+    fetched = admin_client.get(f"/api/v1/orders/{order_id}")
     assert fetched.status_code == 200
     assert fetched.get_json()["status"] == "В обробці"
