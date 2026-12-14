@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% from "cart_money.html" import money %}
+
+{% macro order_time(value) -%}
+    <time datetime="{{ value.replace(' ', 'T', 1) }}">{{ value[8:10] }}.{{ value[5:7] }}.{{ value[:4] }} о {{ value[11:16] }}</time>
+{%- endmacro %}
+
+{% block title %}Замовлення №{{ order.id }} | AVANGARD SHOP{% endblock %}
+{% block main_class %} cabinet-main receipt-main{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cabinet.css', v=3) }}">
+{% endblock %}
+
+{% block content %}
+<header class="receipt-header">
+    {% if not confirmation %}
+    <a class="cabinet-secondary" href="{{ url_for('auth.account_orders') }}">← Мої замовлення</a>
+    {% endif %}
+    <h1>Замовлення №{{ order.id }}{% if confirmation %} оформлено{% endif %}</h1>
+    <p class="receipt-meta">{{ order_time(order.created_at) }} <span class="cabinet-order-status">{{ order.status }}</span></p>
+    {% if confirmation %}
+        {% if checkout_details.installments %}
+        <p>Заявку на оплату частинами прийнято. Очікуйте підтвердження.</p>
+        {% else %}
+        <p>Дякуємо за покупку! Ми зв’яжемося з вами для підтвердження.</p>
+        {% endif %}
+    {% endif %}
+</header>
+
+<div class="receipt-grid">
+    <section class="cabinet-card" aria-labelledby="receipt-items">
+        <h2 id="receipt-items">Товари в замовленні</h2>
+        <ul class="receipt-items">
+            {% for item in items %}
+            <li>
+                <div>
+                    <strong>{{ item.name }}</strong>
+                    <small>{{ item.quantity }} шт. × {{ money(item.unit_price) }}</small>
+                    {% for plan in item.plans %}
+                    <small>{{ plan.label }} · {{ '1 рік' if plan.years == 1 else '2 роки' }} · {{ money(plan.price) }} за одиницю</small>
+                    {% endfor %}
+                </div>
+                <strong>{{ money(item.subtotal) }}</strong>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="cabinet-card" aria-labelledby="receipt-summary">
+        <h2 id="receipt-summary">Підсумок</h2>
+        <dl class="receipt-totals">
+            <div><dt>Товари</dt><dd>{{ money(subtotal) }}</dd></div>
+            {% if protection_total %}
+            <div><dt>Додатковий захист</dt><dd>{{ money(protection_total) }}</dd></div>
+            {% endif %}
+            {% if order.discount_amount %}
+            <div><dt>Знижка{% if order.promo_code %} · {{ order.promo_code }}{% endif %}</dt><dd>−{{ money(order.discount_amount) }}</dd></div>
+            {% endif %}
+            <div class="receipt-grand-total"><dt>Разом</dt><dd>{{ money(order.total_price) }}</dd></div>
+        </dl>
+    </section>
+</div>
+
+{% if not confirmation %}
+<div class="receipt-grid">
+    <section class="cabinet-card" aria-labelledby="receipt-delivery">
+        <h2 id="receipt-delivery">Доставка й оплата</h2>
+        <dl class="cabinet-data">
+            <div>
+                <dt>{{ checkout_details.delivery or 'Адреса доставки' }}</dt>
+                <dd>{{ order.address }}</dd>
+            </div>
+            <div>
+                <dt>Одержувач</dt>
+                <dd>{{ checkout_details.recipient_name or order.customer_name }}</dd>
+                {% if checkout_details.recipient_phone or order.phone %}
+                <dd>{{ checkout_details.recipient_phone or order.phone }}</dd>
+                {% endif %}
+            </div>
+            {% if checkout_details.payment %}
+            <div>
+                <dt>Спосіб оплати</dt>
+                <dd>{{ checkout_details.payment }}</dd>
+                {% if checkout_details.installments %}
+                <dd>Кількість платежів — {{ checkout_details.installments.count }}</dd>
+                {% endif %}
+            </div>
+            {% endif %}
+        </dl>
+    </section>
+
+    <section class="cabinet-card" aria-labelledby="receipt-status">
+        <h2 id="receipt-status">Історія статусів</h2>
+        <ol class="receipt-history">
+            {% for event in status_history %}
+            <li{% if loop.last %} aria-current="step"{% endif %}>
+                <strong>{{ event.status }}</strong>
+                {% if event.created_at %}
+                {{ order_time(event.created_at) }}
+                {% else %}
+                <small>Дата зміни не збереглася</small>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+    </section>
+</div>
+{% endif %}
+
+<div class="receipt-actions">
+    {% if confirmation and g.account %}
+    <a class="cabinet-secondary receipt-primary" href="{{ url_for('auth.account_order_details', order_id=order.id) }}">Деталі замовлення</a>
+    {% endif %}
+    <a class="cabinet-secondary" href="{{ url_for('shop.catalog') }}">Продовжити покупки</a>
+</div>
+{% endblock %}
