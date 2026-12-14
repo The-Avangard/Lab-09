@@ -23,6 +23,7 @@
 {% endwith %}
 
 <form method="post" class="contact-card mt-6 max-w-2xl">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div class="mb-4">
         <label for="category" class="mb-1 block font-semibold">Категорія</label>
         <select
