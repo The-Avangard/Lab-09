@@ -1,0 +1,62 @@
+<aside class="catalog-sidebar" aria-label="Фільтри каталогу">
+    <details class="catalog-filters" data-catalog-filters open>
+        <summary class="catalog-filters-heading">
+            Фільтри
+            {% set active_filters = selected_categories|length + (min_price is not none)|int + (max_price is not none)|int %}
+            {% if active_filters %}<span class="catalog-active-filters">{{ active_filters }}</span>{% endif %}
+        </summary>
+        <div class="catalog-filters-body">
+            <fieldset class="catalog-filter-card">
+                <legend>Ціна, грн</legend>
+                <div class="catalog-price-fields">
+                    <label for="catalog-min-price">
+                        Від
+                        <input id="catalog-min-price" name="min_price" type="number" min="0" step="any" inputmode="decimal"
+                               placeholder="{{ "{:,}".format(price_floor).replace(",", " ") }}" value="{{ min_price if min_price is not none else '' }}"
+                               form="catalog-filter-form">
+                    </label>
+                    <label for="catalog-max-price">
+                        До
+                        <input id="catalog-max-price" name="max_price" type="number" min="0" step="any" inputmode="decimal"
+                               placeholder="{{ "{:,}".format(price_ceiling).replace(",", " ") }}" value="{{ max_price if max_price is not none else '' }}"
+                               form="catalog-filter-form">
+                    </label>
+                </div>
+                {% if price_floor < price_ceiling %}
+                <div class="catalog-price-range" data-price-range hidden>
+                    <div class="catalog-range-track" aria-hidden="true"></div>
+                    <input type="range" min="{{ price_floor }}" max="{{ price_ceiling }}" value="{{ price_floor }}"
+                           data-range-min aria-label="Нижня межа ціни, грн">
+                    <input type="range" min="{{ price_floor }}" max="{{ price_ceiling }}" value="{{ price_ceiling }}"
+                           data-range-max aria-label="Верхня межа ціни, грн">
+                </div>
+                {% endif %}
+            </fieldset>
+
+            <details class="catalog-filter-card catalog-category-filter" open>
+                <summary>Категорії</summary>
+                <input class="catalog-category-search" type="search" placeholder="Пошук категорій"
+                       aria-label="Пошук серед категорій" autocomplete="off" data-category-search hidden>
+                {% for group, categories in category_groups.items() %}
+                <fieldset class="catalog-category-group" data-category-group>
+                    <legend>{{ group }}</legend>
+                    {% for category in categories %}
+                    <label class="catalog-category-option" data-category-option="{{ category }}">
+                        <span>{{ category }}</span>
+                        <small>{{ category_counts[category] }}</small>
+                        <input type="checkbox" name="category" value="{{ category }}" form="catalog-filter-form"
+                               {% if category in selected_categories %}checked{% endif %}>
+                    </label>
+                    {% endfor %}
+                </fieldset>
+                {% endfor %}
+                <p class="catalog-category-empty" data-category-empty role="status" hidden>Категорій не знайдено.</p>
+            </details>
+
+            <div class="catalog-filter-actions">
+                <button class="button" type="submit" form="catalog-filter-form">Застосувати</button>
+                <a href="{{ catalog_url }}">Скинути</a>
+            </div>
+        </div>
+    </details>
+</aside>
