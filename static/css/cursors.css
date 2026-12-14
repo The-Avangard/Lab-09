@@ -1,0 +1,20 @@
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    body.site-redesign {
+        cursor: url("../images/cursors/avangard-arrow.png") 4 3, default;
+    }
+
+    body.site-redesign :is(
+        a[href], button:enabled, summary, select:enabled, [role="button"],
+        input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]):enabled,
+        label:has(input:is([type="checkbox"], [type="radio"]):enabled)
+    ):not([aria-disabled="true"]):not([aria-busy="true"]) {
+        cursor: url("../images/cursors/avangard-hand.png") 12 3, pointer;
+    }
+
+    body.site-redesign :is(
+        input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="tel"], [type="url"], [type="password"], [type="number"]),
+        textarea, [contenteditable]:not([contenteditable="false"])
+    ):not(:disabled) {
+        cursor: text;
+    }
+}
