@@ -1,79 +1,75 @@
 {% extends "base.html" %}
 
 {% block title %}Зворотний зв’язок | AVANGARD SHOP{% endblock %}
+{% block main_class %} support-page{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contacts.css', v=1) }}">
+<script src="{{ url_for('static', filename='js/contacts.js', v=1) }}" defer></script>
+{% endblock %}
 
 {% block content %}
-<div class="contact-layout">
-    <section class="contact-intro" aria-labelledby="contact-title" data-reveal>
-        <p class="eyebrow">Є ЗАПИТАННЯ?</p>
-        <h1 id="contact-title">Будьмо на зв’язку.</h1>
-        <p>Напиши повідомлення або подивись, де міг би бути наш демонстраційний шоурум.</p>
-        <div class="contact-demo-numbers" aria-label="Демонстраційні номери телефону">
-            <span>Приклади номерів для макета</span>
-            <strong>+380 (00) 000-00-01</strong>
-            <strong>+380 (00) 000-00-02</strong>
+{% set map_query = 'Port%20City%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%BE%D1%81%D1%82%D1%96%2C%2043%2C%20%D0%9B%D1%83%D1%86%D1%8C%D0%BA' %}
+<div class="support-layout">
+    <section class="support-intro" aria-labelledby="contact-title">
+        <div class="support-intro-copy">
+            <h1 id="contact-title">Будьмо <span>на зв’язку.</span></h1>
+            <p>Є питання про товар, замовлення чи оренду? Напиши нам через форму.</p>
         </div>
-        <div class="contact-intro-mark" aria-hidden="true">A</div>
+
+        <div class="support-contact-details">
+            <section class="support-phones" aria-labelledby="demo-phones-title">
+                <h2 id="demo-phones-title">Демонстраційні номери</h2>
+                <ul>
+                    <li>+380 (00) 000-00-01</li>
+                    <li>+380 (00) 000-00-02</li>
+                </ul>
+            </section>
+            <a class="support-map-jump" href="#visit">
+                <span>Луцьк · ТРЦ Port City</span>
+                <span aria-hidden="true">↓</span>
+            </a>
+        </div>
     </section>
 
-    <section class="feedback-panel" aria-labelledby="feedback-form-title" data-reveal>
-        <p class="home-section-kicker">ЗВОРОТНИЙ ЗВ’ЯЗОК</p>
-        <h2 id="feedback-form-title">Твоє повідомлення</h2>
-        <form id="feedback-form" class="feedback-form" action="{{ url_for('feedback.contacts') }}" method="post">
-            <div class="feedback-field">
-                <label for="name">Ваше ім’я</label>
-                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+    <section class="support-form-panel" aria-labelledby="feedback-form-title">
+        <h2 id="feedback-form-title">Написати нам</h2>
+        <p class="support-form-note">Залиш свою пошту, щоб ми могли відповісти.</p>
+
+        <form id="feedback-form" class="support-form" action="{{ url_for('feedback.contacts') }}" method="post">
+            <div class="support-fields">
+                <div class="support-field">
+                    <label for="name">Ім’я</label>
+                    <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+                </div>
+                <div class="support-field">
+                    <label for="email">Електронна пошта</label>
+                    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                </div>
             </div>
-            <div class="feedback-field">
-                <label for="email">Електронна пошта</label>
-                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-            </div>
-            <div class="feedback-field">
+            <div class="support-field">
                 <label for="message">Повідомлення</label>
                 <textarea id="message" name="message" rows="6" maxlength="2000" required></textarea>
+                <span id="feedback-count" class="support-count" aria-hidden="true" hidden></span>
             </div>
-            <button class="feedback-submit" type="submit">Надіслати повідомлення</button>
+            <button class="support-button" type="submit">
+                <span data-feedback-submit-label>Надіслати повідомлення</span>
+                <span aria-hidden="true">↗</span>
+            </button>
         </form>
-        <p id="feedback-result" class="feedback-result" role="status" aria-live="polite"></p>
+        <p id="feedback-result" class="support-result" role="status" aria-live="polite"></p>
     </section>
 </div>
 
-<section class="contact-visit" aria-labelledby="visit-title" data-reveal>
-    <div class="contact-visit-copy">
-        <p class="home-section-kicker">ПРИКЛАД РОЗТАШУВАННЯ</p>
-        <h2 id="visit-title">Зустрінемось у Port City</h2>
-        <p>Проспект Соборності, 43, Луцьк, Волинська область, 43000.</p>
-        <p class="contact-floor">2 поверх · демонстраційна адреса для макета</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Port%20City%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%BE%D1%81%D1%82%D1%96%2C%2043%2C%20%D0%9B%D1%83%D1%86%D1%8C%D0%BA" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps ↗</a>
+<section id="visit" class="support-visit" aria-labelledby="visit-title" data-reveal>
+    <div class="support-visit-copy">
+        <h2 id="visit-title">ТРЦ Port City</h2>
+        <p>Приклад розташування шоуруму</p>
+        <address>Проспект Соборності, 43<br>Луцьк, 43000 · 2 поверх</address>
+        <a class="support-directions" href="https://www.google.com/maps/search/?api=1&amp;query={{ map_query }}"
+           target="_blank" rel="noopener noreferrer">Відкрити в Google Maps <span aria-hidden="true">↗</span></a>
     </div>
-    <iframe title="Карта Port City у Луцьку" src="https://www.google.com/maps?q=Port%20City%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%BE%D1%81%D1%82%D1%96%2C%2043%2C%20%D0%9B%D1%83%D1%86%D1%8C%D0%BA&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <iframe title="Карта Port City у Луцьку"
+            src="https://www.google.com/maps?q={{ map_query }}&amp;output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </section>
-
-<script>
-    const feedbackForm = document.getElementById('feedback-form');
-    const feedbackResult = document.getElementById('feedback-result');
-
-    feedbackForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        feedbackResult.textContent = '';
-
-        try {
-            const response = await fetch(feedbackForm.action, {
-                method: 'POST',
-                body: new FormData(feedbackForm)
-            });
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.error || 'Не вдалося надіслати повідомлення.');
-            }
-
-            feedbackResult.textContent = result.message;
-            feedbackForm.reset();
-        } catch (error) {
-            feedbackResult.textContent =
-                error.message || 'Помилка з’єднання. Спробуйте ще раз.';
-        }
-    });
-</script>
 {% endblock %}
