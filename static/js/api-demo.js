@@ -38,8 +38,10 @@ function setApiStatus(state, text) {
 function setBusy(value) {
     busy = value;
     elements.reloadButton.disabled = value;
-    elements.submitButton.disabled = value;
-    elements.submitButton.textContent = value ? 'Зачекайте…' : 'Додати товар';
+    if (elements.submitButton) {
+        elements.submitButton.disabled = value;
+        elements.submitButton.textContent = value ? 'Зачекайте…' : 'Додати товар';
+    }
 }
 
 function getApiError(payload, status) {
@@ -169,6 +171,13 @@ function createProductCard(product) {
 
     const title = document.createElement('h3');
     title.textContent = product.name || 'Без назви';
+    if (Number.isSafeInteger(product.id) && product.id > 0) {
+        const link = document.createElement('a');
+        link.className = 'product-card-link';
+        link.href = elements.productList.dataset.catalogUrl + '/' + product.id;
+        link.textContent = title.textContent;
+        title.replaceChildren(link);
+    }
 
     const description = document.createElement('p');
     description.className = 'api-product-description';
@@ -303,7 +312,10 @@ async function addProduct(event) {
     try {
         await requestJson(PRODUCTS_API_URL, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': elements.addProductForm.elements.csrf_token.value,
+            },
             body: JSON.stringify(product),
         });
 
@@ -332,6 +344,6 @@ elements.reloadButton.addEventListener('click', () => {
     if (!busy) loadProducts();
 });
 
-elements.addProductForm.addEventListener('submit', addProduct);
+elements.addProductForm?.addEventListener('submit', addProduct);
 
 loadProducts();
