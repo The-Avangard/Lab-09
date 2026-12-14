@@ -1,0 +1,356 @@
+{
+  "Asus ROG Strix G18 G814, 18″": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/071224/afeR-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/071224/aerf-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/071224/rftg-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/071224/fcd-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/071224/trgfh-1046x1046.png.webp"
+    ],
+    "specifications": "Екран: 18″, формат 16:10 · Процесор: 16 ядер / 32 потоки",
+    "source": "https://rog.asus.com/es/laptops/rog-strix/rog-strix-g18-2025-g814/spec/"
+  },
+  "ASUS ROG Zephyrus G16 GU605MY": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2024/08/131714/zephyrus_1-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/08/131714/zephyrus_2-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/08/131714/zephyrus_3-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/08/131714/zephyrus_4-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/08/131714/zephyrus_5-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/08/131714/zephyrus_6-1046x1046.png.webp"
+    ],
+    "specifications": "Екран: 16″ OLED, 2560 × 1600, 240 Гц · Акумулятор: 90 Вт·год",
+    "source": "https://www.asus.com/us/news/smrz4eaxcwvyu94c/",
+    "replaces_specs": "Intel Core Ultra 9 185H · 32 ГБ LPDDR5X · SSD 8 ТБ · NVIDIA GeForce RTX 4090 Laptop"
+  },
+  "Asus ROG Strix G16 G615JMR, 16″": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/02/070923/cd071a90fddc976e1759f019076a95a5-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/02/070923/b460168d74af036237853416618a6ca6-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/02/070923/7fec2398895225e036fedf35bf59136c-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/02/070923/d3a3185dcc9a532f8c1562b9b4d3bfcc-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/02/070923/615c397a7bb7d999b8ad86f3ce9668c5-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/02/070924/34c8bf850d482bb4378f50798be5bfb8-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/02/070924/168e9092b77b856506eead26d30833df-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: 16″, формат 16:10 · Відеопам’ять: 8 ГБ GDDR7",
+    "source": "https://rog.asus.com/mm/laptops/rog-strix/rog-strix-g16-2025/spec/?config=90NR0LB1-M005D0",
+    "replaces_specs": "Intel Core i7-14650HX · 32 ГБ RAM · SSD 1 ТБ · NVIDIA GeForce RTX 5060 Laptop"
+  },
+  "Asus Vivobook 14 Flip TP3407SA, 14″": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/061312/19-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/061312/17-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/061309/1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/061310/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/061310/2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/061310/4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/061312/16-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/061310/5-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: сенсорний 14″ OLED, 1920 × 1200, 60 Гц · Формат: трансформер із підтримкою стилуса",
+    "source": "https://www.asus.com/us/laptops/for-home/vivobook/asus-vivobook-14-flip-tp3407/techspec/"
+  },
+  "Asus Vivobook 14 M1407GA-LY005, 14″": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/211507/4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/211507/6-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/211507/1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/211507/5-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/211507/3-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: 14″, 1920 × 1200 · Вага: 1,5 кг",
+    "source": "https://e-catalog.com/ASUS-M1407GA-LY005.htm",
+    "replaces_specs": "AMD Ryzen AI 7 445 · 16 ГБ DDR5 · SSD NVMe 512 ГБ · AMD Radeon 840M"
+  },
+  "Asus Zenbook 14 UX3405CA, 14″": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/071224/asus-zenbook-14-ux3405ca-ultra-5-(1)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/071224/Laptop-dla-Nauczyciela-ASUS-Zenb-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/071224/2870050-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/071224/asus-zenbook-14-ux3405ca-pz051w-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: 14″ OLED, формат 16:10 · Акумулятор: 75 Вт·год",
+    "source": "https://www.asus.com/me-en/event/productguide/2025/asus-product-guide_202509.pdf#page=20"
+  },
+  "Acer Aspire Lite AL16-54P-54U7, 16″": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071256/fdasf-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071256/rftg-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071256/c-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071256/fadsrf-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/071256/gfdasrf-1046x1046.png.webp"
+    ],
+    "specifications": "Екран: 16″, 1920 × 1200, формат 16:10",
+    "source": "https://www.acer.com/ua-uk/laptops/aspire/aspire-lite/pdp/NX.DK6EU.002"
+  },
+  "HP OmniBook 3 16-bu0007dx, 16″": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/081440/aqwsedr-1046x1046.jpeg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/081440/werftgh-1046x1046.jpeg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/081440/3e4r5ty-1046x1046.jpeg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/081440/w3e4r5ty-1046x1046.jpeg.webp"
+    ],
+    "specifications": "Екран: сенсорний 16″ IPS, 1920 × 1200 · Бездротовий зв’язок: Wi-Fi 7",
+    "source": "https://www.shi.com/product/51313524/HP-OmniBook-3-16-bu0007dx",
+    "replaces_specs": "Intel Core Ultra 7 255U · 16 ГБ RAM · SSD NVMe 512 ГБ · Intel Graphics"
+  },
+  "HP EliteBook 6 G1a, 16″": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/221653/e6ef94c57aecd85bf31d6dd7122a6cf5-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/221653/2eeb800401e60daa5d21e45cccbc688f-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/221653/d7ab5048e035ce29422adac6e089ff4d-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/221653/d29f43e22355d5889891f2e94405227e-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: 16″, формат 16:10 · Тип оперативної пам’яті: DDR5-5600",
+    "source": "https://support.hp.com/us-en/document/ish_12312527-12312571-16"
+  },
+  "Ноутбук Dell Alienware 16 Aurora AC16250 16\" (Intel Core 9/16GB/1TB (SSD)/RTX 5070) (HGYMH)": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/080927/ew4356y-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/080926/564ter-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/080927/r546-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/080927/ewy45t-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/080927/ewty-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/080927/ew456y-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/080928/re546ty-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/08/080927/ew3456ty-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: 16″ WQXGA, 120 Гц · Відеопам’ять: 8 ГБ GDDR7",
+    "source": "https://www.dell.com/en-us/shop/Laptop/spd/Alienware16AuroraAC16250/ac16250_so_20",
+    "replaces_specs": "Intel Core 9 270H · 16 ГБ DDR5 · SSD 1 ТБ · NVIDIA GeForce RTX 5070 Laptop"
+  },
+  "ARTLINE Gaming X43": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/08/251220/Kompyuter%20ARTLINE%20Gaming%20X47v46_1%20(1)-770x770.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/08/251220/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%20ARTLINE%20Gaming%20X47v46_2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/01/280922/1%20(1)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/01/280922/3%20(1)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/01/280922/2%20(1)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/01/280922/4%20(1)-1046x1046.jpg.webp"
+    ],
+    "specifications": "Формат: ігровий системний блок Tower · У серії є збірки з AMD Ryzen і накопичувачем SSD",
+    "source": "https://artline.ua/uk/product/kompyuter-artline-gaming-x43-x43v38",
+    "scope": "Характеристики серії. Точна комплектація залежить від артикула."
+  },
+  "ARTLINE Overlord GT302": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/281028/product-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/281031/product%20(3)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/281028/product%20(1)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/281030/product%20(2)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/281032/product%20(4)-1046x1046.jpg.webp"
+    ],
+    "specifications": "Формат: ігровий системний блок · Корпус серії: ASUS TUF Gaming GT302",
+    "source": "https://jabko.ua/product/kompyuter-artline-overlord-gt302-gt302v18",
+    "scope": "Характеристики серії. Точна комплектація залежить від артикула."
+  },
+  "COBRA Gaming": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/05/121408/fghy-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/05/121409/hgdsert-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/05/121409/sdfy-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/05/121409/hdserth-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/05/121409/tygfe-1046x1046.png.webp"
+    ],
+    "specifications": "Тип оперативної пам’яті: DDR5 · Відеопам’ять: 8 ГБ",
+    "source": "https://cobra.ua/personalny-kompyuter-cobra-gaming-windows-11-home-a97x-32-s5-56-21552w"
+  },
+  "2E Complex Gaming — варіант 1": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/091034/product%20(3)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/091035/product%20(4)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/091035/product%20(5)-1046x1046.jpg.webp"
+    ],
+    "specifications": "Процесор: 6 ядер / 12 потоків · Платформа: AMD AM5",
+    "source": "https://wo.ua/kompyuter-personalnyy-2e-complex-gaming-amd-r5-7500f-32gb-f1tb-nvd5060ti-16-b650-g338-650w-w.html",
+    "display_name": "2E Complex Gaming"
+  },
+  "2E Complex Gaming — варіант 2": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/081610/product-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/081609/27c28433019d9a6782727c670288946f-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/081609/903218a0f9e783c5f34c06f8df899fcd-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/081609/5aaacf2adfa7caf52608d83adaf31cf7-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/10/081609/5e2f532e0e0d76c91c5f66696f91c2e9-1046x1046.jpg.webp"
+    ],
+    "specifications": "Процесор: 6 ядер / 12 потоків · Платформа: AMD AM5",
+    "source": "https://wo.ua/kompyuter-personalnyy-2e-complex-gaming-amd-r5-7500f-32gb-f1tb-nvd5060ti-16-b650-g338-650w-w.html",
+    "display_name": "2E Complex Gaming"
+  },
+  "ARTLINE Business B57": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/091504/a44034030b44a93bcff5571361860b14-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/091504/8927bfdded4e8d790d1955153b8e6654-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/091504/47d0cf4b4291901c9038c3440eefa456-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/091504/0f31b84bef3dfd379a2a82901d4e8693-1046x1046.jpg.webp"
+    ],
+    "specifications": "Формат: офісний системний блок · У серії є збірки з Intel Core та накопичувачем NVMe",
+    "source": "https://artline.ua/uk/product/kompyuter-artline-business-b57-b57v90",
+    "scope": "Характеристики серії. Точна комплектація залежить від артикула."
+  },
+  "ARTLINE Business X22": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/071547/571d2c92acc1221b5722a4d5a53cf8b2-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/071547/3302fcdb8e321aa93c2ebe852ef8c62e-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/071547/ed4d0d72ffe32775c069e8b33cc14945-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/071549/%D1%86%D1%83%D1%86%D1%83%D1%83%D1%86-1046x1046.jpg.webp"
+    ],
+    "specifications": "Формат: офісний системний блок Tower · У серії є збірки з AMD Ryzen та інтегрованою графікою",
+    "source": "https://artline.ua/uk/product/personalnyy-kompyuter-artline-business-x22-x22v09-desktop",
+    "scope": "Характеристики серії. Точна комплектація залежить від артикула."
+  },
+  "ARTLINE Gaming A21": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241140/8942144-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241140/8942141-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241140/8942142-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241140/8942145-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241140/8942146-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241140/8942143-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241140/8942147-1046x1046.png.webp"
+    ],
+    "specifications": "Корпус серії: ASUS A21 PLUS TG ARGB, чорний · У серії є збірки з DDR5 і NVMe",
+    "source": "https://artline.ua/uk/product/kompyuter-artline-gaming-a21-a21v05",
+    "scope": "Характеристики серії. Точна комплектація залежить від артикула."
+  },
+  "ARTLINE Gaming A21WHITE": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241728/8720133-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241728/8720134-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241728/8720132-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241728/8720135-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241728/8720136-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241727/8720131-1046x1046.png.webp"
+    ],
+    "specifications": "Корпус серії: ASUS A21 PLUS TG ARGB, білий · У серії є збірки з DDR5 і NVMe",
+    "source": "https://artline.ua/uk/product/kompyuter-artline-gaming-a21white-a21whitev05",
+    "scope": "Характеристики серії. Точна комплектація залежить від артикула."
+  },
+  "ARTLINE Gaming DRGN": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241408/5ed62544e6b50f812576b877def0da01-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241409/product%20(1)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241409/product%20(2)-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/09/241409/product%20(3)-1046x1046.jpg.webp"
+    ],
+    "specifications": "Формат: ігровий системний блок · Серія: Powered by MSI",
+    "source": "https://artline.ua/uk/product/kompyuter-artline-gaming-drgn-drgnv217",
+    "scope": "Характеристики серії. Точна комплектація залежить від артикула."
+  },
+  "Sony PlayStation 5 Slim Blu-ray, Fortnite Flowering Chaos Bundle, 1 ТБ": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2024/02/230959/kk886126-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/01/231254/staczionarna-igrova-pristavka-so-1.jpg-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/01/231531/380800501-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/02/230959/product_6073800-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/10/111707/dualsense-new-1046x1046.jpg.webp"
+    ],
+    "specifications": "Комплект: контролер DualSense · Відео: до 120 кадрів/с у сумісних іграх",
+    "source": "https://direct.playstation.com/en-us/buy-consoles/playstation5-console-1-tb"
+  },
+  "Microsoft Xbox Series X, 1 ТБ": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2024/06/161335/1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/03/271257/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/03/271257/1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/03/271301/5-1046x1046.jpg.webp"
+    ],
+    "specifications": "Оперативна пам’ять: 16 ГБ GDDR6 · Дисковод: 4K UHD Blu-ray · Цільова роздільна здатність: 4K",
+    "source": "https://www.xbox.com/en-us/consoles/xbox-series-x",
+    "replaces_specs": "SSD NVMe 1 ТБ"
+  },
+  "Microsoft Xbox Series X Digital Edition, Robot White, 1 ТБ": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2024/11/071436/5c5bf348-d948-4c48-b7cc-55aaf94f2782-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/11/071436/635d513d-a5b0-46e3-a665-97dede478295-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/11/071436/31580571-d688-4255-92bb-80d89ebee0c6-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/11/071436/dfd18a77-3b9e-4550-b9fb-1784171b7353-1046x1046.jpg.webp"
+    ],
+    "specifications": "Оперативна пам’ять: 16 ГБ GDDR6 · Цільова роздільна здатність: 4K · Дисковод: відсутній",
+    "source": "https://www.xbox.com/en-us/consoles/xbox-series-x",
+    "replaces_specs": "SSD NVMe 1 ТБ · Колір: Robot White"
+  },
+  "Sony PlayStation 4 Pro, 1 ТБ, Black": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2026/01/261704/4-Pro-2-1046x1046.png.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2026/01/261704/4-Pro-1-1046x1046.png.webp"
+    ],
+    "specifications": "Оперативна пам’ять: 8 ГБ GDDR5 · Дисковод: Blu-ray / DVD · Відеовихід: HDMI з підтримкою 4K і HDR",
+    "source": "https://www.playstation.com/de-de/ps4/tech-specs/",
+    "replaces_specs": "HDD 1 ТБ · Колір: Black"
+  },
+  "Microsoft Xbox Series S, 1 ТБ, White (Ultra)": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/03/271254/1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/06/161334/1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/03/271254/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/06/161334/2-1046x1046.jpg.webp"
+    ],
+    "specifications": "Оперативна пам’ять: 10 ГБ GDDR6 · Цільова роздільна здатність: 1440p · Дисковод: відсутній",
+    "source": "https://www.xbox.com/en-us/consoles/xbox-series-s",
+    "replaces_specs": "SSD NVMe 1 ТБ · Колір: Robot White"
+  },
+  "Microsoft Xbox Series S, 1 ТБ, Carbon Black": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/09/071856/1-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/09/071856/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/09/071856/4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/06/161335/2-1046x1046.jpg.webp"
+    ],
+    "specifications": "Оперативна пам’ять: 10 ГБ GDDR6 · Цільова роздільна здатність: 1440p · Дисковод: відсутній",
+    "source": "https://www.xbox.com/en-us/consoles/xbox-series-s",
+    "replaces_specs": "SSD NVMe 1 ТБ · Колір: Carbon Black"
+  },
+  "Lenovo Legion Go S, 32 ГБ / 1 ТБ": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/121733/3333-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/121732/22-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/121734/444-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/121734/4444-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/121735/33223-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/11/121736/333-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: сенсорний 8″ IPS, 1920 × 1200, 120 Гц",
+    "source": "https://www.lenovo.com/gb/en/p/handheld/legion-go-series/len106g0002/83l3003auk",
+    "replaces_specs": "32 ГБ LPDDR5X · SSD PCIe 4.0 1 ТБ"
+  },
+  "MSI Claw A1M Intel Ultra 7, 1 ТБ, Black": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2024/04/251620/hikkgjjfgjgh-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/04/251620/yitgkjjfhg-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/04/251620/uirithfgg-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/04/251620/hkifkgjjgfh-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/04/251620/hkjfmhgfngh-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2024/04/251620/klfgjjfjfg-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: сенсорний 7″, 1920 × 1080, 120 Гц · Акумулятор: 53 Вт·год",
+    "source": "https://www.msi.com/Handheld/Claw-A1MX/Specification",
+    "replaces_specs": "Intel Core Ultra 7 155H · 16 ГБ LPDDR5 · SSD NVMe 1 ТБ · Intel Arc Graphics"
+  },
+  "ASUS ROG Ally": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2023/06/121725/3-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/06/121725/4-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/06/121725/9-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/06/121725/5-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/06/121725/6-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2023/06/121725/7-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: сенсорний 7″, 1920 × 1080, 120 Гц · Оперативна пам’ять: 16 ГБ LPDDR5 · Акумулятор: 40 Вт·год",
+    "source": "https://rog.asus.com/us/gaming-handhelds/rog-ally/rog-ally-2023/spec/"
+  },
+  "ASUS ROG Xbox Ally X, 1 ТБ": {
+    "images": [
+      "https://img.jabko.ua/image/cache/catalog/products/2025/10/281504/5665678776-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/10/281504/32343545667-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/10/281504/6556775-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/10/281504/80990877-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/10/281504/6655454566-1046x1046.jpg.webp",
+      "https://img.jabko.ua/image/cache/catalog/products/2025/10/281504/product-1046x1046.jpg.webp"
+    ],
+    "specifications": "Екран: сенсорний 7″, 1920 × 1080, 120 Гц · Акумулятор: 80 Вт·год",
+    "source": "https://rog.asus.com/gaming-handhelds/rog-ally/rog-xbox-ally-x-2025/spec/",
+    "replaces_specs": "AMD Ryzen AI Z2 Extreme · 24 ГБ LPDDR5X · SSD NVMe 1 ТБ · AMD Radeon Graphics"
+  }
+}
