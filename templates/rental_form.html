@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "cart_money.html" import money %}
+{% from "auth/fields.html" import field_error, field_validation with context %}
+
+{% block title %}Оренда {{ product.name }} | AVANGARD SHOP{% endblock %}
+{% block main_class %} rental-main{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rental.css', v=2) }}">
+<script src="{{ url_for('static', filename='js/rental.js', v=1) }}" defer></script>
+{% endblock %}
+
+{% block content %}
+<header class="rental-heading">
+    <a href="{{ url_for('shop.product_detail', product_id=product.id) }}">← До товару</a>
+    <h1>Оренда техніки</h1>
+</header>
+{% for message in get_flashed_messages(category_filter=['success']) %}
+<p class="account-success" role="status">{{ message }}</p>
+{% endfor %}
+
+<div class="rental-grid">
+    <section class="rental-card rental-product" aria-labelledby="rental-product-name">
+        {% if product.image_url %}
+        <div class="rental-image"><img src="{{ product.image_url }}" alt="" width="380" height="270"></div>
+        {% endif %}
+        <p class="rental-category">{{ product.category }}</p>
+        <h2 id="rental-product-name"><a href="{{ url_for('shop.product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
+        <dl class="rental-summary">
+            <div><dt>Тариф</dt><dd><strong>{{ money(daily_rate) }}</strong> / доба</dd></div>
+            <div><dt>Отримання і повернення</dt><dd>{{ pickup_address }}</dd></div>
+        </dl>
+    </section>
+
+    <section class="rental-card" aria-labelledby="rental-form-title">
+        <h2 id="rental-form-title">Заявка на оренду</h2>
+        <p class="rental-hint">Оберіть період від 1 до {{ max_days }} діб. Після підтвердження узгодимо видачу за телефоном.</p>
+        {% if errors.get('request') %}
+        <p class="account-error" role="alert">{{ errors.request }}</p>
+        {% endif %}
+        <form class="account-form rental-form" action="{{ url_for('shop.rent_product', product_id=product.id) }}"
+              method="post" data-rental-form data-daily-rate="{{ daily_rate }}" data-max-days="{{ max_days }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="rental-dates">
+                <div class="account-form">
+                    <label for="pickup_date">Дата отримання</label>
+                    <input id="pickup_date" name="pickup_date" type="date" min="{{ today }}" value="{{ values.pickup_date }}" {{ field_validation('pickup_date') }} required>
+                    {{ field_error('pickup_date') }}
+                </div>
+                <div class="account-form">
+                    <label for="return_date">Дата повернення</label>
+                    <input id="return_date" name="return_date" type="date" min="{{ today }}" value="{{ values.return_date }}" {{ field_validation('return_date') }} required>
+                    {{ field_error('return_date') }}
+                </div>
+            </div>
+            <label for="customer_name">Ім’я та прізвище</label>
+            <input id="customer_name" name="customer_name" autocomplete="name" minlength="2" maxlength="100"
+                   value="{{ values.customer_name }}" {{ field_validation('customer_name') }} required>
+            {{ field_error('customer_name') }}
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+380 50 123 45 67"
+                   value="{{ values.phone }}" {{ field_validation('phone') }} required>
+            {{ field_error('phone') }}
+            <div class="rental-estimate">
+                <span>Вартість оренди</span>
+                <output data-rental-estimate aria-live="polite">Оберіть дати</output>
+            </div>
+            <button type="submit" class="account-submit">Подати заявку</button>
+            <p class="rental-hint">Демонстраційний тариф. Оплата на сайті не стягується.</p>
+        </form>
+    </section>
+</div>
+{% endblock %}
