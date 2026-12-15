@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "cart_money.html" import money %}
+
+{% block title %}Оренда | Адмін-панель{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <h1>Заявки на оренду</h1>
+    <p>Перевірте період оренди й зв’яжіться з клієнтом за вказаним телефоном.</p>
+    <a href="{{ url_for('admin.admin') }}" class="button mt-4">До адмін-панелі</a>
+</section>
+
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<p class="mb-4 rounded-md border px-4 py-3 {{ 'border-red-300 bg-red-50 text-red-800' if category == 'error' else 'border-green-300 bg-green-50 text-green-800' }}"
+   role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+{% endfor %}
+
+<section class="catalog-section">
+    {% if rentals %}
+    <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+            <thead>
+                <tr class="border-b border-gray-300 text-left">
+                    <th class="p-3" scope="col">Товар</th>
+                    <th class="p-3" scope="col">Клієнт</th>
+                    <th class="p-3" scope="col">Період</th>
+                    <th class="p-3" scope="col">Сума</th>
+                    <th class="p-3" scope="col">Статус</th>
+                    <th class="p-3" scope="col">Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rental in rentals %}
+                <tr class="border-b border-gray-300">
+                    <td class="p-3">№{{ rental.id }} · {{ rental.product_name }}</td>
+                    <td class="p-3">{{ rental.customer_name }}<br><a href="tel:{{ rental.phone }}">{{ rental.phone }}</a></td>
+                    <td class="p-3"><time datetime="{{ rental.pickup_date }}">{{ rental.pickup_date }}</time> — <time datetime="{{ rental.return_date }}">{{ rental.return_date }}</time></td>
+                    <td class="p-3">{{ money(rental.total_price) }}</td>
+                    <td class="p-3">{{ statuses[rental.status] }}</td>
+                    <td class="p-3">
+                        {% if rental.status in ('pending', 'confirmed') %}
+                        <form method="post" action="{{ url_for('admin.update_rental_status', rental_id=rental.id) }}" class="flex flex-wrap gap-2">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            {% if rental.status == 'pending' %}
+                            <button type="submit" class="button" name="status" value="confirmed">Підтвердити</button>
+                            <button type="submit" class="button" name="status" value="declined">Відхилити</button>
+                            {% else %}
+                            <button type="submit" class="button" name="status" value="cancelled">Скасувати</button>
+                            {% endif %}
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>Заявок на оренду ще немає.</p>
+    {% endif %}
+</section>
+{% endblock %}
