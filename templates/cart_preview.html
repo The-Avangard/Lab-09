@@ -1,0 +1,68 @@
+{% from "cart_money.html" import money %}
+
+{% if lines %}
+<ul class="quick-cart-lines" aria-label="Товари в кошику">
+    {% for line in lines %}
+    {% set product = line.product %}
+    <li class="quick-cart-line">
+        <a class="quick-cart-photo" href="{{ url_for('shop.product_detail', product_id=product.id) }}" aria-label="{{ product.name }}">
+            {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="" width="76" height="70" decoding="async">
+            {% else %}
+            <span aria-hidden="true">Без фото</span>
+            {% endif %}
+        </a>
+        <div class="quick-cart-line-info">
+            <a href="{{ url_for('shop.product_detail', product_id=product.id) }}">{{ product.name }}</a>
+            <small>Кількість — {{ line.quantity }}</small>
+        </div>
+        <strong class="quick-cart-line-price">{{ money(line.subtotal) }}</strong>
+        <form class="quick-cart-remove" action="{{ url_for('shop.remove_from_cart', product_id=product.id) }}" method="post" data-cart-preview-form>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" aria-label="Прибрати {{ product.name }} з кошика" title="Прибрати з кошика">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+            </button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+<div class="quick-cart-total"><span>Загальна сума</span><strong>{{ money(total) }}</strong></div>
+{% else %}
+<p class="quick-cart-empty">Кошик порожній.</p>
+{% endif %}
+
+<div class="quick-cart-actions">
+    <form method="dialog"><button type="submit" class="quick-cart-secondary">Продовжити покупки</button></form>
+    <a class="quick-cart-primary" href="{{ url_for('shop.cart') }}">Перейти до кошика</a>
+</div>
+
+{% if recommendations %}
+<section class="quick-cart-recommendations" aria-labelledby="quick-cart-recommendations-title">
+    <div class="quick-cart-recommendations-header">
+        <h3 id="quick-cart-recommendations-title">Може зацікавити</h3>
+        <div class="quick-cart-scroll-buttons" aria-label="Гортати рекомендації" role="group" hidden data-recommendation-buttons>
+            <button type="button" data-scroll-recommendations="-1" aria-label="Попередні товари">‹</button>
+            <button type="button" data-scroll-recommendations="1" aria-label="Наступні товари">›</button>
+        </div>
+    </div>
+    <ul class="quick-cart-strip" data-recommendation-strip>
+        {% for product in recommendations %}
+        <li class="quick-cart-recommendation">
+            <a href="{{ url_for('shop.product_detail', product_id=product.id) }}">
+                <div class="quick-cart-recommendation-photo">
+                    {% if product.image_url %}
+                    <img src="{{ product.image_url }}" alt="" width="180" height="108" loading="lazy" decoding="async">
+                    {% endif %}
+                </div>
+                <span>{{ product.name }}</span>
+            </a>
+            <strong>{{ money(product.price) }}</strong>
+            <form action="{{ url_for('shop.add_to_cart', product_id=product.id) }}" method="post" data-cart-preview-form>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" aria-label="Додати {{ product.name }} до кошика">Додати</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
