@@ -1,0 +1,148 @@
+{% set purposes = {
+    'study': ('Для навчання', 'Конспекти, онлайн-заняття й презентації.'),
+    'work': ('Для роботи', 'Проєкти, відеозустрічі й робота в дорозі.'),
+    'game': ('Для ігор', 'Мережеві матчі й ігри зі складною графікою.')
+} %}
+{% set initial = 'game' if 'game' in laptops else laptops|first %}
+{% set spec_labels = [('screen','Екран'), ('processor','Процесор'), ('memory','Пам’ять'), ('storage','Сховище'), ('graphics','Графіка')] %}
+
+<div id="home-picker" data-initial="{{ initial }}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="picker-logo" viewBox="0 0 50 38"><path d="M0 36 19 2h10L10 36zm17 0L32 9l17 27H37L32 27l-5 9z"/></symbol>
+  <symbol id="picker-arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+</svg>
+
+<div id="stage" class="start" data-part="0">
+  <div id="studio" class="layer"></div>
+  <svg class="layer" id="ribbon" preserveAspectRatio="none" viewBox="0 0 1400 880" aria-hidden="true">
+    <path d="M-200 737C350 890 1450 36 1160 74S670 620 1650 715" stroke-opacity=".55" pathLength="1" stroke-dasharray="1"/>
+    <path d="M-200 749C390 904 1440 12 1142 71S666 622 1650 743" stroke-opacity=".23"/>
+  </svg>
+  <div id="shadow"></div>
+  <div id="camera" aria-hidden="true">
+    <div id="pose">
+      <div class="rig">
+        <div class="lid">
+          <div class="face frame"><canvas id="display" width="1320" height="800"></canvas></div>
+          <div class="face cover"><svg viewBox="0 0 50 38"><use href="#picker-logo"/></svg></div>
+          <div class="rim"></div><div class="rim right"></div>
+        </div>
+        <div class="base">
+          <div class="face deck"><canvas id="keys" width="1360" height="914"></canvas></div>
+          <div class="face bottom"></div><div class="front"></div>
+          <div class="side"></div><div class="side right"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="grab" aria-hidden="true"></div>
+  <div id="desk" class="layer"></div>
+  <div class="picker-top">
+    <form action="{{ url_for('shop.catalog') }}" method="get" role="search" class="picker-search">
+      <input id="home-product-search" name="q" type="search" aria-label="Пошук товарів" placeholder="Пошук товарів">
+      <button type="submit" aria-label="Знайти">
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      </button>
+    </form>
+    <button class="motion" data-enhanced aria-pressed="true">Анімація</button>
+  </div>
+  <section id="first" class="copy active">
+    <div class="tag">Підбір техніки</div>
+    {% if laptops %}
+    <h1><span><i>Твій новий</i></span> <span><i>ноутбук.</i></span></h1>
+    <p data-enhanced>Обери, для чого тобі ноутбук, і ми підкажемо модель із нашого каталогу.</p>
+    {% else %}
+    <h1><span><i>Обирай</i></span> <span><i>техніку.</i></span></h1>
+    {% endif %}
+    <div class="actions">
+      <button class="primary" data-enhanced data-go="1">Підібрати ноутбук <svg class="arrow" aria-hidden="true"><use href="#picker-arrow"/></svg></button>
+      <a class="primary" data-fallback href="{{ url_for('shop.catalog') }}">Увесь каталог ↗</a>
+      {% if featured %}
+      <a class="secondary" href="#home-spotlight">До добірки ↓</a>
+      {% else %}
+      <a class="secondary" href="{{ url_for('categories') }}">Усі категорії ↗</a>
+      {% endif %}
+    </div>
+  </section>
+  {% if laptops %}
+  <div id="hint" data-enhanced aria-hidden="true"><svg class="arrow" viewBox="0 0 28 24"><path d="M2 12h24m-5-5 5 5-5 5M7 7l-5 5 5 5"/></svg> Перетягни, щоб обернути</div>
+  <section id="second" class="copy" inert>
+    <div class="tag">Головне завдання</div>
+    <h2 id="use-title"><span><i>Для чого</i></span> <span><i>ноутбук?</i></span></h2>
+    <div class="uses" role="group" aria-labelledby="use-title">
+      {% if 'study' in laptops %}
+      <button data-use="study" aria-pressed="{{ 'true' if initial == 'study' else 'false' }}"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6M22 9v7"/></svg>Навчання</button>
+      {% endif %}
+      {% if 'work' in laptops %}
+      <button data-use="work" aria-pressed="{{ 'true' if initial == 'work' else 'false' }}"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M2 11q10 5 20 0M12 13v2"/></svg>Робота</button>
+      {% endif %}
+      {% if 'game' in laptops %}
+      <button data-use="game" aria-pressed="{{ 'true' if initial == 'game' else 'false' }}"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5c.4 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.4 1-4-2l1-5q1-6 5-6zM6 11h4M8 9v4M15 12h.3M18 10h.3"/></svg>Ігри</button>
+      {% endif %}
+    </div>
+    <p id="purpose" aria-live="polite">
+      {% for key in laptops %}
+      <span data-choice="{{ key }}" {% if key != initial %}hidden{% endif %}>{{ purposes[key][1] }}</span>
+      {% endfor %}
+    </p>
+    <button class="primary" data-go="2">Показати модель <svg class="arrow" aria-hidden="true"><use href="#picker-arrow"/></svg></button>
+  </section>
+  <div class="turns" hidden>
+    <button class="round" data-turn="-1" aria-label="Повернути ліворуч"><svg class="arrow" style="transform:rotate(90deg)" aria-hidden="true"><use href="#picker-arrow"/></svg></button>
+    <span>Повернути ноутбук</span>
+    <button class="round" data-turn="1" aria-label="Повернути праворуч"><svg class="arrow" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#picker-arrow"/></svg></button>
+  </div>
+  <section id="final" class="copy" inert>
+    {% for key, offer in laptops.items() %}
+    <div data-choice="{{ key }}" {% if key != initial %}hidden{% endif %}>
+      <div class="tag">{{ purposes[key][0] }}</div>
+      <h2><span><i>{{ offer.brand }}</i></span> <span><i>{{ offer.series }}</i></span></h2>
+      <p class="reason">{{ offer.product.description|truncate(116) }}</p>
+      <strong class="picker-price">{{ money(offer.product.price) }}</strong>
+      <div class="actions">
+        <a class="primary" href="{{ url_for('shop.product_detail', product_id=offer.product.id) }}">До товару ↗</a>
+        {% if laptops|length > 1 %}
+        <button class="secondary" data-compare aria-haspopup="dialog">Порівняти моделі</button>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  <div class="picker-bottom" data-enhanced>
+    <nav class="steps" aria-label="Сцени">
+      <button data-go="0" aria-current="step"><span>01</span>Вступ</button>
+      <button data-go="1"><span>02</span>Підбір</button>
+      <button data-go="2"><span>03</span>Модель</button>
+    </nav>
+    <div class="line"><div></div></div>
+    <div class="arrows">
+      <button id="prev" aria-label="Попередня сцена" disabled><svg class="arrow" style="transform:rotate(180deg)" aria-hidden="true"><use href="#picker-arrow"/></svg></button>
+      <button id="nextScene" aria-label="Наступна сцена"><svg class="arrow" aria-hidden="true"><use href="#picker-arrow"/></svg></button>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% if laptops|length > 1 %}
+<dialog id="models" aria-labelledby="models-title">
+  <div class="modal-head">
+    <h3 id="models-title">Порівняння ноутбуків</h3>
+    <form method="dialog"><button class="round" aria-label="Закрити" autofocus>×</button></form>
+  </div>
+  <div id="comparison" style="--columns: {{ laptops|length }}">
+    {% for key, offer in laptops.items() %}
+    <article class="model" data-card="{{ key }}">
+      <small>{{ purposes[key][0] }}</small>
+      <h4><a href="{{ url_for('shop.product_detail', product_id=offer.product.id) }}">{{ offer.product.name }}</a></h4>
+      <dl>
+        {% for field, label in spec_labels %}
+        <div class="compare-row"><dt>{{ label }}</dt><dd>{{ offer.specs.get(field) or '—' }}</dd></div>
+        {% endfor %}
+      </dl>
+      <strong>{{ money(offer.product.price) }}</strong>
+      <button class="primary" data-pick="{{ key }}" aria-label="Обрати {{ offer.brand }} {{ offer.series }}">Обрати модель</button>
+    </article>
+    {% endfor %}
+  </div>
+</dialog>
+{% endif %}
+</div>
