@@ -10,7 +10,7 @@
 
 **[Відкрити сайт](https://skydreammer.pythonanywhere.com/)** · [Каталог](https://skydreammer.pythonanywhere.com/catalog) · [Swagger UI](https://skydreammer.pythonanywhere.com/apidocs/) · [Health Check](https://skydreammer.pythonanywhere.com/health) · [GitHub Actions](https://github.com/The-Avangard/Lab-09/actions)
 
-![Головна сторінка AVANGARD SHOP](work/lab09-home.png)
+![Головна сторінка AVANGARD SHOP](lab-reports/screenshots/Page-report/main-desktop.png)
 
 | Показник | Результат |
 |---|---:|
@@ -648,9 +648,9 @@ py -m flask --app app create-admin
 
 | Головна сторінка | Каталог |
 |---|---|
-| ![Головна](work/lab09-home.png) | ![Каталог](work/lab09-catalog.png) |
-| **Картка товару** | **Кошик** |
-| ![Товар](work/lab09-product.png) | ![Кошик](work/lab09-cart.png) |
+| ![Головна](lab-reports/screenshots/Page-report/main-desktop.png) | ![Каталог](lab-reports/screenshots/Page-report/catalog-desktop.png) |
+| **Сторінка категорій** | **Кошик** |
+| ![Категорії](lab-reports/screenshots/Page-report/category-desktop.png) | ![Кошик](lab-reports/screenshots/Page-report/basket-desktop.png) |
 
 ### Приклади адаптивного інтерфейсу
 
