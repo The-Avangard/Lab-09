@@ -227,3 +227,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Local AVANGARD database
+/db.sqlite
