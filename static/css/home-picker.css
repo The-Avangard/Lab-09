@@ -1,0 +1,269 @@
+/* The store header stays above the pinned scene and the rest of the shop scrolls normally. */
+body:has(#home-picker dialog[open]) { overflow:hidden }
+@keyframes picker-up { from { transform:translateY(115%) } to { transform:translateY(0) } }
+@keyframes picker-entry { from { transform:translate(22%,8%) scale(1.29) rotate(12deg); opacity:.05 } }
+#home-picker {
+    --nav:78px;
+    --pad:max(5.6vw, (100vw - 1320px)/2);
+    --panel:max(500px, 100svh - var(--nav));
+    --blue:#214ff1;
+    height:var(--panel);
+    font:16px/1.3 "Segoe UI",Arial,sans-serif;
+    color:#091632;
+    overflow-anchor:none;
+
+    &.ready:not(.still) { height:calc(var(--panel) + min(182svh, 1560px)) }
+    &.ready [data-fallback], &:not(.ready) [data-enhanced], [hidden] { display:none }
+    &:not(.ready) #camera, &:not(.ready) #shadow { display:none }
+    &:not(.ready) #stage {
+        background:linear-gradient(90deg,#08142df5,#08142d80), url("../images/avangard-desk.png") center / cover;
+        color:white;
+    }
+    &:not(.ready) h1 span+span { color:#a7c4ff }
+    &:not(.ready) #grab, &:not(.ready) #ribbon { display:none }
+    &.still * { animation:none!important; transition:none!important }
+    h1,h2,h3,h4,p,dl,dd,form { margin:0; color:inherit }
+    button { font:inherit; cursor:pointer; color:inherit; border:0; padding:0; background:none; touch-action:manipulation }
+    a { color:inherit; text-decoration:none }
+    button:focus-visible, a:focus-visible { outline:3px solid #fa963a; outline-offset:4px }
+    .picker-search { display:flex; align-items:center; width:min(345px,60%); border:1px solid #47629245; border-radius:40px; background:#ffffffed; color:#243759; }
+    .picker-search:focus-within { outline:3px solid #7da8ff }
+    .picker-search input[type="search"] { border:0; outline:none; width:100%; min-width:0; min-height:38px; padding:7px 0 7px 17px; background:transparent; font:inherit; font-size:14px }
+    .picker-search input::placeholder { color:#5e6e88 }
+    .picker-search button { display:grid; width:42px; height:38px; flex:none; place-items:center; border-radius:50% }
+    .picker-search button:hover { color:var(--blue) }
+    .picker-search button svg { width:18px }
+    #first .secondary { color:inherit }
+    #stage { height:var(--panel); position:sticky; top:var(--nav); overflow:hidden; isolation:isolate;
+      background:radial-gradient(ellipse 56% 75% at 78% 51%, #aac3ff,transparent 94%), linear-gradient(122deg,#fafcff,#e5edff);
+      transition:color .4s }
+    #stage[data-part="1"],#stage[data-part="2"] { color:white }
+    .layer { position:absolute; inset:0; pointer-events:none }
+    #studio { background:radial-gradient(ellipse at 27% 55%,#084dce,transparent 62%),#040d25; opacity:0 }
+    #desk { background:center center / cover no-repeat url("../images/avangard-desk.png"); opacity:0 }
+    #desk::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#020610f7,#040a19bd 32%,transparent 85%),linear-gradient(0deg,#010512b3,transparent 35%) }
+    #ribbon { width:100%; height:100%; fill:none; stroke:#4079ff; stroke-width:1; transition:stroke .5s }
+    [data-part="1"] #ribbon { stroke:#b6e0ff }
+    #ribbon path { vector-effect:non-scaling-stroke }
+    .picker-top,.picker-bottom { position:absolute; left:var(--pad); right:var(--pad); display:flex; align-items:center; justify-content:space-between; z-index:4 }
+    .picker-top { gap:14px; top:0; height:clamp(62px,12%,110px); border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent) }
+    .motion { font-size:13px; font-weight:600; display:flex; gap:10px; align-items:center; min-height:42px }
+    .motion::after { content:""; width:34px; height:20px; border-radius:12px; background:radial-gradient(circle at 24px center,white 6px,transparent 7px),var(--blue); border:1px solid #fff4 }
+    .motion[aria-pressed="false"]::after { background:radial-gradient(circle at 9px center,white 6px,transparent 7px),#7f8799 }
+    .picker-bottom { bottom:0; height:clamp(64px,12%,109px); gap:20px; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent) }
+    .steps { display:flex; gap:clamp(18px,3vw,50px); align-items:center }
+    .steps button { font-size:14px; font-weight:600; position:relative; display:flex; align-items:center; gap:9px; min-height:44px; opacity:.62; transition:opacity .25s }
+    .steps button:hover,.steps button[aria-current="step"] { opacity:1 }
+    .steps span { font:12px Consolas,monospace; letter-spacing:.04em }
+    .steps button[aria-current="step"]::before { content:""; position:absolute; height:3px; background:currentColor; left:0; right:0; bottom:0 }
+    .line { flex:1; height:1px; background:color-mix(in srgb,currentColor 18%,transparent); margin:0 2vw }
+    .line div { background:currentColor; height:2px; transform-origin:left; transform:scaleX(.03) }
+    .arrows { display:flex; gap:9px }
+    .arrows button,.round { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; border:1px solid color-mix(in srgb,currentColor 35%,transparent); transition:background .2s,transform .2s }
+    .arrows button:disabled { opacity:.28; cursor:default }
+    .arrows button:hover:not(:disabled),.round:hover { transform:scale(1.07); background:#718bd238 }
+    svg.arrow { width:20px; height:20px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8 }
+    .copy { position:absolute; z-index:2; width:43%; left:var(--pad); top:49%; transform:translateY(-50%); pointer-events:none; opacity:0 }
+    .copy.active { pointer-events:auto; opacity:1 }
+    #second { left:56%; width:41% }
+    .tag { font:600 12px/1.3 "Segoe UI",sans-serif; text-transform:uppercase; letter-spacing:.18em; display:flex; align-items:center; gap:12px; margin-bottom:24px }
+    .tag::before { content:""; display:inline-block; width:30px; height:2px; background:currentColor }
+    h1,h2 { font:700 clamp(44px,min(7.4vw,11.6svh),160px)/.99 Arial,sans-serif; letter-spacing:-.059em; padding-bottom:.08em; margin-left:-.052em }
+    h1 span,h2 span { display:block; overflow:hidden; padding:0 .12em .15em 0; margin-bottom:-.15em }
+    h1 i,h2 i { display:block; font-style:normal }
+    h1 span+span { color:var(--blue) }
+    #second h2 { font-size:clamp(44px,min(6.9vw,9.9svh),135px) }
+    #final h2 { font-size:clamp(34px,min(6.2vw,10.4svh),120px) }
+    .copy p { font-size:clamp(16px,1.34vw,23px); line-height:1.45; max-width:35ch; opacity:.82; margin:clamp(16px,3svh,36px) 0 }
+    .primary { border-radius:40px; display:inline-flex; align-items:center; background:var(--blue); color:white; padding:16px 23px; gap:22px; font-size:15px; font-weight:600; transition:background .2s,transform .2s }
+    .primary:hover { background:#133ac5; transform:translateY(-3px) }
+    #second .primary,#final .primary { background:white; color:#0c1834 }
+    #second .primary:hover,#final .primary:hover { background:#d9eaff }
+    .uses,.actions,.turns { display:flex; align-items:center; gap:clamp(8px,1vw,20px) }
+    .uses { margin-top:clamp(16px,3.5svh,38px); width:min(100%,470px) }
+    .uses button { flex:1; min-height:50px; padding:10px 5px; display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid #ffffff54; border-radius:14px; font-size:clamp(14px,1.2vw,18px); font-weight:600; transition:background .2s }
+    .uses button:hover { background:#ffffff18 }
+    .uses button[aria-pressed="true"] { border-color:#b9ceff; background:#214ff1; box-shadow:0 4px 15px #060d3533 }
+    .uses svg { flex-shrink:0 }
+    #purpose { margin:14px 0 24px; font-size:clamp(15px,1.26vw,20px); max-width:100% }
+    .turns { position:absolute; z-index:3; transform:translateX(-50%); left:27%; bottom:13%; font-size:13px; white-space:nowrap }
+    .turns[hidden] { display:none }
+    .turns button { width:34px; height:34px }
+    .reason { max-width:37ch; margin:clamp(13px,2.8svh,32px) 0; opacity:.94 }
+    .picker-price { display:block; font-size:clamp(25px,2.7vw,46px); font-weight:650; margin-bottom:clamp(14px,3.5svh,34px); line-height:1.1; letter-spacing:-.03em }
+    .secondary { border-bottom:1px solid currentColor; font-size:15px; font-weight:600; padding:6px 0 }
+    .secondary:hover { border-color:white }
+    .actions { gap:clamp(10px,1.7vw,30px) }
+    dialog { margin:auto; font-size:16px; line-height:1.35; width:min(940px,95vw); padding:clamp(16px,3vw,40px); border-radius:22px; border:0; background:#f8faff; color:#101d39; max-height:90svh; overscroll-behavior:contain }
+    dialog::backdrop { background:#020718ba; backdrop-filter:blur(6px) }
+
+    .modal-head,.compare-row { display:flex; justify-content:space-between; align-items:center; gap:12px }
+    .modal-head h3 { margin:0; font-size:clamp(20px,3vw,34px); letter-spacing:-.04em }
+    .modal-head button { flex:none; font-size:24px }
+    #comparison { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); gap:14px; margin-top:22px }
+    .model { background:white; border-radius:16px; border:1px solid #d8dfed; padding:clamp(13px,1.6vw,22px); display:flex; flex-direction:column; gap:12px }
+    .model.selected { border-color:var(--blue); box-shadow:0 0 0 1px var(--blue); background:#eff4ff }
+    .model small { font-weight:700; font-size:13px; color:#204ad3 }
+    .model h4 { min-height:2.4em; margin:0; line-height:1.16; font-size:clamp(17px,1.52vw,21px); letter-spacing:-.035em }
+    .model h4 a { color:inherit; overflow-wrap:anywhere; text-decoration:none }
+    .model h4 a:hover { text-decoration:underline }
+    .model dl { margin:0; flex:1; font-size:14px }
+    .compare-row { overflow-wrap:anywhere; padding:7px 0; border-top:1px solid #1d44901c; flex-wrap:wrap; gap:3px 7px }
+    .compare-row dt { color:#526582 }
+    .compare-row dd { text-align:right; margin:0; font-weight:600 }
+    .model strong { font-size:22px }
+    .model button { width:100%; justify-content:center; padding:11px; font-size:14px }
+    .model button:disabled { background:#dce6ff; color:#1f43b9; cursor:default; transform:none }
+    @media (max-width:840px) {
+      #comparison { grid-template-columns:1fr }
+      .model { gap:9px }
+      .compare-row { padding:4px 0 }
+    }
+    @media (max-width:940px) and (orientation:landscape) {
+      .uses svg { display:none }
+      .uses button { min-height:39px; font-size:13px }
+      .actions .primary,.secondary { font-size:13px }
+      .actions .primary { padding:12px 15px }
+    }
+    #shadow { position:absolute; height:7%; width:42%; top:81%; left:73%; transform:translate(-50%,-50%); opacity:.28; background:radial-gradient(closest-side,#051b54,transparent); filter:blur(9px); pointer-events:none }
+    /* A laptop in local 3D coordinates. The display and lower deck meet at the hinge. */
+    #camera { position:absolute; left:73%; top:48%; width:0; height:0; perspective:1750px; perspective-origin:0 0; pointer-events:none }
+    #pose,.rig,.lid,.base { position:absolute; transform-style:preserve-3d; width:0; height:0 }
+    #pose { transform:scale3d(.75,.75,.75) rotateZ(-9deg) rotateX(-18deg) rotateY(-27deg) }
+    .rig { transform:translate3d(-340px,115px,-174px) }
+    .lid { transform:rotateX(13deg) }
+    .base { transform:rotateX(90deg) }
+    .face { position:absolute; width:680px; border-radius:18px; border:1px solid #b6c1d3; backface-visibility:hidden }
+    .frame { height:432px; bottom:0; padding:12px 10px 19px; background:linear-gradient(128deg,#2a2d39,#06090e 30%,#14161e 94%); box-shadow:inset 0 0 0 2px #10131b,inset 0 0 0 3px #3c4250; border-radius:18px 18px 8px 8px; transform:translateZ(3px) }
+    .frame::before { content:""; position:absolute; width:6px; height:6px; background:radial-gradient(circle at 40% 30%, #4d5a86,#010106 60%); left:50%; top:4px; border-radius:50% }
+    .frame::after { content:"A V A N G A R D"; position:absolute; bottom:5px; color:#9fa6b4; left:50%; transform:translateX(-50%); font:bold 8px Arial }
+    #display { width:100%; height:100%; border-radius:8px; display:block; background:#000a24 }
+    .cover { height:432px; bottom:0; background:repeating-linear-gradient(100deg,#ffffff04 0px 1px,transparent 1px 3px),linear-gradient(128deg,#a3adbf,#424d61 54%,#161e31); transform:rotateY(180deg) translateZ(3px); display:grid; place-items:center }
+    .cover svg { width:100px; fill:white; filter:drop-shadow(0 0 18px #5797ff) }
+    .rim { position:absolute; height:432px; bottom:0; width:7px; transform:translateX(-3px) rotateY(90deg); background:linear-gradient(#c2cbd8,#3e4759); border-radius:6px }
+    .rim.right { left:680px }
+    .deck { height:457px; transform:translateZ(8px); background:linear-gradient(138deg,#313845,#9da9bd 48%,#727f91 78%,#495768); border-radius:7px 7px 17px 17px }
+    #keys { display:block; width:100%; height:100% }
+    .bottom { height:457px; transform:rotateY(180deg) translateZ(9px); background:linear-gradient(135deg,#495369,#141d31) }
+    .front,.side { position:absolute; height:18px; transform-origin:0 0; background:linear-gradient(#a0abbe 0%,#778496 20%,#363e50 90%,#232d3e); border-radius:0 0 12px 12px }
+    .front { top:456px; width:678px; left:1px; transform:translateZ(8px) rotateX(-90deg) }
+    .front::before { content:""; position:absolute; left:40%; right:40%; top:0; height:6px; border-radius:0 0 9px 9px; background:#364054 }
+    .front::after { content:""; position:absolute; top:8px; right:34px; width:12px; height:3px; border-radius:3px; background:#e3fdff; box-shadow:0 0 7px #74dafa }
+    .side { width:456px; left:1px; transform:translateZ(8px) rotateZ(90deg) rotateX(-90deg) }
+    .side.right { left:679px }
+    .side::after { content:""; position:absolute; left:20px; top:4px; width:120px; height:10px; background:repeating-linear-gradient(80deg,#111726 0px 4px,#697485 4px 6px) }
+    .side::before { content:""; position:absolute; left:170px; top:4px; width:31px; height:9px; background:#101928; border-radius:3px; box-shadow:43px 0 #101928,98px 0 #212735 }
+    #grab { position:absolute; left:73%; top:48%; transform:translate(-50%,-50%); width:46%; height:65%; cursor:grab; touch-action:pan-y; z-index:1; border-radius:20% }
+    #grab:active { cursor:grabbing }
+    #hint { position:absolute; bottom:15%; left:73%; transform:translateX(-50%); display:flex; align-items:center; gap:10px; font-size:13px; white-space:nowrap; pointer-events:none }
+    #hint svg { width:26px }
+    @media(prefers-reduced-motion:no-preference) {
+      .start h1 i { animation:picker-up .76s .03s cubic-bezier(.17,.86,.24,1) backwards }
+      .start h1 span+span i { animation-delay:.15s }
+      .start #camera { animation:picker-entry 1.15s cubic-bezier(.16,.83,.19,1) backwards }
+    }
+    @media (max-width:980px) {
+      & { --nav:68px; --pad:4.5vw }
+    }
+    @media (max-width:760px) and (orientation:portrait) {
+      & { --pad:clamp(16px,5.2vw,30px); --panel:max(470px, 100svh - var(--nav)) }
+      &.ready:not(.still) { height:calc(var(--panel) + 154svh) }
+      .picker-top { gap:8px }
+      .picker-search input[type="search"] { min-height:33px; padding-left:11px; font-size:13px }
+      .picker-search button { width:31px; height:33px }
+      .motion { gap:6px; font-size:12px }
+      #first p { margin:1.25svh 0 1.75svh }
+      #first .primary { gap:8px; padding:12px 14px }
+      #final h2 { font-size:min(11.7vw,5.35svh) }
+      .reason { line-height:1.3; margin:1.15svh 0 }
+      #first .actions { gap:12px }
+      #studio { background:radial-gradient(ellipse at 50% 34%,#0646c6,transparent 58%),#040d25 }
+      #desk { background-color:#020715; background-size:auto 46%; background-position:91% 14% }
+      #desk::after { background:linear-gradient(180deg,#020715 8%,transparent 22%,transparent 38%,#020715 52%) }
+      .picker-top,.picker-bottom { height:9%; min-height:52px }
+      .copy,#second { top:69%; left:var(--pad); width:calc(100% - 2 * var(--pad)) }
+      h1,h2,#second h2 { font-size:clamp(38px,min(12.6vw,6.35svh),68px); line-height:.99 }
+      h1 span,h2 span { width:fit-content }
+      .tag,#hint,.line { display:none }
+      .copy p { font-size:clamp(14px,1.9svh,18px); margin:1.55svh 0 2.25svh; max-width:36ch }
+      .primary { font-size:14px; padding:12px 18px }
+      .steps { gap:16px }
+      .steps button { font-size:12px }
+      .steps span { display:none }
+      .arrows { gap:5px }
+      .picker-bottom { gap:4px }
+      .arrows button { width:34px; height:34px }
+      .uses { margin-top:2svh; gap:7px }
+      .uses button { min-height:43px; padding:7px 4px; gap:5px; border-radius:12px; font-size:14px }
+      .uses svg { width:17px; height:17px }
+      #purpose { margin:1.4svh 0 2svh; font-size:14px }
+      .turns { display:none }
+      #final .tag { display:flex; margin-bottom:1svh; font-size:11px }
+      .picker-price { margin-bottom:1.8svh }
+      .actions { gap:16px }
+      .secondary { font-size:14px }
+      #grab { width:94%;height:39% }
+      #shadow { width:75% }
+    }
+    @media (max-height:570px) and (orientation:landscape) {
+      .picker-top,.picker-bottom { height:14% }
+      .tag,.line,#hint { display:none }
+      h1,h2,#second h2,#final h2 { font-size:min(10svh,6vw) }
+      .copy p,#purpose,.reason { font-size:13px; margin:10px 0 }
+      .uses { margin:10px 0 }
+      .uses button { padding:5px; min-height:32px }
+      .turns { bottom:15% }
+      .picker-price { font-size:20px; margin-bottom:12px }
+      .primary { font-size:13px; padding:9px 15px }
+      .arrows button,.round,.turns button { width:30px; height:30px }
+    }
+    @media (max-height:660px) and (orientation:portrait) {
+      .copy p { margin:8px 0 12px; font-size:13px }
+      #second, #final { top:68% }
+      #second .uses { margin-top:8px }
+      #second .primary, #final .primary { padding:9px 14px }
+      .steps { gap:9px }
+      .uses button { min-height:36px }
+    }
+    @media (max-width:370px) {
+      .uses svg { display:none }
+      .actions { gap:12px }
+      .secondary,.actions .primary { font-size:13px }
+      .actions .primary { padding:12px 15px }
+    }
+    @media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+    @media (max-height:740px) and (orientation:portrait) {
+        #final .tag { display:none }
+        .tag { margin-bottom:10px }
+        .picker-price { font-size:22px; margin-bottom:12px }
+        #first h1,#second h2 { font-size:min(12.6vw,5.8svh) }
+        .reason { font-size:13px }
+        #purpose { font-size:13px; margin:9px 0 }
+    }
+    @media (max-width:360px) {
+        .picker-search input[type="search"] { font-size:12px }
+        .motion { font-size:11px }
+        .steps { gap:9px }
+        #first .primary { padding:11px; gap:5px }
+        #first .actions { gap:9px }
+    }
+    @media (max-height:570px) and (orientation:landscape) {
+        & { --panel:max(340px, 100svh - var(--nav)) }
+        .picker-search input[type="search"],.picker-search button { min-height:30px; height:30px }
+        .picker-search input[type="search"] { font-size:13px }
+        .copy p { line-height:1.25 }
+        .picker-top,.picker-bottom { min-height:42px }
+        #hint { bottom:16% }
+        .turns { bottom:15% }
+        .actions .primary { padding:9px 14px }
+    }
+    @media (max-height:490px) and (orientation:landscape) {
+        #first h1, #second h2, #final h2 { font-size:clamp(26px,7.4svh,37px) }
+        #first .actions, #final .actions { gap:9px }
+        #first .primary, #final .primary, .secondary { padding:8px 5px; font-size:12px; gap:5px }
+        .copy p, #purpose, .reason { font-size:12px; margin:6px 0 }
+        .turns { font-size:12px }
+        .steps { gap:10px }
+        .steps span {display:none}
+    }
+}
