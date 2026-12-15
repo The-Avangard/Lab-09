@@ -1,12 +1,12 @@
 {
   "info": {
     "name": "AVANGARD SHOP — Lab 05 API",
-    "description": "Postman collection for the versioned products and orders API. Each endpoint has successful and error scenarios for v1 and v2.",
+    "description": "Run the entire collection, starting with Administrator session. Set admin_email and admin_password in a local Postman environment for an administrator created with flask create-admin. base_url must end in /api. Use a test database because the scenarios create and modify records.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_postman_id": "51aafdbf-4712-43fa-8be8-9a7e8880af43",
     "version": {
       "major": 1,
-      "minor": 0,
+      "minor": 1,
       "patch": 0
     }
   },
@@ -26,9 +26,118 @@
     {
       "key": "created_order_id",
       "value": "1"
+    },
+    {
+      "key": "admin_email",
+      "value": ""
+    },
+    {
+      "key": "admin_password",
+      "value": ""
     }
   ],
   "item": [
+    {
+      "name": "Administrator session",
+      "item": [
+        {
+          "name": "Open the administrator login form",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{site_url}}/account/login",
+              "host": ["{{site_url}}"],
+              "path": ["account", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login form is available\", () => pm.response.to.have.status(200));",
+                  "const field = pm.response.text().match(/name=\"csrf_token\"\\s+value=\"([^\"]+)\"/);",
+                  "pm.test(\"Login CSRF token is available\", () => pm.expect(field).not.to.be.null);",
+                  "if (field) pm.collectionVariables.set(\"login_csrf\", field[1]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign in as administrator",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{site_url}}/account/login",
+              "host": ["{{site_url}}"],
+              "path": ["account", "login"]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{admin_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{admin_password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "csrf_token",
+                  "value": "{{login_csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Administrator sign-in succeeds\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.unset(\"login_csrf\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get the administrator API CSRF token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{site_url}}/account/csrf",
+              "host": ["{{site_url}}"],
+              "path": ["account", "csrf"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Administrator session is active\", () => pm.response.to.have.status(200));",
+                  "const token = pm.response.json().csrf_token;",
+                  "pm.test(\"API CSRF token is available\", () => pm.expect(token).to.be.a(\"string\").and.not.empty);",
+                  "if (token) pm.collectionVariables.set(\"api_csrf\", token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "name": "V1",
       "item": [
@@ -39,13 +148,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v1/products",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products"]
             }
           },
           "event": [
@@ -72,14 +176,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v1/products/{{existing_product_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products",
-                "{{existing_product_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products", "{{existing_product_id}}"]
             }
           },
           "event": [
@@ -103,17 +201,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v1/products",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products"]
             },
             "body": {
               "mode": "raw",
@@ -149,17 +247,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v1/products",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products"]
             },
             "body": {
               "mode": "raw",
@@ -192,18 +290,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v1/products/{{created_product_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products",
-                "{{created_product_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products", "{{created_product_id}}"]
             },
             "body": {
               "mode": "raw",
@@ -232,17 +329,17 @@
           "name": "Products — delete created product",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
+              }
+            ],
             "url": {
               "raw": "{{base_url}}/v1/products/{{created_product_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products",
-                "{{created_product_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products", "{{created_product_id}}"]
             }
           },
           "event": [
@@ -265,14 +362,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v1/products/999999",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products",
-                "999999"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products", "999999"]
             }
           },
           "event": [
@@ -295,13 +386,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v1/orders",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "orders"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "orders"]
             }
           },
           "event": [
@@ -330,13 +416,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/v1/orders",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "orders"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "orders"]
             },
             "body": {
               "mode": "raw",
@@ -371,14 +452,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v1/orders/{{created_order_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "orders",
-                "{{created_order_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "orders", "{{created_order_id}}"]
             }
           },
           "event": [
@@ -402,18 +477,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v1/orders/{{created_order_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "orders",
-                "{{created_order_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "orders", "{{created_order_id}}"]
             },
             "body": {
               "mode": "raw",
@@ -446,18 +520,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v1/orders/{{created_order_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "orders",
-                "{{created_order_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "orders", "{{created_order_id}}"]
             },
             "body": {
               "mode": "raw",
@@ -494,13 +567,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/v1/orders",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "orders"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "orders"]
             },
             "body": {
               "mode": "raw",
@@ -532,13 +600,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v1/products?category=invalid-category",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products"
-              ],
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products"],
               "query": [
                 {
                   "key": "category",
@@ -564,17 +627,17 @@
           "name": "Products — reject update for missing ID",
           "request": {
             "method": "PUT",
-            "header": [],
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
+              }
+            ],
             "url": {
               "raw": "{{base_url}}/v1/products/999999",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products",
-                "999999"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products", "999999"]
             }
           },
           "event": [
@@ -594,17 +657,17 @@
           "name": "Products — reject delete for missing ID",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
+              }
+            ],
             "url": {
               "raw": "{{base_url}}/v1/products/999999",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "products",
-                "999999"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "products", "999999"]
             }
           },
           "event": [
@@ -627,13 +690,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v1/orders?status=invalid-status",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "orders"
-              ],
+              "host": ["{{base_url}}"],
+              "path": ["v1", "orders"],
               "query": [
                 {
                   "key": "status",
@@ -662,14 +720,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v1/orders/999999",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v1",
-                "orders",
-                "999999"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v1", "orders", "999999"]
             }
           },
           "event": [
@@ -697,13 +749,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v2/products",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products"]
             }
           },
           "event": [
@@ -730,14 +777,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v2/products/{{existing_product_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products",
-                "{{existing_product_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products", "{{existing_product_id}}"]
             }
           },
           "event": [
@@ -761,17 +802,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v2/products",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products"]
             },
             "body": {
               "mode": "raw",
@@ -807,17 +848,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v2/products",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products"]
             },
             "body": {
               "mode": "raw",
@@ -850,18 +891,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v2/products/{{created_product_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products",
-                "{{created_product_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products", "{{created_product_id}}"]
             },
             "body": {
               "mode": "raw",
@@ -890,17 +930,17 @@
           "name": "Products — delete created product",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
+              }
+            ],
             "url": {
               "raw": "{{base_url}}/v2/products/{{created_product_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products",
-                "{{created_product_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products", "{{created_product_id}}"]
             }
           },
           "event": [
@@ -923,14 +963,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v2/products/999999",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products",
-                "999999"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products", "999999"]
             }
           },
           "event": [
@@ -953,13 +987,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v2/orders",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "orders"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "orders"]
             }
           },
           "event": [
@@ -988,13 +1017,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/v2/orders",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "orders"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "orders"]
             },
             "body": {
               "mode": "raw",
@@ -1029,14 +1053,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v2/orders/{{created_order_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "orders",
-                "{{created_order_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "orders", "{{created_order_id}}"]
             }
           },
           "event": [
@@ -1060,18 +1078,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v2/orders/{{created_order_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "orders",
-                "{{created_order_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "orders", "{{created_order_id}}"]
             },
             "body": {
               "mode": "raw",
@@ -1104,18 +1121,17 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
               }
             ],
             "url": {
               "raw": "{{base_url}}/v2/orders/{{created_order_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "orders",
-                "{{created_order_id}}"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "orders", "{{created_order_id}}"]
             },
             "body": {
               "mode": "raw",
@@ -1152,13 +1168,8 @@
             ],
             "url": {
               "raw": "{{base_url}}/v2/orders",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "orders"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "orders"]
             },
             "body": {
               "mode": "raw",
@@ -1190,13 +1201,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v2/products?category=invalid-category",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products"
-              ],
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products"],
               "query": [
                 {
                   "key": "category",
@@ -1222,17 +1228,17 @@
           "name": "Products — reject update for missing ID",
           "request": {
             "method": "PUT",
-            "header": [],
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
+              }
+            ],
             "url": {
               "raw": "{{base_url}}/v2/products/999999",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products",
-                "999999"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products", "999999"]
             }
           },
           "event": [
@@ -1252,17 +1258,17 @@
           "name": "Products — reject delete for missing ID",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{api_csrf}}",
+                "type": "text"
+              }
+            ],
             "url": {
               "raw": "{{base_url}}/v2/products/999999",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "products",
-                "999999"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "products", "999999"]
             }
           },
           "event": [
@@ -1285,13 +1291,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v2/orders?status=invalid-status",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "orders"
-              ],
+              "host": ["{{base_url}}"],
+              "path": ["v2", "orders"],
               "query": [
                 {
                   "key": "status",
@@ -1320,14 +1321,8 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/v2/orders/999999",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "v2",
-                "orders",
-                "999999"
-              ]
+              "host": ["{{base_url}}"],
+              "path": ["v2", "orders", "999999"]
             }
           },
           "event": [
@@ -1344,6 +1339,57 @@
           ]
         }
       ]
+    },
+    {
+      "name": "End administrator session",
+      "item": [
+        {
+          "name": "Sign out",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{site_url}}/account/logout",
+              "host": ["{{site_url}}"],
+              "path": ["account", "logout"]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "csrf_token",
+                  "value": "{{api_csrf}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Administrator sign-out succeeds\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.unset(\"api_csrf\");"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const base = pm.variables.get(\"base_url\");",
+          "pm.variables.set(\"site_url\", base.replace(/\\/api\\/?$/, \"\"));"
+        ]
+      }
     }
   ]
 }
