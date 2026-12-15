@@ -1,97 +1,85 @@
-# Лабораторна робота №7 — звіт про тестування
+# Перевірка AVANGARD SHOP
 
-## Мета
+Локальний запуск для ЛР №9 на Windows із Python 3.14.7 дав
+**72 успішні тести**. Покриття рядків вибраних модулів становить
+**83%**. Із 1685 виконуваних рядків 285 залишилися поза перевіркою.
 
-Автоматизувати перевірку Flask-застосунку за допомогою unit- та інтеграційних тестів, перевірити позитивні й негативні сценарії API та виміряти покриття коду.
+## Запуск тестів
 
-## Середовище запуску
+```sh
+python -m pip install -r requirements-dev.txt
+python -m pytest -q --cov=app --cov=models --cov=routes --cov=shop_options --cov-report=term-missing
+python -m pytest -v tests/test_admin.py
+```
 
-- Python 3.14.7
-- pytest 9.2.0
-- pytest-cov 7.1.0
-- Flask test client
-- SQLite-база для кожного тесту створюється окремо в тимчасовій директорії через fixtures у `tests/conftest.py`. Робоча база `db.sqlite` тестами не змінюється.
+Запускайте команди з кореня проєкту в активному віртуальному
+середовищі.
 
-## Запуск
+Перед імпортом Flask файл `conftest.py` задає тимчасову базу.
+Кожний тест із клієнтом отримує окрему SQLite.
 
-Запустити весь набір тестів із кореня проєкту:
+Фікстура `admin_client` створює тестового адміністратора.
+Для HTML-форм передавайте `csrf_token` у тілі запиту,
+для API — `X-CSRF-Token` у заголовку.
 
-`.\.venv\Scripts\python.exe -m pytest -v`
+## Сценарії тестування
 
-Запустити тести та сформувати таблицю покриття:
+| Сценарій | Що перевіряється |
+|---|---|
+| `test_admin.py` | 14 випадків, зокрема CRUD товару, хибні ціни, статуси оренд і замовлень |
+| `test_storefront.py` | Доступність сторінок і локальних ресурсів, відкриття черги оренди |
+| `test_auth.py` | Вхід, приватність історії, покупки гостя, доставка |
+| `test_rentals.py` | Ставка, межі періодів, конфлікт підтверджених заявок |
+| `test_home_picker.py` | Підбір ноутбуків, актуальність цін і доступність альтернатив |
+| `test_cart_preview.py` | Робота динамічного кошика |
+| `test_products.py` | API товарів та валідація |
+| `test_orders.py` | Створення та отримання замовлень |
+| `test_order_management.py` | Операції із замовленнями |
 
-`.\.venv\Scripts\python.exe -m pytest -v --cov=app --cov=models --cov=routes --cov-report=term-missing`
-
-Тести структуровані за схемою AAA: підготовка даних (Arrange), виклик функції або API (Act), перевірка результату (Assert). Unit-тести перевіряють функції валідації та формування відповідей; інтеграційні надсилають запити через Flask test client і перевіряють взаємодію маршрутів із SQLite.
-
-## Unit-тести
-
-| Тест | Що перевіряє | Очікуваний результат |
-|---|---|---|
-| `test_api_response_v1_returns_data_directly` | Успішну відповідь API v1 | Дані повертаються напряму з указаним статусом |
-| `test_api_response_v1_returns_message_when_data_is_missing` | Успішну відповідь API v1 без data | Повертається поле `message` |
-| `test_api_response_v2_wraps_data_and_optional_message` | Формат успішної відповіді API v2 | Повертаються `version`, `data` і `message` |
-| `test_api_error_v1_returns_message_and_details` | Формат помилки API v1 | Повертаються `error` і `details` |
-| `test_api_error_v2_wraps_message_and_details` | Формат помилки API v2 | Повертаються `version` та вкладені `error` і `details` |
-| `test_read_order_data_rejects_non_object_json` | Тіло замовлення, яке не є JSON-об’єктом | Дані відхиляються з помилкою `body` |
-| `test_read_order_data_normalizes_fields_and_combines_duplicate_products` | Обрізання пробілів і повторні ID товарів | Текст очищається, кількість однакових товарів сумується |
-| `test_read_order_data_reports_missing_or_invalid_customer_fields` | Ім’я, email, адресу та порожній список позицій | Для некоректних полів повертаються помилки |
-| `test_read_order_data_rejects_malformed_items_and_boolean_numbers` | Тип позиції, булеві ID і кількість, нульову кількість | Некоректні позиції та числа відхиляються |
-| `test_read_order_data_enforces_item_and_quantity_limits_and_promo_type` | Максимум позицій і кількості товару, тип промокоду | Значення за межами лімітів або неправильного типу відхиляються |
-| `test_validate_product_data_rejects_non_object_json` | Тіло товару, яке не є JSON-об’єктом | Дані відхиляються з помилкою `body` |
-| `test_validate_product_data_trims_text_and_normalizes_price` | Очищення текстових полів і перетворення ціни | Пробіли обрізаються, ціна стає числом з плаваючою крапкою |
-| `test_validate_product_data_requires_name_and_known_category` | Обов’язкову назву й допустиму категорію | Порожня назва та невідома категорія відхиляються |
-| `test_validate_product_data_requires_optional_fields_to_be_text` | Типи опису, характеристик і URL зображення | Значення не текстового типу відхиляються |
-| `test_validate_product_data_rejects_invalid_prices` | Параметризовані ціни: `bool`, текст, від’ємне число, `infinity`, `NaN` | Усі п’ять некоректних значень відхиляються |
-| `test_validate_product_data_accepts_boundary_prices` | Параметризовані ціни: нуль, дробове та велике скінченне число | Усі три коректні значення приймаються |
-
-Разом unit-тести виконують **22 перевірки**, враховуючи окремі випадки параметризованих тестів.
-
-## Інтеграційні тести API
-
-| Тест | Запит або сценарій | Очікуваний результат |
-|---|---|---|
-| `test_list_orders_v1_returns_newest_order_first` | `GET /api/v1/orders` після створення двох замовлень | Новіше замовлення стоїть першим |
-| `test_list_orders_v2_filters_by_status_and_rejects_unknown_filter` | `GET /api/v2/orders` із фільтром статусу та невідомим статусом | Повертається відфільтрований список або помилка `400` у форматі v2 |
-| `test_update_order_status_persists_valid_status_and_rejects_invalid_one` | `PATCH /api/v1/orders/{id}` з коректним і некоректним статусом | Коректний статус зберігається; некоректний відхиляється |
-| `test_create_order_v1_returns_created_order_and_location` | `POST /api/v1/orders` | Створюється замовлення з позиціями, сумою та заголовком `Location` |
-| `test_get_order_v1_returns_order_details` | `GET /api/v1/orders/{id}` | Повертаються дані замовлення та його позиції |
-| `test_create_order_v2_wraps_response_and_applies_promo_code` | `POST /api/v2/orders` із промокодом | Відповідь має формат v2, знижка враховується в сумі |
-| `test_create_product_v1_and_get_product_returns_saved_data` | Некоректний і коректний `POST /api/v1/products`, потім `GET` за ID | Некоректна ціна дає `400`; створений товар повертається за ID |
-| `test_list_products_v2_filters_and_rejects_unknown_category` | `GET /api/v2/products` з пошуком і категорією та з невідомою категорією | Повертаються відповідні товари або помилка `400` у форматі v2 |
-| `test_replace_and_delete_product_v2` | `PUT` і `DELETE /api/v2/products/{id}`, потім `GET` видаленого товару | Товар оновлюється й видаляється; повторний `GET` дає `404` |
-
-Разом виконуються **9 інтеграційних сценаріїв**. Загальний результат: **31 тест пройшов успішно**.
-
-## Покриття коду
-
-Покриття виміряне командою pytest-cov. Відсотки показують, скільки виконуваних рядків коду пройшли під час набору тестів.
+## Результати покриття
 
 | Модуль | Покриття |
 |---|---:|
 | `app.py` | 82% |
-| `models.py` | 68% |
-| `routes/__init__.py` | 100% |
+| `models.py` | 85% |
+| `routes/admin.py` | 59% |
 | `routes/api_common.py` | 100% |
-| `routes/api_orders.py` | 92% |
-| `routes/api_products.py` | 92% |
-| `routes/admin.py` | 20% |
+| `routes/api_orders.py` | 91% |
+| `routes/api_products.py` | 93% |
+| `routes/auth.py` | 91% |
 | `routes/feedback.py` | 40% |
-| `routes/shop.py` | 22% |
-| **Усього** | **63%** |
+| `routes/shop.py` | 84% |
+| `shop_options.py` | 96% |
+| **Загальне покриття** | **83%** |
 
-API-модулі, які є основною ціллю цієї лабораторної, покриті на 92–100%. Загальний відсоток враховує також адміністративні, магазинні й зворотні маршрути, які не входили до основного набору API-сценаріїв.
+Наступні перевірки варто додати для форм клієнтів і відгуків.
+Метрика покриття Python-коду не охоплює виконання JavaScript.
 
-## Скріншоти запуску
+## Перевірка виправлень
 
-Підсумок виконання 31 тесту:
+На ревізії `c2d49bf` форма промокоду зверталася до змінної
+`product` замість `promo`.
 
-![Успішний запуск 31 тесту](lab-reports/screenshots/Test-report/lab07-tests-run.png)
+Перевірка створення та редагування знижки тепер охоплює
+поля форми й збереження значення.
 
-Таблиця покриття коду:
+Окремий тест відкриває каталог, завантажує локальні ресурси
+та перевіряє доступність сторінок оренди.
 
-![Звіт pytest-cov](lab-reports/screenshots/Test-report/lab07-coverage-report.png)
+## Додаткова перевірка
 
-## Висновок
+- У браузері перевірте головну на вузькому екрані,
+  зміни в кошику та повторне відкриття галереї.
+- Імпортуйте [колекцію](postman/Lab-05.postman_collection.json)
+  у Postman та задайте адресу тестового сервера.
+- Виконайте [вхід адміністратора](README.md#адміністративні-запити-api).
+- У Docker перевірте `/health` та повторне читання
+  тестового запису після перезапуску.
 
-Створено unit-тести для перевірки функцій валідації та форматування відповідей API, а також інтеграційні тести для операцій із замовленнями й товарами. Перевірено коректні, помилкові та граничні дані; параметризовані сценарії спрощують повторну перевірку кількох значень. Усі 31 тест пройшли, звіт pytest-cov збережений у репозиторії.
+## Безперервна інтеграція
+
+[GitHub Actions](.github/workflows/tests.yml) запускає pytest
+на Ubuntu з Python 3.13 після push або pull request.
+
+Результат конкретного запуску перевіряйте у вкладці Actions
+репозиторію GitHub.
