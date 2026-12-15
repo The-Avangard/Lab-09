@@ -1,62 +1,136 @@
 {% extends "base.html" %}
+{% from "cart_money.html" import money %}
 
 {% block title %}Головна | AVANGARD SHOP{% endblock %}
+{% block main_class %} home-story{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css', v=6) }}">
+<script src="{{ url_for('static', filename='js/home.js', v=6) }}" defer></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home-picker.css', v=1) }}">
+{% if laptops %}
+<script src="{{ url_for('static', filename='js/home-picker.js', v=1) }}" defer></script>
+{% endif %}
+{% endblock %}
 
 {% block content %}
-<section class="home-v2-hero" aria-labelledby="home-title">
-    <div class="home-v2-intro" data-reveal>
-        <p class="home-v2-eyebrow"><span aria-hidden="true"></span> AVANGARD SHOP</p>
-        <h1 id="home-title">Техніка для <span>твого</span> ритму.</h1>
-        <p class="home-v2-lead">Збирай ідеальний сетап для роботи, навчання та ігор. Ноутбуки, комп’ютери й приставки — усе в одному каталозі.</p>
+{% include 'home_picker.html' %}
 
-        <form class="home-v2-search" action="{{ url_for('shop.catalog') }}" method="get" role="search">
-            <label for="home-product-search">Знайти свою модель</label>
-            <div class="home-v2-search-row">
-                <input id="home-product-search" name="q" type="search" placeholder="Назва або модель" autocomplete="off">
-                <button type="submit" aria-label="Шукати в каталозі">Знайти <span aria-hidden="true">↗</span></button>
-            </div>
-        </form>
-
-        <div class="home-v2-quick-links" aria-label="Швидкий вибір категорії">
-            <span>Або одразу:</span>
-            <a href="{{ url_for('shop.catalog', category='Ноутбук') }}">Ноутбуки</a>
-            <a href="{{ url_for('shop.catalog', category='Стаціонарний ПК') }}">Комп’ютери</a>
-            <a href="{{ url_for('shop.catalog', category='Приставка') }}">Приставки</a>
+{% if featured %}
+<section id="home-spotlight" class="home-spotlight" aria-labelledby="home-spotlight-title" data-story-scene data-home-spotlight>
+    <div class="home-story-inner">
+        <div class="home-spotlight-heading home-story-copy">
+            <h2 id="home-spotlight-title">Варто придивитися</h2>
         </div>
-    </div>
 
-    <a class="home-v2-feature" href="{{ url_for('shop.catalog', category='Стаціонарний ПК') }}" aria-label="Переглянути комп’ютери в каталозі" data-reveal>
-        <img src="{{ url_for('static', filename='images/home-category-computers.png') }}" alt="Білий ігровий комп’ютер із синім підсвічуванням" fetchpriority="high">
-        <span class="home-v2-feature-top">AVANGARD / SETUP 01</span>
-        <span class="home-v2-feature-bottom"><span>Твій наступний сетап<br><strong>починається тут</strong></span><span class="home-v2-feature-arrow" aria-hidden="true">↗</span></span>
-    </a>
+        <ul id="home-spotlight-products" class="home-spotlight-track" tabindex="0"
+            aria-label="Товари з добірки" data-spotlight-track>
+            {% for product in featured %}
+            <li class="home-spotlight-slide" data-spotlight-slide>
+                <div class="home-spotlight-media">
+                    {% if product.image_url %}
+                    <img src="{{ product.image_url }}" alt="" loading="lazy" decoding="async">
+                    {% else %}
+                    <span>Фото тимчасово відсутнє</span>
+                    {% endif %}
+                </div>
+                <div class="home-spotlight-detail">
+                    <p class="home-spotlight-type">{{ product.category }}</p>
+                    <h3>{{ product.name }}</h3>
+                    <p class="home-spotlight-specs">{{ ' · '.join(product.specifications.split(' · ')[:3]) }}</p>
+                    <div class="home-spotlight-actions">
+                        <strong>{{ money(product.price) }}</strong>
+                        <a class="home-story-button" href="{{ url_for('shop.product_detail', product_id=product.id) }}">
+                            Переглянути товар <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+
+        {% if featured|length > 1 %}
+        <div class="home-spotlight-controls" data-spotlight-controls hidden>
+            <button type="button" aria-label="Попередній товар" aria-controls="home-spotlight-products" data-spotlight-step="-1">←</button>
+            <div class="home-spotlight-select" role="group" aria-label="Вибір товару">
+                {% for product in featured %}
+                <button type="button" aria-label="{{ product.name }}" aria-controls="home-spotlight-products"
+                        aria-pressed="{{ 'true' if loop.first else 'false' }}" data-spotlight-go="{{ loop.index0 }}">
+                    {% if product.image_url %}
+                    <img src="{{ product.image_url }}" alt="" width="44" height="44" loading="lazy" decoding="async">
+                    {% endif %}
+                    <span>{{ product.name }}</span>
+                </button>
+                {% endfor %}
+            </div>
+            <button type="button" aria-label="Наступний товар" aria-controls="home-spotlight-products" data-spotlight-step="1">→</button>
+            <span class="home-spotlight-status" aria-live="polite" data-spotlight-status></span>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<section id="work-anywhere" class="home-story-work home-story-inner" aria-labelledby="home-work-title" data-story-scene>
+    <div class="home-story-media">
+        <img src="{{ url_for('static', filename='images/category-laptops.png') }}"
+             alt="Сріблястий ноутбук ROG Zephyrus" width="1536" height="1024" loading="lazy" decoding="async">
+    </div>
+    <div class="home-story-copy">
+        <h2 id="home-work-title">Робоче місце <em>всюди з тобою.</em></h2>
+        <p>Від першої пари до вечора за грою. Підбери ноутбук за розміром, продуктивністю й ціною.</p>
+        <a class="home-story-link" href="{{ url_for('shop.catalog', category='Ноутбук') }}">
+            Переглянути ноутбуки <span aria-hidden="true">↗</span>
+        </a>
+    </div>
 </section>
 
-<section class="home-v2-categories" aria-labelledby="home-categories-title">
-    <div class="home-v2-section-heading" data-reveal>
-        <div>
-            <p class="home-v2-eyebrow"><span aria-hidden="true"></span> ОБЕРИ НАПРЯМ</p>
-            <h2 id="home-categories-title">Що шукаєш сьогодні?</h2>
-        </div>
-        <a href="{{ url_for('shop.catalog') }}">Увесь каталог <span aria-hidden="true">↗</span></a>
+<section class="home-story-game home-story-dark home-story-inner" aria-labelledby="home-game-title" data-story-scene>
+    <div class="home-story-copy">
+        <h2 id="home-game-title">Після справ <em>час для гри.</em></h2>
+        <p>Нова історія, матч із друзями чи ще один заїзд. Підбери приставку для улюблених ігор.</p>
+        <a class="home-story-link" href="{{ url_for('shop.catalog', category='Приставка') }}">
+            Переглянути приставки <span aria-hidden="true">↗</span>
+        </a>
     </div>
+    <div class="home-story-media">
+        <img src="{{ url_for('static', filename='images/home-category-consoles.png') }}"
+             alt="Біла PlayStation 5 поруч із контролером" width="1536" height="1024" loading="lazy" decoding="async">
+    </div>
+</section>
 
-    <nav class="home-v2-category-grid" aria-label="Категорії техніки">
-        <a class="home-v2-category home-v2-category-laptop" href="{{ url_for('shop.catalog', category='Ноутбук') }}" data-reveal>
-            <img src="{{ url_for('static', filename='images/home-category-laptops.png') }}" alt="Ноутбук із кольоровим екраном" loading="lazy">
-            <span class="home-v2-category-label">01 / МОБІЛЬНІСТЬ</span>
-            <span class="home-v2-category-bottom"><span><strong>Ноутбуки</strong><small>Роби більше, де б ти не був</small></span><span class="home-v2-category-arrow" aria-hidden="true">↗</span></span>
-        </a>
-        <a class="home-v2-category home-v2-category-pc" href="{{ url_for('shop.catalog', category='Стаціонарний ПК') }}" data-reveal>
-            <img src="{{ url_for('static', filename='images/home-category-computers.png') }}" alt="Комп’ютер із синім підсвічуванням" loading="lazy">
-            <span class="home-v2-category-label">02 / ПОТУЖНІСТЬ</span>
-            <span class="home-v2-category-bottom"><span><strong>Комп’ютери</strong><small>Збирай, створюй, перемагай</small></span><span class="home-v2-category-arrow" aria-hidden="true">↗</span></span>
-        </a>
-        <a class="home-v2-category home-v2-category-console" href="{{ url_for('shop.catalog', category='Приставка') }}" data-reveal>
-            <img src="{{ url_for('static', filename='images/home-category-consoles.png') }}" alt="Біла ігрова приставка" loading="lazy">
-            <span class="home-v2-category-label">03 / ВІДПОЧИНОК</span>
-            <span class="home-v2-category-bottom"><span><strong>Приставки</strong><small>Час для улюблених ігор</small></span><span class="home-v2-category-arrow" aria-hidden="true">↗</span></span>
-        </a>
-    </nav>
+{% if rental_product and rental_rate is not none %}
+<section class="home-rental" aria-labelledby="home-rental-title" data-story-scene>
+    <div class="home-story-inner">
+        <div class="home-rental-panel">
+            <div class="home-story-copy">
+                <h2 id="home-rental-title">Гра на вихідні?</h2>
+                <p>Візьми приставку в оренду. Обери дати й отримай підтвердження заявки за телефоном.</p>
+                <a class="home-story-button" href="{{ url_for('shop.rent_product', product_id=rental_product.id) }}">
+                    Вибрати дати оренди <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+            <div class="home-rental-offer">
+                {% if rental_product.image_url %}
+                <img src="{{ rental_product.image_url }}" alt="" width="120" height="120" loading="lazy" decoding="async">
+                {% endif %}
+                <div>
+                    <strong>{{ rental_product.name }}</strong>
+                    <p><b>{{ money(rental_rate) }}</b> / доба</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="home-story-help home-story-inner" aria-labelledby="home-help-title" data-story-scene>
+    <div class="home-story-copy">
+        <h2 id="home-help-title">Потрібна допомога з вибором?</h2>
+        <p>Напиши нам, для чого шукаєш техніку, або відкрий каталог, щоб порівняти моделі.</p>
+    </div>
+    <div class="home-story-help-actions">
+        <a class="home-story-button" href="{{ url_for('feedback.contacts') }}">Зв’язатися з нами <span aria-hidden="true">↗</span></a>
+        <a class="home-story-link" href="{{ url_for('shop.catalog') }}">Переглянути каталог <span aria-hidden="true">↗</span></a>
+    </div>
 </section>
 {% endblock %}
