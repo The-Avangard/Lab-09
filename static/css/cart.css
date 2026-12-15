@@ -178,3 +178,10 @@ body.site-redesign .checkout-empty .account-submit { display: inline-block; colo
     .checkout-remove { position: absolute; top: 12px; right: 12px; }
     .checkout-protection-row { grid-template-columns: minmax(0, 1fr) minmax(0, 48%); }
 }
+
+.checkout-promo { display:flex; gap:8px; }
+.checkout-promo input { min-width:0; flex:1; }
+.checkout-promo button { font:inherit; font-size:14px; font-weight:700; padding:0 14px; border-radius:12px; background:#e6edff; color:#133fc1; }
+.checkout-promo button:disabled { opacity:.65; }
+.checkout-main [data-quote-message], .checkout-main [data-discount-row] { font-size:14px; color:#096942; }
+.checkout-main [data-quote-message][data-error] { color:#a12020; }

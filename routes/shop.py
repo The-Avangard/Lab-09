@@ -210,6 +210,12 @@ def product_detail(product_id):
     if product is None:
         abort(404)
 
+    previous = [pid for pid in session.get('viewed', []) if pid != product_id][:4]
+    session['viewed'] = [product_id, *previous]
+    alternatives = models.get_alternatives(product)
+    shown = {item['id'] for item in alternatives}
+    recent = {item['id']: item for item in models.get_products_by_ids(previous)
+              if item['is_available'] and item['id'] not in shown}
     specifications = split_specifications(product['specifications'])
     showcase = models.get_product_showcase(product_id)
     photos = [product['image_url']] if product['image_url'] else []
@@ -219,6 +225,8 @@ def product_detail(product_id):
         'product_detail.html',
         product=product,
         specifications=specifications,
+        alternatives=alternatives,
+        recent=[recent[pid] for pid in previous if pid in recent],
         quick_specs=get_quick_specs(specifications),
         photos=photos,
         showcase=showcase,
@@ -292,8 +300,7 @@ def rent_product(product_id):
 def add_to_cart(product_id):
     is_installment_request = 'installments_count' in request.form
     show_preview = request.headers.get('X-Cart-Preview') == '1' and not is_installment_request
-    if is_installment_request or show_preview:
-        require_form_csrf()
+    require_form_csrf()
 
     product = models.get_product(product_id)
     redirect_url = url_for('shop.catalog')
@@ -327,6 +334,43 @@ def add_to_cart(product_id):
 
     flash(f'«{product["name"]}» додано до кошика.', 'success')
     return redirect(redirect_url)
+
+
+@shop_bp.post('/catalog/<int(min=1,max=9223372036854775807):product_id>/clear-history')
+def clear_history(product_id):
+    require_form_csrf()
+    session.pop('viewed', None)
+    return redirect(url_for('shop.product_detail', product_id=product_id), code=303)
+
+
+@shop_bp.post('/account/orders/<int(min=1,max=9223372036854775807):order_id>/repeat')
+def repeat_order(order_id):
+    if g.account is None:
+        return redirect(url_for('auth.login'), code=303)
+    require_form_csrf()
+    receipt = models.get_order_receipt(order_id, g.account['id'])
+    if receipt is None:
+        abort(404)
+
+    cart = get_cart()
+    available = {p['id'] for p in models.get_products_by_ids(
+        item['product_id'] for item in receipt['items']
+    ) if p['is_available']}
+    added = skipped = 0
+    for item in receipt['items']:
+        pid = item['product_id']
+        current = cart.get(pid, 0)
+        count = min(item['quantity'], MAX_QUANTITY - current) if pid in available else 0
+        if count:
+            cart[pid] = current + count
+        added += count
+        skipped += item['quantity'] - count
+    save_cart(cart)
+    if added:
+        flash(f'Додано до кошика за поточними цінами: {added} шт. Перевірте послуги та промокод.', 'success')
+    if skipped:
+        flash(f'Пропущено {skipped} шт. через недоступність або ліміт кількості.', 'error')
+    return redirect(url_for('shop.cart'), code=303)
 
 
 @shop_bp.route('/cart')
@@ -379,6 +423,7 @@ def render_cart(form_data, errors=None, status=200, selected_protection=None):
 
 @shop_bp.route('/cart/update/<int:product_id>', methods=['POST'])
 def update_cart(product_id):
+    require_form_csrf()
     cart = get_cart()
 
     if product_id in cart:
@@ -400,8 +445,7 @@ def update_cart(product_id):
 @shop_bp.route('/cart/remove/<int:product_id>', methods=['POST'])
 def remove_from_cart(product_id):
     show_preview = request.headers.get('X-Cart-Preview') == '1'
-    if show_preview:
-        require_form_csrf()
+    require_form_csrf()
     cart = get_cart()
     cart.pop(product_id, None)
     save_cart(cart)
@@ -409,6 +453,32 @@ def remove_from_cart(product_id):
     if show_preview:
         return cart_preview(message='Товар прибрано з кошика.')
     return redirect(url_for('shop.cart'))
+
+
+@shop_bp.post('/cart/promo')
+def preview_promo():
+    """Quote against current prices without changing the cart or creating an order."""
+    require_form_csrf()
+    code = request.form.get('promo_code', '').strip()
+    cart = get_cart()
+    if not cart or not 1 <= len(code) <= 50:
+        return jsonify(error='Перевірте кошик і введіть промокод.'), 400
+    products = models.get_products_by_ids(cart)
+    if len(products) != len(cart) or not all(p['is_available'] for p in products):
+        return jsonify(error='Склад кошика змінився. Оновіть сторінку.'), 409
+    amount = 0
+    for product in products:
+        pid = product['id']
+        qty = request.form.get(f'quantity_{pid}', str(cart[pid]))
+        if not re.fullmatch(r'[1-9][0-9]?', qty):
+            return jsonify(error='Вкажіть кількість від 1 до 99.'), 400
+        amount += product['price'] * int(qty)
+    subtotal = round(amount, 2)
+    try:
+        discount = models.promo_discount(code, subtotal)
+    except ValueError as error:
+        return jsonify(error=str(error)), 400
+    return jsonify(subtotal=round(subtotal * 100), discount=round(discount * 100))
 
 
 @shop_bp.route('/checkout', methods=['POST'])

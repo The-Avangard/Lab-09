@@ -18,6 +18,71 @@ if (checkoutForm) {
     const lastPayment = installments.querySelector('[data-installments-last]');
     const submit = checkoutForm.querySelector('[data-checkout-submit]');
 
+    const code = checkoutForm.elements.promo_code;
+    const apply = checkoutForm.querySelector('[data-quote]');
+    const note = checkoutForm.querySelector('[data-quote-message]');
+    const row = checkoutForm.querySelector('[data-discount-row]');
+    let discount = 0;
+    let revision = 0;
+    let timer;
+    apply.hidden = false;
+
+    function resetQuote(message = '') {
+        revision++;
+        clearTimeout(timer);
+        discount = 0;
+        note.textContent = message;
+        note.removeAttribute('data-error');
+        apply.disabled = false;
+        apply.textContent = 'Застосувати';
+        updateTotals();
+    }
+
+    async function quote() {
+        resetQuote('Перевіряємо код…');
+        const version = revision;
+        const data = new FormData();
+        data.set('csrf_token', checkoutForm.elements.csrf_token.value);
+        data.set('promo_code', code.value);
+        for (const input of checkoutForm.querySelectorAll('[data-quantity]')) {
+            data.set(input.name, input.value);
+        }
+        apply.disabled = true;
+        try {
+            const response = await fetch(apply.dataset.quote, {method: 'POST', body: data});
+            const result = await response.json();
+            if (version !== revision) return;
+            if (!response.ok) throw new Error(result.error);
+            if (result.subtotal !== updateTotals()) {
+                throw new Error('Ціни змінилися. Оновіть кошик.');
+            }
+            discount = result.discount;
+            note.textContent = 'Знижка ' + money(discount) + ' на товари';
+            apply.textContent = 'Прибрати';
+            updateTotals();
+        } catch (error) {
+            if (version !== revision) return;
+            note.textContent = error.message?.match(/[А-Яа-яІіЇїЄє]/) ? error.message : 'Оновіть сторінку та перевірте код ще раз.';
+            note.setAttribute('data-error', '');
+        } finally {
+            if (version === revision) apply.disabled = false;
+        }
+    }
+
+    apply.addEventListener('click', () => {
+        if (discount) {
+            code.value = '';
+            resetQuote();
+        } else quote();
+    });
+    code.addEventListener('input', () => resetQuote());
+    code.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            quote();
+        }
+    });
+
     function updatePayment(totalCents) {
         const isInstallment = payment.value === 'installments';
         installments.hidden = !isInstallment;
@@ -48,8 +113,11 @@ if (checkoutForm) {
         subtotal.textContent = money(goods);
         protectionRow.hidden = protection === 0;
         protectionTotal.textContent = money(protection);
-        total.textContent = money(goods + protection);
-        updatePayment(goods + protection);
+        row.hidden = !discount;
+        row.querySelector('[data-discount]').textContent = '−' + money(discount);
+        total.textContent = money(goods + protection - discount);
+        updatePayment(goods + protection - discount);
+        return goods;
     }
 
     const method = checkoutForm.querySelector('[data-delivery-method]');
@@ -67,14 +135,18 @@ if (checkoutForm) {
     }
 
     checkoutForm.addEventListener('input', event => {
-        if (event.target.matches('[data-quantity], [data-protection-choice]')) updateTotals();
+        if (event.target.matches('[data-quantity]') && code.value.trim()) {
+            resetQuote('Оновлюємо суму…');
+            timer = setTimeout(quote, 300);
+        } else if (event.target.matches('[data-quantity], [data-protection-choice]')) updateTotals();
     });
     method.addEventListener('change', updateDelivery);
     payment.addEventListener('change', updateTotals);
     installmentCount.addEventListener('change', updateTotals);
     window.addEventListener('pageshow', () => {
         updateDelivery();
-        updateTotals();
+        if (code.value.trim()) quote();
+        else resetQuote();
     });
     updateDelivery();
     updateTotals();

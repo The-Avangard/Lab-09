@@ -6,7 +6,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 
 import models
 from shop_options import RENTAL_STATUSES
-from .auth import admin_page_denial, require_form_csrf
+from .auth import EMAIL_RE, admin_page_denial, require_form_csrf
 
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
@@ -119,7 +119,8 @@ def edit_feedback(feedback_id):
         email = request.form.get('email', '').strip()
         message = request.form.get('message', '').strip()
 
-        if not name or '@' not in email or not message:
+        if not (1 <= len(name) <= 100 and 1 <= len(message) <= 2000
+                and len(email) <= 254 and EMAIL_RE.fullmatch(email)):
             flash('Заповніть усі поля та вкажіть коректну електронну пошту.', 'error')
             return render_template(
                 'feedback_form.html',
@@ -267,7 +268,7 @@ def read_client_form():
 
     if not name:
         raise ValueError('Вкажіть ім’я клієнта.')
-    if '@' not in email or len(email) > 254:
+    if len(email) > 254 or not EMAIL_RE.fullmatch(email):
         raise ValueError('Вкажіть коректну електронну пошту.')
 
     return {'name': name, 'email': email, 'phone': phone}
@@ -353,6 +354,8 @@ def read_promo_form():
     except ValueError as error:
         raise ValueError('Розмір знижки має бути числом.') from error
 
+    if len(code.upper()) > 40:
+        raise ValueError('Промокод має містити до 40 символів.')
     if not code:
         raise ValueError('Вкажіть код промокоду.')
     if not math.isfinite(discount_percent) or not 0 < discount_percent <= 100:

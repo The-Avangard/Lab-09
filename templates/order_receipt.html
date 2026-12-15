@@ -108,6 +108,13 @@
 {% endif %}
 
 <div class="receipt-actions">
+    {% if not confirmation %}
+    <form method="post" action="{{ url_for('shop.repeat_order', order_id=order.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="cabinet-secondary receipt-primary">Повторити замовлення</button>
+        <small style="display:block;margin-top:.5rem">Товари потраплять у кошик за поточними цінами.</small>
+    </form>
+    {% endif %}
     {% if confirmation and g.account %}
     <a class="cabinet-secondary receipt-primary" href="{{ url_for('auth.account_order_details', order_id=order.id) }}">Деталі замовлення</a>
     {% endif %}

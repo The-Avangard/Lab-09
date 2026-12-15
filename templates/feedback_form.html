@@ -29,7 +29,7 @@
             name="name"
             type="text"
             value="{{ feedback['name']|default('') }}"
-            maxlength="120"
+            maxlength="100"
             required
             class="w-full rounded-md border border-gray-300 px-3 py-2"
         >
@@ -52,7 +52,7 @@
         <label for="message" class="mb-1 block font-semibold">Повідомлення</label>
         <textarea
             id="message"
-            name="message"
+            name="message" maxlength="2000"
             rows="6"
             required
             class="w-full rounded-md border border-gray-300 px-3 py-2"

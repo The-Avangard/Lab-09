@@ -9,7 +9,7 @@
 py -m venv .venv
 ./.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
 $env:DATABASE = Join-Path $PWD 'data/dev.sqlite'
-$env:SECRET_KEY = ./.venv/Scripts/python.exe -c "import secrets; print(secrets.token_hex(32))"
+$env:SECRET_KEY = & ./.venv/Scripts/python.exe -c "import secrets; print(secrets.token_hex(32))"
 ./.venv/Scripts/python.exe -m flask --app app create-admin
 ./.venv/Scripts/python.exe app.py
 ```

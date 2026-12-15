@@ -38,7 +38,9 @@ def test_cart_preview_adds_items_and_keeps_the_cart_in_sync(client, app, entry):
 
 
 def test_buy_button_keeps_form_fallback(client):
-    response = client.post('/cart/add/1', data={'return_to': 'product'})
+    page = client.get('/catalog/1').get_data(as_text=True)
+    token = re.search(r'name="csrf_token" value="([^"]+)"', page)[1]
+    response = client.post('/cart/add/1', data={'return_to': 'product', 'csrf_token': token})
     assert response.status_code == 302
     assert response.location == '/catalog/1'
     assert 'name="quantity_1"' in client.get('/cart').get_data(as_text=True)

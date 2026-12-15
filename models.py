@@ -751,6 +751,16 @@ def get_product(product_id):
     return get_db().execute('SELECT * FROM products WHERE id = ?', (product_id,)).fetchone()
 
 
+def get_alternatives(product):
+    """Select available alternatives by price distance, with stable tie breaking."""
+    return get_db().execute(
+        '''SELECT id, name, price, image_url FROM products
+           WHERE is_available = 1 AND category = ? AND id != ?
+           ORDER BY ABS(price - ?), id LIMIT 3''',
+        (product['category'], product['id'], product['price']),
+    ).fetchall()
+
+
 def get_product_showcase(product_id):
     return get_db().execute(
         'SELECT image_urls, source_url, spec_scope FROM product_showcase WHERE product_id = ?',
@@ -810,6 +820,15 @@ def get_promo_code(code):
     return get_db().execute(
         'SELECT * FROM promo_codes WHERE code = ?', (normalized_code,)
     ).fetchone()
+
+
+def promo_discount(code, subtotal):
+    if not code.strip():
+        return 0
+    promotion = get_promo_code(code)
+    if promotion is None or not promotion['is_active']:
+        raise ValueError('Промокод не знайдено або він неактивний.')
+    return round(subtotal * promotion['discount_percent'] / 100, 2)
 
 
 def add_promo_code(code, discount_percent, is_active=True):
@@ -915,12 +934,7 @@ def create_order(customer_name, email, address, cart, client_id=None, promo_code
                 protection_total += price * normalized_cart[product_id]
         protection_by_product[product_id] = plans
     normalized_promo = promo_code.strip().upper()
-    discount_amount = 0
-    if normalized_promo:
-        promotion = get_promo_code(normalized_promo)
-        if promotion is None or not promotion['is_active']:
-            raise ValueError('Промокод не знайдено або він неактивний.')
-        discount_amount = round(subtotal * promotion['discount_percent'] / 100, 2)
+    discount_amount = promo_discount(normalized_promo, subtotal)
     total = round(subtotal - discount_amount + protection_total, 2)
 
     checkout_details = dict(checkout_details or {})
@@ -990,7 +1004,7 @@ def get_order_details(order_id):
     db = get_db()
     order = db.execute('SELECT * FROM orders WHERE id = ?', (order_id,)).fetchone()
     items = db.execute(
-        '''SELECT p.name, oi.quantity, oi.unit_price, oi.protection,
+        '''SELECT oi.product_id, p.name, oi.quantity, oi.unit_price, oi.protection,
                   (oi.quantity * oi.unit_price) AS subtotal
            FROM order_items AS oi
            JOIN products AS p ON p.id = oi.product_id

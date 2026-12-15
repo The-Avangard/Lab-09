@@ -5,7 +5,7 @@
 {% block main_class %} product-detail-main{% endblock %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/product-detail.css', v=16) }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/product-detail.css', v=17) }}">
 <script src="{{ url_for('static', filename='js/product-detail.js', v=6) }}" defer></script>
 {% endblock %}
 
@@ -328,5 +328,30 @@
         </form>
     </dialog>
     {% endif %}
+    {% for key, heading, picks in [('related', 'Схожі за ціною', alternatives), ('recent', 'Нещодавно переглянуті', recent)] %}
+    {% if picks %}
+    <section class="product-picks" aria-labelledby="picks-{{ key }}" data-picks="{{ key }}">
+        <header>
+            <h2 id="picks-{{ key }}">{{ heading }}</h2>
+            {% if key == 'recent' %}
+            <form method="post" action="{{ url_for('shop.clear_history', product_id=product.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Очистити історію</button>
+            </form>
+            {% endif %}
+        </header>
+        <ul>
+            {% for pick in picks %}
+            <li><a href="{{ url_for('shop.product_detail', product_id=pick.id) }}">
+                {% if pick.image_url %}
+                <img width="100" height="90" loading="lazy" decoding="async" src="{{ pick.image_url }}" alt="">
+                {% endif %}
+                <span>{{ pick.name }}<strong>{{ money(pick.price) }}</strong></span>
+            </a></li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+    {% endfor %}
 </article>
 {% endblock %}

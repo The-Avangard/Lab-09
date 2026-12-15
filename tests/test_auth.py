@@ -131,7 +131,7 @@ def checkout_data(client, **overrides):
 
 def test_guest_can_order_by_phone_and_admin_can_see_it(admin_client, app):
     guest = app.test_client()
-    assert guest.post('/cart/add/1').status_code == 302
+    assert guest.post('/cart/add/1', data={'csrf_token': form_token(guest.get('/catalog'))}).status_code == 302
     data = checkout_data(guest)
     invalid = guest.post('/checkout', data={**data, 'phone': 'не телефон'})
     assert invalid.status_code == 400
@@ -158,7 +158,7 @@ def test_guest_can_order_by_phone_and_admin_can_see_it(admin_client, app):
 
 
 def test_checkout_registration_returns_to_cart_and_history_is_private(client, app):
-    assert client.post('/cart/add/1').status_code == 302
+    assert client.post('/cart/add/1', data={'csrf_token': form_token(client.get('/catalog'))}).status_code == 302
     assert 'href="/account/login?next=cart"' in client.get('/cart').get_data(as_text=True)
     assert 'href="/account/register?next=cart"' in client.get('/account/login?next=cart').get_data(as_text=True)
     registered = register_customer(client, path='/account/register?next=cart')
@@ -183,7 +183,7 @@ def test_checkout_registration_returns_to_cart_and_history_is_private(client, ap
 def test_customer_sees_price_and_status_history_after_admin_changes(admin_client, app):
     customer = app.test_client()
     assert register_customer(customer).status_code == 303
-    assert customer.post('/cart/add/1').status_code == 302
+    assert customer.post('/cart/add/1', data={'csrf_token': form_token(customer.get('/catalog'))}).status_code == 302
     response = customer.post('/checkout', data=checkout_data(customer, promo_code='AVANGARD10'))
     assert response.status_code == 303
 
@@ -252,7 +252,7 @@ def test_cabinet_saves_profile_and_prefills_checkout(client, app):
     assert delivery.status_code == 303
     profile = client.get('/account').get_data(as_text=True)
     assert 'Оновлений покупець' in profile and 'Тестова вулиця, 1' in profile
-    assert client.post('/cart/add/1').status_code == 302
+    assert client.post('/cart/add/1', data={'csrf_token': form_token(client.get('/catalog'))}).status_code == 302
     checkout = client.get('/cart').get_data(as_text=True)
     assert 'value="+380500000000"' in checkout
     assert 'value="courier" selected' in checkout
@@ -266,8 +266,8 @@ def test_cabinet_saves_profile_and_prefills_checkout(client, app):
 def test_cart_checkout_records_delivery_recipient_and_protection(admin_client, app):
     guest = app.test_client()
     assert guest.get('/catalog/1').status_code == 200
-    assert guest.post('/cart/add/1').status_code == 302
-    assert guest.post('/cart/add/2').status_code == 302
+    assert guest.post('/cart/add/1', data={'csrf_token': form_token(guest.get('/catalog'))}).status_code == 302
+    assert guest.post('/cart/add/2', data={'csrf_token': form_token(guest.get('/catalog'))}).status_code == 302
     data = checkout_data(
         guest, quantity_1='2', protection_1_breakdown='1',
         delivery_method='pickup', address='', promo_code='AVANGARD10',
@@ -303,7 +303,7 @@ def test_guest_can_request_installments_from_desktop_product(admin_client, app):
     detail = guest.get(f'/catalog/{product_id}')
     token = form_token(detail)
     path = f'/cart/add/{product_id}'
-    assert guest.post(path).status_code == 302
+    assert guest.post(path, data={"csrf_token": token}).status_code == 302
     added = guest.post(path, data={'csrf_token': token, 'installments_count': '12'})
     assert (added.status_code, added.location) == (303, '/cart')
     cart_page = guest.get('/cart').get_data(as_text=True)

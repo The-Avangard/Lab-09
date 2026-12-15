@@ -5,8 +5,8 @@
 {% block title %}Кошик | AVANGARD SHOP{% endblock %}
 {% block main_class %} checkout-main{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css', v=3) }}">
-<script src="{{ url_for('static', filename='js/cart.js', v=2) }}" defer></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css', v=4) }}">
+<script src="{{ url_for('static', filename='js/cart.js', v=3) }}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -87,8 +87,9 @@
         <div class="checkout-card checkout-totals" aria-live="polite">
             <div><span>Товари</span><strong data-cart-subtotal>{{ money(total) }}</strong></div>
             <div data-cart-protection-row {% if not protection_total %}hidden{% endif %}><span>Додатковий захист</span><strong data-cart-protection>{{ money(protection_total) }}</strong></div>
+            <div data-discount-row hidden><span>Знижка за промокодом</span><strong data-discount></strong></div>
             <div class="checkout-grand-total"><span>Сума замовлення</span><strong data-cart-total>{{ money(total + protection_total) }}</strong></div>
-            <p>Промокод враховується при оформленні. Послуги доставки оплачуються за умовами перевізника.</p>
+            <p>Знижка діє лише на товари. Остаточну суму перевіряємо під час оформлення. Послуги доставки оплачуються за умовами перевізника.</p>
         </div>
     </section>
 
@@ -171,7 +172,7 @@
                         <strong data-installments-preview></strong>
                         <span data-installments-last></span>
                     </div>
-                    <p>Розрахунок до врахування промокоду. Заявка потребує підтвердження. Зараз кошти не списуються.</p>
+                    <p>Заявка потребує підтвердження. Зараз кошти не списуються.</p>
                 </div>
             </div>
         </section>
@@ -179,8 +180,12 @@
         <section class="checkout-card checkout-card-form" aria-label="Підтвердження замовлення">
             <div class="account-form">
                 <label for="promo_code">Промокод <span class="account-optional">· необов’язково</span></label>
+                <div class="checkout-promo">
                 <input id="promo_code" name="promo_code" maxlength="50" placeholder="Введіть код"
                        value="{{ form_data.promo_code }}" {{ field_validation('promo_code') }}>
+                <button type="button" data-quote="{{ url_for('shop.preview_promo') }}" hidden>Застосувати</button>
+                </div>
+                <span data-quote-message role="status"></span>
                 {{ field_error('promo_code') }}
                 <button type="submit" class="account-submit" data-checkout-submit>{{ 'Подати заявку' if form_data.payment_method == 'installments' else 'Оформити замовлення' }}</button>
             </div>
